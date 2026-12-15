@@ -111,7 +111,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
    </ul>
   </div>
   <table id=t3></table>
-  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; <b>nov-26</b> del archivo «Capital de trabajo PV 2026» (se toma su columna de octubre, último cierre disponible). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero</b> (cambia según nominal/deflactado).</div>
+  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; <b>nov-26</b> del archivo «Capital de trabajo PV 2026» (se toma su columna de octubre, último cierre disponible). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero de cada componente</b> (flecha y signo: rojo + sube el capital, verde − lo baja; cambia según nominal/deflactado).</div>
 </div>
 
 <div class=card>
@@ -268,7 +268,7 @@ function compChart(host,D,mode){
  host.innerHTML="";
  const tOf=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode)+dOf(d,mode);
  const posTop=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode);
- const W=1000,H=452,P={l:52,r:120,t:50,b:38};
+ const W=1000,H=452,P={l:52,r:156,t:50,b:38};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
  const sc=nice(Math.min(...D.map(d=>dOf(d,mode))),Math.max(...D.map(d=>posTop(d))),6);
  const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
@@ -295,13 +295,21 @@ function compChart(host,D,mode){
    const yt=Y(posTop(d));
    svg.appendChild(TX(cx,yt-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
    svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
- // 5) variación de noviembre vs enero (cambia con el modo), a la derecha de la última barra
- const e0=tOf(D[0]), eN=tOf(D[D.length-1]), dv=eN-e0, pc=dv/e0*100;
- const ax=W-P.r+12, ay=Math.max(Y(eN),P.t+30), cxN=P.l+gw*(D.length-0.5);
- svg.appendChild(E("line",{x1:cxN+gw*0.33+2,y1:Y(eN),x2:ax-4,y2:ay-20,stroke:css("--line"),"stroke-width":1.2}));
- svg.appendChild(TX(ax,ay-24,"nov vs ene '26",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));
- svg.appendChild(TX(ax,ay-2,(dv>=0?"+":"")+Math.round(pc)+"%",{"text-anchor":"start",fill:css("--accent"),"font-size":19,"font-weight":800,"font-family":"IBM Plex Mono"}));
- svg.appendChild(TX(ax,ay+17,(dv>=0?"+":"")+fM(dv),{"text-anchor":"start",fill:css("--ink"),"font-size":11.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+ // 5) variación de cada componente: nov vs ene (cambia con el modo), con flecha y signo
+ {const last=D[D.length-1], e=D[0], cxN=P.l+gw*(D.length-0.5), barR=cxN+gw*0.33, lx=barR+34;
+  const arrow=(x1,y1,x2,y2,c)=>{svg.appendChild(E("line",{x1,y1,x2,y2,stroke:c,"stroke-width":1.5}));
+    const a=Math.atan2(y2-y1,x2-x1),h=5.5;
+    svg.appendChild(E("path",{d:`M${x2} ${y2} L${(x2-h*Math.cos(a-0.5)).toFixed(1)} ${(y2-h*Math.sin(a-0.5)).toFixed(1)} L${(x2-h*Math.cos(a+0.5)).toFixed(1)} ${(y2-h*Math.sin(a+0.5)).toFixed(1)} Z`,fill:c}));};
+  svg.appendChild(TX(lx-4,P.t-6,"Δ nov vs ene '26",{"text-anchor":"start",fill:css("--slate"),"font-size":9.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+  let acc=0; const mid={};
+  [["bienes",bOf],["cred",cOf],["otros",oOf]].forEach(([k,f])=>{const v=f(last,mode);mid[k]=Y(acc+v/2);acc+=v;});
+  mid.deudas=Y(dOf(last,mode)/2);
+  [["bienes",bOf,"Bienes de cambio"],["cred",cOf,"Créditos"],["otros",oOf,"Otros"],["deudas",dOf,"Deudas com."]].forEach(([k,f,nm])=>{
+    const dv=f(last,mode)-f(e,mode), c=dv>=0?css("--bad"):css("--good"), y=mid[k];
+    arrow(barR+2,y,lx-4,y,c);
+    svg.appendChild(TX(lx,y-3,nm,{"text-anchor":"start",fill:css("--slate"),"font-size":8.5,"font-family":"IBM Plex Mono"}));
+    svg.appendChild(TX(lx,y+9.5,(dv>=0?"+":"−")+fM(Math.abs(dv)),{"text-anchor":"start",fill:c,"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+  });}
  host.appendChild(svg);
 }
 function compTable(D,mode){
