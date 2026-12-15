@@ -52,17 +52,6 @@ td.pos{color:var(--good)}td.neg{color:var(--bad)}
 .notas li:last-child{margin-bottom:0}
 .notas .ast{color:var(--accent);font-size:18px;font-weight:800;line-height:1}
 .notas li .ast{font-size:15px;margin-right:4px}
-.cmpwrap{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
-.cmp-h{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:10px}
-.cmp-sub{font-weight:400;font-size:11.5px;color:var(--slate)}
-.cmp-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
-@media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
-.cmp-bt{font-size:12.5px;color:var(--ink);line-height:1.5;margin-bottom:12px}
-table.bridge{width:100%;border-collapse:collapse;font-size:12px}
-table.bridge th{text-align:left;color:var(--slate);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
-table.bridge th:last-child,table.bridge td:last-child{text-align:right;font-family:"IBM Plex Mono"}
-table.bridge td{padding:4px 6px;border-bottom:1px solid var(--line)}
-table.bridge tr.tot td{font-weight:700;border-top:2px solid var(--line);border-bottom:none;color:var(--accent)}
 footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body><div class=wrap>
 <div class=eyebrow>Autocity · Posventa · $ millones</div>
@@ -112,23 +101,6 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
     <span><i class="sw" style="background:var(--slate)"></i>Capital de trabajo neto (total arriba + línea)</span>
   </div>
   <div id=c3></div>
-  <div class=cmpwrap>
-   <div class=cmp-h>Enero vs Noviembre · comparación comparable <span class=cmp-sub>(valores nominales, $ M)</span></div>
-   <div class=cmp-grid>
-    <div id=c3cmp></div>
-    <div class=cmp-bridge>
-     <div class=cmp-bt>Del aumento nominal <b>+$7.074 M (+72%)</b>, los cambios de criterio y reclasificaciones explican <b>+$4.703 M</b>. El aumento <b>comparable</b> (mismo criterio que enero) es <b>+$2.370 M (+24%)</b>.</div>
-     <table class=bridge>
-      <tr><th>Ajuste · nov reportado → comparable</th><th>$ M</th></tr>
-      <tr><td>Facturas a recibir (reclasif. a stock)</td><td>−801</td></tr>
-      <tr><td>Vehículos AutocityFlex (cambio de criterio)</td><td>−275</td></tr>
-      <tr><td>Leap Motor + Shandao (marcas nuevas)</td><td>−439</td></tr>
-      <tr><td>Pronto pago (restituir financiación)</td><td>−3.188</td></tr>
-      <tr class=tot><td>Total ajustes</td><td>−4.703</td></tr>
-     </table>
-    </div>
-   </div>
-  </div>
   <div class=notas>
    <div class=notas-h><span class=ast>✱</span> Aclaraciones</div>
    <ul>
@@ -139,7 +111,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
    </ul>
   </div>
   <table id=t3></table>
-  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; <b>nov-26</b> del archivo «Capital de trabajo PV 2026» (se toma su columna de octubre, último cierre disponible). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). La comparación comparable ajusta noviembre por los cambios de criterio para medir el crecimiento a igual base que enero.</div>
+  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; <b>nov-26</b> del archivo «Capital de trabajo PV 2026» (se toma su columna de octubre, último cierre disponible). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero</b> (cambia según nominal/deflactado).</div>
 </div>
 
 <div class=card>
@@ -166,7 +138,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
   <h2>Diagnóstico — expansión ineficiente del capital de trabajo</h2>
   <ul>
     <li>El capital de trabajo creció de <b>$9.769 M (ene) a $16.843 M (nov est.)</b>: +72,4% nominal, <b>+49,8% real</b> (inventario deflactado a pesos de nov-26). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
-    <li><b>Comparable (sin cambios de criterio):</b> descontando facturas a recibir, AutocityFlex, Leap Motor/Shandao y el cambio de pronto pago, el aumento ene→nov baja a <b>+$2.370 M (+24%)</b>; el resto (+$4.703 M) son reclasificaciones y menor financiación. Ver la comparación al lado de noviembre.</li>
+    <li><b>Comparable (sin cambios de criterio):</b> descontando los ajustes de las aclaraciones (facturas a recibir, AutocityFlex, Leap Motor/Shandao y pronto pago, ~$4.700 M), el aumento ene→nov a igual base que enero es bastante menor; el resto es reclasificación y menor financiación, no inmovilización nueva.</li>
     <li>El capital es <b>casi todo inventario</b> (bienes de cambio ≈ 90% del total): es el principal capital inmovilizado y el foco de liberación de caja.</li>
     <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,0%): crece el capital y baja el retorno por peso invertido.</li>
     <li>En nov (estim.) <b>se achica la financiación de proveedores</b> (deudas comerciales −$4.261 M → −$2.145 M): más stock financiado con capital propio.</li>
@@ -296,7 +268,7 @@ function compChart(host,D,mode){
  host.innerHTML="";
  const tOf=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode)+dOf(d,mode);
  const posTop=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode);
- const W=1000,H=452,P={l:52,r:16,t:50,b:38};
+ const W=1000,H=452,P={l:52,r:120,t:50,b:38};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
  const sc=nice(Math.min(...D.map(d=>dOf(d,mode))),Math.max(...D.map(d=>posTop(d))),6);
  const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
@@ -323,6 +295,13 @@ function compChart(host,D,mode){
    const yt=Y(posTop(d));
    svg.appendChild(TX(cx,yt-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
    svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ // 5) variación de noviembre vs enero (cambia con el modo), a la derecha de la última barra
+ const e0=tOf(D[0]), eN=tOf(D[D.length-1]), dv=eN-e0, pc=dv/e0*100;
+ const ax=W-P.r+12, ay=Math.max(Y(eN),P.t+30), cxN=P.l+gw*(D.length-0.5);
+ svg.appendChild(E("line",{x1:cxN+gw*0.33+2,y1:Y(eN),x2:ax-4,y2:ay-20,stroke:css("--line"),"stroke-width":1.2}));
+ svg.appendChild(TX(ax,ay-24,"nov vs ene '26",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));
+ svg.appendChild(TX(ax,ay-2,(dv>=0?"+":"")+Math.round(pc)+"%",{"text-anchor":"start",fill:css("--accent"),"font-size":19,"font-weight":800,"font-family":"IBM Plex Mono"}));
+ svg.appendChild(TX(ax,ay+17,(dv>=0?"+":"")+fM(dv),{"text-anchor":"start",fill:css("--ink"),"font-size":11.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
  host.appendChild(svg);
 }
 function compTable(D,mode){
@@ -336,33 +315,6 @@ function compRender(mode){compChart(c3,COMP,mode);compTable(COMP,mode);
  document.querySelectorAll('#invtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
 document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
 compRender("nom");
-
-/* ---- 3b. comparación Enero vs Noviembre (comparable) ---- */
-const CMP=[
- {m:"Ene '26",      bienes:9992, cred:3181, otros:1456, deudas:-4860},
- {m:"Nov '26",      bienes:12976,cred:4353, otros:1659, deudas:-2145},
- {m:"Nov '26 comp.",bienes:11251,cred:4353, otros:1659, deudas:-5124}];
-function cmpChart(host){
- host.innerHTML="";
- const D=CMP,W=560,H=440,P={l:50,r:14,t:46,b:56};
- const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const tot=d=>d.bienes+d.cred+d.otros+d.deudas, posTop=d=>d.bienes+d.cred+d.otros;
- const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(posTop)),6);
- const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
- sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
-   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10,"font-family":"IBM Plex Mono"}));});
- const col=[["bienes",css("--k1")],["cred",css("--k3")],["otros",css("--k4")]];
- const seg=(cx,y0,y1,v,c)=>{if(y0-y1>14)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.6,"font-weight":600,"font-family":"IBM Plex Mono",stroke:c,"stroke-width":2.2,"paint-order":"stroke"}));};
- D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.5,x=cx-bw/2;let acc=0;
-   col.forEach(([k,c])=>{const v=d[k],y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));seg(cx,y1,y0,v,c);});
-   const yv=Y(d.deudas),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));seg(cx,y0,yv,d.deudas,css("--k2"));
-   svg.appendChild(TX(cx,Y(posTop(d))-9,fM(tot(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":12.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
-   svg.appendChild(TX(cx,H-P.b+16,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":10,"font-family":"IBM Plex Mono"}));});
- const gl=(i,txt,c)=>svg.appendChild(TX(P.l+gw*(i+0.5),H-P.b+32,txt,{"text-anchor":"middle",fill:c,"font-size":10.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
- gl(0,"base",css("--slate"));gl(1,"ene→nov +72%",css("--bad"));gl(2,"comparable +24%",css("--good"));
- host.appendChild(svg);
-}
-cmpChart(document.getElementById('c3cmp'));
 
 /* ---- 4. capital de trabajo por marca, serie mensual (ene–oct) ---- */
 const BMES=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
