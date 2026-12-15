@@ -301,16 +301,26 @@ const BTOT=BMES.map((_,i)=>BRANDS.reduce((s,b)=>s+BDATA[b][i],0));
 // leyenda
 brleg.innerHTML=BRANDS.map((b,j)=>`<span><i class="sw sq" style="background:${BCOL[j]}"></i>${b}</span>`).join("");
 (function(){const host=c5;host.innerHTML="";
- const W=1000,H=430,P={l:54,r:16,t:40,b:34};
+ const W=1000,H=440,P={l:54,r:20,t:40,b:34};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
  const sc=nice(0,Math.max(...BTOT),6);
  const gw=(W-P.l-P.r)/BMES.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
    svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
- BMES.forEach((m,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.64,x=cx-bw/2;let acc=0;
+ const THR=14;
+ BMES.forEach((m,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.56,x=cx-bw/2;let acc=0;const thin=[];
    BRANDS.forEach((b,j)=>{const v=BDATA[b][i];if(v<=0)return;const y1=Y(acc+v),y0=Y(acc);acc+=v;
      svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:BCOL[j]}));
-     if(y0-y1>15)svg.appendChild(TX(cx,(y0+y1)/2+3,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.2,"font-weight":600,"font-family":"IBM Plex Mono",stroke:BCOL[j],"stroke-width":2,"paint-order":"stroke"}));});
+     if(y0-y1>THR)svg.appendChild(TX(cx,(y0+y1)/2+3,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.2,"font-weight":600,"font-family":"IBM Plex Mono",stroke:BCOL[j],"stroke-width":2,"paint-order":"stroke"}));
+     else thin.push({ym:(y0+y1)/2,v,c:BCOL[j]});});
+   // etiquetas externas para segmentos finos, con guía y sin solaparse
+   const left=i>=8;                       // sep/oct: etiquetas a la izquierda
+   thin.sort((a,b)=>a.ym-b.ym);
+   let prev=-99;
+   thin.forEach(t=>{let ly=Math.max(t.ym,prev+10);prev=ly;
+     const lx=left?x-6:x+bw+6, tx=left?lx-2:lx+2;
+     svg.appendChild(E("path",{d:`M${left?x:x+bw} ${t.ym} L${lx} ${ly}`,stroke:t.c,"stroke-width":1,fill:"none"}));
+     svg.appendChild(TX(tx,ly+3,fM(t.v).replace("$",""),{"text-anchor":left?"end":"start",fill:t.c,"font-size":8,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":2.6,"paint-order":"stroke"}));});
    svg.appendChild(TX(cx,Y(acc)-8,fM(BTOT[i]),{"text-anchor":"middle",fill:css("--ink"),"font-size":11,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));
    svg.appendChild(TX(cx,H-P.b+18,m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
  host.appendChild(svg);
