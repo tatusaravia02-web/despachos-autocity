@@ -95,7 +95,11 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
   </div>
   <div id=c3></div>
   <table id=t3></table>
-  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; nov-26 del estimativo (balance 11). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales).</div>
+  <div class=est><b>Aclaraciones (*):</b><br>
+  · <b>Bienes de cambio — junio:</b> el salto del inventario se debe al cambio de criterio de los vehículos de AutocityFlex (pasan a integrar bienes de cambio).<br>
+  · <b>Bienes de cambio — agosto:</b> incluye $1.213 M de facturas pendientes de recibir, contabilizadas dentro de bienes de cambio.<br>
+  · <b>Deudas comerciales — noviembre:</b> la caída de la financiación de proveedores responde al cambio de criterio de pronto pago, por $3.188 M.<br>
+  <span style="opacity:.85">Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; nov-26 del estimativo (balance 11). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales).</span></div>
 </div>
 
 <div class=card>
@@ -266,10 +270,11 @@ function compChart(host,D,mode){
  svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--slate"),"stroke-width":1.8,"stroke-dasharray":"5 3","stroke-linejoin":"round"}));
  D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(tOf(d));svg.appendChild(E("circle",{cx,cy:y,r:2.6,fill:css("--slate"),stroke:css("--surface"),"stroke-width":1.4}));});
  // 3) etiquetas de segmento (encima de la línea, con halo del color del segmento)
- const lbl=(cx,y0,y1,v,halo)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"}));};
+ const lbl=(cx,y0,y1,v,halo,mk)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$","")+(mk||""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"}));};
  D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
-   [[bOf(d,mode),css("--k1")],[cOf(d,mode),css("--k3")],[oOf(d,mode),css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c);});
-   lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"));
+   const bMk=(i===5||i===7)?" *":"";              // bienes de cambio: jun y ago
+   [[bOf(d,mode),css("--k1"),bMk],[cOf(d,mode),css("--k3"),""],[oOf(d,mode),css("--k4"),""]].forEach(([v,c,mk])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c,mk);});
+   lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"),(i===10)?" *":"");  // deudas comerciales: nov
    // 4) TOTAL de capital de trabajo, bien arriba de cada barra
    const yt=Y(posTop(d));
    svg.appendChild(TX(cx,yt-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
