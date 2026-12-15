@@ -79,7 +79,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 
 <div class=card>
   <h2>3 · Composición del capital de trabajo</h2>
-  <div class=cap>Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). La línea negra marca el capital de trabajo neto (total). Los valores de cada componente están etiquetados; el total mes a mes, en la tabla. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
+  <div class=cap>Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). El <b>total del capital de trabajo neto está arriba de cada barra</b>; la línea punteada marca su evolución. Cada componente está etiquetado dentro de su segmento. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
   <div class=toggle id=invtoggle>
     <span class=tlabel>Vista:</span>
     <button data-mode=nom>Nominal</button>
@@ -91,7 +91,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
     <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
     <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
     <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
-    <span><i class="sw sq" style="background:var(--ink)"></i>Capital de trabajo neto (línea)</span>
+    <span><i class="sw" style="background:var(--slate)"></i>Capital de trabajo neto (total arriba + línea)</span>
   </div>
   <div id=c3></div>
   <table id=t3></table>
@@ -99,7 +99,21 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 </div>
 
 <div class=card>
-  <h2>4 · Base del deflactado — aumento de listas de precios</h2>
+  <h2>4 · Composición del capital de trabajo por marca — noviembre 2026</h2>
+  <div class=cap>Mismo desglose que el panel 3, abierto por marca (noviembre, único mes con capital de trabajo por marca). Sobre cero: inventario + créditos + otros; bajo cero: deudas comerciales. El <b>total del capital de trabajo está arriba de cada barra</b>. <b>Otros*</b> agrupa unidades no asignadas a las 5 marcas.</div>
+  <div class=legend>
+    <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
+    <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
+    <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
+    <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
+  </div>
+  <div id=c5></div>
+  <table id=t5></table>
+  <div class=est>Fuente: PV · Capital de Trabajo 11.26 (base octubre), pivot por empresa. Mapeo: Avant=1, Tagle=4, Motcor=5, Nix=6, Rubic=8; Otros* = empresas 7/18/21/25. La suma de marcas reconcilia con el total AUTOCITY ($16.573 M). <b>No hay serie mensual por marca</b>: los cuadros de ene–oct sólo abren por área de proceso (repuestos, taller…), no por marca.</div>
+</div>
+
+<div class=card>
+  <h2>5 · Base del deflactado — aumento de listas de precios</h2>
   <div class=cap>Aumento mensual de lista por marca (%). La columna Autocity (ponderada) es el índice usado para pasar el capital de trabajo a términos reales.</div>
   <table id=t4></table>
 </div>
@@ -236,20 +250,30 @@ const dOf=(d,m)=>m==="realall"?d.deudasR:d.deudas;
 function compChart(host,D,mode){
  host.innerHTML="";
  const tOf=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode)+dOf(d,mode);
- const W=1000,H=430,P={l:52,r:16,t:30,b:38};
+ const posTop=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode);
+ const W=1000,H=452,P={l:52,r:16,t:50,b:38};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const sc=nice(Math.min(...D.map(d=>dOf(d,mode))),Math.max(...D.map(d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode))),6);
+ const sc=nice(Math.min(...D.map(d=>dOf(d,mode))),Math.max(...D.map(d=>posTop(d))),6);
  const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
    svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
- const lbl=(cx,y0,y1,v)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono"}));};
+ // 1) barras (sólo rectángulos)
  D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.66,x=cx-bw/2;let acc=0;
-   [[bOf(d,mode),css("--k1")],[cOf(d,mode),css("--k3")],[oOf(d,mode),css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));lbl(cx,y0,y1,v);});
-   const yv=Y(dOf(d,mode)),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));lbl(cx,y0,yv,dOf(d,mode));
-   svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+   [[bOf(d,mode),css("--k1")],[cOf(d,mode),css("--k3")],[oOf(d,mode),css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));});
+   const yv=Y(dOf(d,mode)),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));});
+ // 2) línea de capital neto (debajo de las etiquetas)
  const dln=D.map((d,i)=>(i?"L":"M")+(P.l+gw*(i+0.5))+" "+Y(tOf(d))).join(" ");
- svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--ink"),"stroke-width":2.4,"stroke-linejoin":"round"}));
- D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(tOf(d));svg.appendChild(E("circle",{cx,cy:y,r:2.8,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));});
+ svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--slate"),"stroke-width":1.8,"stroke-dasharray":"5 3","stroke-linejoin":"round"}));
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(tOf(d));svg.appendChild(E("circle",{cx,cy:y,r:2.6,fill:css("--slate"),stroke:css("--surface"),"stroke-width":1.4}));});
+ // 3) etiquetas de segmento (encima de la línea, con halo del color del segmento)
+ const lbl=(cx,y0,y1,v,halo)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"}));};
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
+   [[bOf(d,mode),css("--k1")],[cOf(d,mode),css("--k3")],[oOf(d,mode),css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c);});
+   lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"));
+   // 4) TOTAL de capital de trabajo, bien arriba de cada barra
+   const yt=Y(posTop(d));
+   svg.appendChild(TX(cx,yt-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
  host.appendChild(svg);
 }
 function compTable(D,mode){
@@ -264,7 +288,43 @@ function compRender(mode){compChart(c3,COMP,mode);compTable(COMP,mode);
 document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
 compRender("nom");
 
-/* ---- 4. tabla listas ---- */
+/* ---- 4. composición por marca (noviembre) ---- */
+const BR=[
+ {m:"Avant",bienes:3829,cred:983,otros:911,deudas:-377},
+ {m:"Motcor",bienes:2831,cred:657,otros:668,deudas:-308},
+ {m:"Otros*",bienes:1831,cred:459,otros:602,deudas:-705},
+ {m:"Tagle",bienes:1381,cred:589,otros:291,deudas:-283},
+ {m:"Nix",bienes:1245,cred:632,otros:321,deudas:-262},
+ {m:"Rubic",bienes:1066,cred:131,otros:219,deudas:-136}];
+function brandChart(host,D){
+ host.innerHTML="";
+ const posTop=d=>d.bienes+d.cred+d.otros, tOf=d=>posTop(d)+d.deudas;
+ const W=1000,H=400,P={l:52,r:16,t:48,b:34};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(d=>posTop(d))),6);
+ const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.6,x=cx-bw/2;let acc=0;
+   [[d.bienes,css("--k1")],[d.cred,css("--k3")],[d.otros,css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));});
+   svg.appendChild(E("rect",{x,y:Y(0),width:bw,height:Y(d.deudas)-Y(0),fill:css("--k2")}));});
+ const lbl=(cx,y0,y1,v,halo)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":9,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"}));};
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
+   [[d.bienes,css("--k1")],[d.cred,css("--k3")],[d.otros,css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c);});
+   lbl(cx,Y(0),Y(d.deudas),d.deudas,css("--k2"));
+   svg.appendChild(TX(cx,Y(posTop(d))-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono"}));});
+ host.appendChild(svg);
+}
+brandChart(c5,BR);
+(function(){const tot=16573;
+ let h=`<thead><tr><th>Marca</th><th>Inventario</th><th>Créditos</th><th>Deudas com.</th><th>Otros</th><th>Capital de trabajo</th><th>% del total</th></tr></thead><tbody>`;
+ BR.forEach(d=>{const t=d.bienes+d.cred+d.otros+d.deudas;
+  h+=`<tr><td>${d.m}</td><td class=mono>${fM(d.bienes)}</td><td class=mono>${fM(d.cred)}</td><td class="mono neg">${fM(d.deudas)}</td><td class=mono>${fM(d.otros)}</td><td class=mono style="font-weight:700">${fM(t)}</td><td class=mono>${(t/tot*100).toFixed(0)}%</td></tr>`;});
+ h+=`<tr class=tot><td>AUTOCITY</td><td class=mono>12.829</td><td class=mono>4.165</td><td class="mono neg">-2.070</td><td class=mono>1.649</td><td class=mono style="font-weight:700">${fM(tot)}</td><td class=mono>100%</td></tr>`;
+ t5.innerHTML=h+"</tbody>";})();
+
+/* ---- 5. tabla listas ---- */
 (function(){
  const B=["Avant","Motcor","Rubic","Nix","Rolen","Tagle","Autocity"];
  const R=[["ene '26",[2.5,2.5,2.5,2.0,2.0,1.5,2.2]],["feb '26",[1.2,1.5,1.5,1.5,1.0,2.0,1.4]],["mar '26",[0,0,0,2.0,0,1.0,0.5]],["abr '26",[0,0,0,1.0,0,1.0,0.3]],["may '26",[0.3,0.3,0.3,2.0,0,1.5,0.7]],["jun '26",[0,0,0,2.0,0,3.5,0.9]],["jul '26",[4.0,4.0,4.0,2.0,2.0,2.0,3.0]],["ago '26",[1.3,1.3,1.3,2.0,1.0,2.0,1.5]],["sep '26",[3.0,3.0,3.0,2.0,0,2.5,2.4]],["oct '26",[1.8,1.8,1.8,1.5,0.5,1.5,1.5]],["nov '26",[2.0,2.0,2.0,1.5,0.7,2.0,1.7]]];
