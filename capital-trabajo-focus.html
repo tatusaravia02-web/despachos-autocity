@@ -202,8 +202,8 @@ function lineChart(host,L,s1,s2){
  s1.data.forEach((v,i)=>svg.appendChild(E("circle",{cx:X(i),cy:Y(v),r:3.4,fill:s1.c})));
  // etiquetas nominal (abajo de su línea, con halo) — la nominal es la línea inferior
  s1.data.forEach((v,i)=>svg.appendChild(TX(X(i),Y(v)+17,fM(v).replace("$",""),{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
- // etiquetas real (arriba de su línea, con halo) en extremos y picos — la real es la superior
- [0,7,10].forEach(i=>svg.appendChild(TX(X(i),Y(s2.data[i])-9,fM(s2.data[i]).replace("$",""),{"text-anchor":"middle",fill:s2.c,"font-size":10,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
+ // etiquetas real (arriba de su línea, con halo) en todos los meses — la real es la superior
+ s2.data.forEach((v,i)=>svg.appendChild(TX(X(i),Y(v)-9,fM(v).replace("$",""),{"text-anchor":"middle",fill:s2.c,"font-size":10,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
  host.appendChild(svg);
 }
 lineChart(c1,ML,{data:CTn,c:css("--ink")},{data:CTr,c:css("--k2")});
