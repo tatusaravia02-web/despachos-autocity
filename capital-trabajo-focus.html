@@ -27,6 +27,11 @@ h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacin
 .cap{color:var(--slate);font-size:12.5px;margin-bottom:12px}
 .legend{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 10px;font-size:12px;color:var(--slate)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
+.toggle{display:flex;align-items:center;gap:7px;margin:2px 0 12px;font-size:12px;flex-wrap:wrap}
+.toggle .tlabel{color:var(--slate);font-weight:600}
+.toggle button{font-family:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--slate);padding:4px 12px;border-radius:7px;cursor:pointer;transition:.12s}
+.toggle button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.toggle button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
 .sw{width:14px;height:3px;border-radius:2px;display:inline-block}.sw.sq{height:11px;width:11px;border-radius:3px}.sw.ds{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px);height:0;border-top:3px dashed}
 svg{width:100%;height:auto;display:block;overflow:visible}
 .take{margin-top:10px;font-size:13px;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:9px 13px}
@@ -50,25 +55,34 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 
 <div class=card>
   <h2>1 · Capital de trabajo: nominal vs. real</h2>
-  <div class=cap>Capital de trabajo total a fin de mes. La línea punteada descuenta el aumento de listas de precios (índice ponderado Autocity, base ene-26). La brecha entre ambas = recomposición por precios.</div>
+  <div class=cap>Capital de trabajo total a fin de mes. La línea punteada deflacta el <b>inventario</b> por el aumento de listas (índice ponderado Autocity, base ene-26); créditos y deudas son monetarios y van nominales. La brecha entre ambas = recomposición de precios del stock.</div>
   <div class=legend>
     <span><i class="sw sq" style="background:var(--ink)"></i>Capital de trabajo nominal</span>
     <span><i class="sw ds" style="color:var(--k2)"></i>Capital de trabajo real (pesos ene-26)</span>
   </div>
   <div id=c1></div>
-  <div class=take><b>+69,6% nominal pero +47,8% real</b> en 2026. Aun descontando la inflación de listas (17,3% acum.), el capital inmovilizado se expandió casi la mitad: no es sólo precios.</div>
+  <div class=take><b>+69,6% nominal pero +52,7% real</b> en 2026. Aun deflactando el inventario por el aumento de listas, el capital inmovilizado real creció fuerte: no es sólo recomposición por precios.</div>
 </div>
 
 <div class=card>
-  <h2>2 · Rentabilidad sobre el capital de trabajo</h2>
-  <div class=cap>Resultado neto del mes ÷ capital de trabajo total. Mide cuánto rinde cada peso inmovilizado.</div>
+  <h2>2 · Resultado operativo y rentabilidad sobre el capital</h2>
+  <div class=cap>Barras: <b>resultado operativo de posventa</b> ($ M — bienes + servicios, sin resultados de stock). Línea: <b>rentabilidad sobre el capital</b> (resultado neto ÷ capital de trabajo, eje derecho).</div>
+  <div class=legend>
+    <span><i class="sw sq" style="background:var(--accent)"></i>Resultado operativo ($ M)</span>
+    <span><i class="sw" style="background:var(--ink)"></i>Rentabilidad s/ capital (%)</span>
+  </div>
   <div id=c2></div>
-  <div class=take>Volátil y <b>decreciente al cierre: 6,7% (sep) → 6,0% (oct) → 4,1% (nov est.)</b>. El capital sube y el retorno por peso invertido baja.</div>
+  <div class=take>La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,1% (nov est.)</b>. El resultado operativo de nov ($515 M) baja vs. sep–oct por la compresión de margen de repuestos, mientras el capital sigue subiendo.</div>
 </div>
 
 <div class=card>
   <h2>3 · Composición del capital de trabajo</h2>
-  <div class=cap>Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). La línea negra marca el capital de trabajo neto (total).</div>
+  <div class=cap>Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). La línea negra marca el capital de trabajo neto (total). Los valores de cada componente están etiquetados; el total mes a mes, en la tabla.</div>
+  <div class=toggle id=invtoggle>
+    <span class=tlabel>Inventario:</span>
+    <button data-mode=nom>Nominal</button>
+    <button data-mode=real>Deflactado por listas</button>
+  </div>
   <div class=legend>
     <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
     <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
@@ -90,7 +104,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 <div class="card concl">
   <h2>Diagnóstico — expansión ineficiente del capital de trabajo</h2>
   <ul>
-    <li>El capital de trabajo creció de <b>$9.769 M (ene) a $16.573 M (nov est.)</b>: +69,6% nominal, <b>+47,8% real</b>. La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
+    <li>El capital de trabajo creció de <b>$9.769 M (ene) a $16.573 M (nov est.)</b>: +69,6% nominal, <b>+52,7% real</b> (deflactando el inventario por listas). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
     <li>El capital es <b>casi todo inventario</b> (bienes de cambio ≈ 90% del total): es el principal capital inmovilizado y el foco de liberación de caja.</li>
     <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,1%): crece el capital y baja el retorno por peso invertido.</li>
     <li>En nov (estim.) <b>se achica la financiación de proveedores</b> (deudas comerciales −$4.261 M → −$2.070 M): más stock financiado con capital propio.</li>
@@ -108,14 +122,15 @@ function TX(x,y,s,a){const e=E("text",Object.assign({x,y},a));e.textContent=s;re
 const fM=v=>(v<0?"-":"")+"$"+Math.abs(Math.round(v)).toLocaleString("es-AR");
 const ML=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
 const CTn=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16573];
-const CTr=[9769,9984,10283,10947,11654,12216,11561,12859,13952,13912,14441];
-const RN=[593,339,974,756,586,586,934,486,1044,947,675];
+const CTr=[9769,9984,10284,10947,11668,12249,11584,12885,14080,14094,14922];  // real: inventario deflactado por listas (base ene-26)
+const RN=[593,339,974,756,586,586,934,486,1044,947,675];       // resultado neto
+const RO=[417,111,657,625,326,550,667,704,923,753,515];        // resultado operativo posventa (bienes+servicios, sin stock)
 
 /* KPIs */
 (function(){
  const k=[["Capital de trabajo · nov-26","$16.573 M","+5,6% vs oct","wn"],
   ["Crecimiento 2026 · nominal","+69,6%","ene → nov","dn"],
-  ["Crecimiento 2026 · real","+47,8%","deflactado por listas","dn"],
+  ["Crecimiento 2026 · real","+52,7%","inventario deflactado","dn"],
   ["Inflación de listas 2026","17,3%","acum. ponderado","nt"],
   ["Inventario / capital","≈ 90%","el capital es casi todo stock","wn"],
   ["Rentabilidad s/ capital · nov","4,1%","desde 6,0% en oct","dn"]];
@@ -165,50 +180,69 @@ function barChart(host,L,data,fmt,color){
    svg.appendChild(TX(x+w/2,H-P.b+18,L[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
  host.appendChild(svg);
 }
-barChart(c2,ML,RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1)),v=>v.toFixed(1)+"%",css("--accent"));
+function comboBL(host,L,bars,line){
+ const W=1000,H=320,P={l:50,r:52,t:26,b:46};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const sb=nice(0,Math.max(...bars.data),5), sl=nice(0,Math.max(...line.data),5);
+ const bw0=(W-P.l-P.r)/L.length, Yb=v=>P.t+(H-P.t-P.b)*(1-(v-sb.lo)/(sb.hi-sb.lo)), Yl=v=>P.t+(H-P.t-P.b)*(1-(v-sl.lo)/(sl.hi-sl.lo));
+ sb.t.forEach(tv=>{const y=Yb(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+tv,{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
+ sl.t.forEach(tv=>svg.appendChild(TX(W-P.r+8,Yl(tv)+3,tv+"%",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
+ bars.data.forEach((v,i)=>{const x=P.l+bw0*i+bw0*0.24,w=bw0*0.52,y=Yb(v),y0=Yb(0);
+   svg.appendChild(E("rect",{x,y,width:w,height:y0-y,fill:css("--accent"),rx:3}));
+   svg.appendChild(TX(x+w/2,y-5,"$"+v,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+   svg.appendChild(TX(x+w/2,H-P.b+18,L[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ const dl=line.data.map((v,i)=>(i?"L":"M")+(P.l+bw0*(i+0.5))+" "+Yl(v)).join(" ");
+ svg.appendChild(E("path",{d:dl,fill:"none",stroke:css("--ink"),"stroke-width":2.6,"stroke-linejoin":"round"}));
+ line.data.forEach((v,i)=>{const cx=P.l+bw0*(i+0.5),y=Yl(v);svg.appendChild(E("circle",{cx,cy:y,r:3,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));
+   svg.appendChild(TX(cx,y-7,v.toFixed(1)+"%",{"text-anchor":"middle","font-size":9,"font-weight":700,"font-family":"IBM Plex Mono",fill:css("--ink"),stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"}));});
+ host.appendChild(svg);
+}
+comboBL(c2,ML,{data:RO},{data:RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1))});
 
-/* ---- 3. composición ene–nov ---- */
+/* ---- 3. composición ene–nov (toggle nominal / inventario deflactado) ---- */
 const COMP=[
- {m:"ene '26",bienes:9992,cred:3181,otros:1456,deudas:-4860,total:9769},
- {m:"feb '26",bienes:10070,cred:3665,otros:1512,deudas:-5124,total:10124},
- {m:"mar '26",bienes:10364,cred:3241,otros:1579,deudas:-4706,total:10479},
- {m:"abr '26",bienes:11246,cred:3644,otros:1106,deudas:-4806,total:11189},
- {m:"may '26",bienes:11510,cred:3460,otros:1260,deudas:-4235,total:11995},
- {m:"jun '26",bienes:11837,cred:3750,otros:1456,deudas:-4355,total:12687},
- {m:"jul '26",bienes:12017,cred:4052,otros:1258,deudas:-4960,total:12367},
- {m:"ago '26",bienes:13638,cred:3681,otros:1326,deudas:-4683,total:13962},
- {m:"sep '26",bienes:14238,cred:3461,otros:1879,deudas:-4066,total:15512},
- {m:"oct '26",bienes:14101,cred:3592,otros:2267,deudas:-4261,total:15700},
- {m:"nov '26*",bienes:12829,cred:4165,otros:1649,deudas:-2070,total:16573}];
-function compChart(host,D){
+ {m:"ene '26",bienes:9992,bienesR:9992,cred:3181,otros:1456,deudas:-4860},
+ {m:"feb '26",bienes:10070,bienesR:9931,cred:3665,otros:1512,deudas:-5124},
+ {m:"mar '26",bienes:10364,bienesR:10170,cred:3241,otros:1579,deudas:-4706},
+ {m:"abr '26",bienes:11246,bienesR:11003,cred:3644,otros:1106,deudas:-4806},
+ {m:"may '26",bienes:11510,bienesR:11183,cred:3460,otros:1260,deudas:-4235},
+ {m:"jun '26",bienes:11837,bienesR:11398,cred:3750,otros:1456,deudas:-4355},
+ {m:"jul '26",bienes:12017,bienesR:11234,cred:4052,otros:1258,deudas:-4960},
+ {m:"ago '26",bienes:13638,bienesR:12561,cred:3681,otros:1326,deudas:-4683},
+ {m:"sep '26",bienes:14238,bienesR:12806,cred:3461,otros:1879,deudas:-4066},
+ {m:"oct '26",bienes:14101,bienesR:12496,cred:3592,otros:2267,deudas:-4261},
+ {m:"nov '26*",bienes:12829,bienesR:11178,cred:4165,otros:1649,deudas:-2070}];
+function compChart(host,D,mode){
+ host.innerHTML="";
+ const bOf=d=>mode==="real"?d.bienesR:d.bienes;
  const W=1000,H=430,P={l:52,r:16,t:30,b:38};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(d=>d.bienes+d.cred+d.otros)),6);
+ const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(d=>bOf(d)+d.cred+d.otros)),6);
  const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
    svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
- const segs=[["bienes",css("--k1")],["cred",css("--k3")],["otros",css("--k4")]];
+ const lbl=(cx,y0,y1,v)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono"}));};
  D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.66,x=cx-bw/2;let acc=0;
-   segs.forEach(([k,c])=>{const v=d[k],y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));});
-   const yv=Y(d.deudas),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));
-   const yb=Y(d.bienes),yb0=Y(0);if(yb0-yb>16)svg.appendChild(TX(cx,(yb0+yb)/2+4,fM(d.bienes).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":9.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+   [["bienes",bOf(d),css("--k1")],["cred",d.cred,css("--k3")],["otros",d.otros,css("--k4")]].forEach(([k,v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));lbl(cx,y0,y1,v);});
+   const yv=Y(d.deudas),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));lbl(cx,y0,yv,d.deudas);
    svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
- // línea de capital de trabajo neto
- const dln=D.map((d,i)=>(i?"L":"M")+(P.l+gw*(i+0.5))+" "+Y(d.total)).join(" ");
- svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--ink"),"stroke-width":2.6,"stroke-linejoin":"round"}));
- D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(d.total);
-   svg.appendChild(E("circle",{cx,cy:y,r:3,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));
-   svg.appendChild(TX(cx,y-8,fM(d.total).replace("$",""),{"text-anchor":"middle","font-size":9,"font-weight":700,"font-family":"IBM Plex Mono",fill:css("--ink"),stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));});
+ const dln=D.map((d,i)=>(i?"L":"M")+(P.l+gw*(i+0.5))+" "+Y(bOf(d)+d.cred+d.otros+d.deudas)).join(" ");
+ svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--ink"),"stroke-width":2.4,"stroke-linejoin":"round"}));
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(bOf(d)+d.cred+d.otros+d.deudas);svg.appendChild(E("circle",{cx,cy:y,r:2.8,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));});
  host.appendChild(svg);
 }
-compChart(c3,COMP);
-// tabla composición — meses en filas
-(function(){
- let h="<thead><tr><th>Mes</th><th>Inventario</th><th>Créditos</th><th>Deudas com.</th><th>Otros</th><th>Capital de trabajo</th><th>Invent. %</th></tr></thead><tbody>";
- COMP.forEach(d=>{const inv=d.bienes/d.total*100;const tot=d.m.startsWith("nov");
-  h+=`<tr class="${tot?'tot':''}"><td>${d.m}</td><td class=mono>${fM(d.bienes)}</td><td class=mono>${fM(d.cred)}</td><td class="mono neg">${fM(d.deudas)}</td><td class=mono>${fM(d.otros)}</td><td class=mono style="font-weight:700">${fM(d.total)}</td><td class=mono>${inv.toFixed(0)}%</td></tr>`;});
+function compTable(D,mode){
+ const bOf=d=>mode==="real"?d.bienesR:d.bienes;
+ let h=`<thead><tr><th>Mes</th><th>${mode==="real"?"Invent. (defl.)":"Inventario"}</th><th>Créditos</th><th>Deudas com.</th><th>Otros</th><th>Capital de trabajo</th><th>Invent. %</th></tr></thead><tbody>`;
+ D.forEach(d=>{const b=bOf(d),t=b+d.cred+d.otros+d.deudas,inv=b/t*100,tot=d.m.startsWith("nov");
+  h+=`<tr class="${tot?'tot':''}"><td>${d.m}</td><td class=mono>${fM(b)}</td><td class=mono>${fM(d.cred)}</td><td class="mono neg">${fM(d.deudas)}</td><td class=mono>${fM(d.otros)}</td><td class=mono style="font-weight:700">${fM(t)}</td><td class=mono>${inv.toFixed(0)}%</td></tr>`;});
  t3.innerHTML=h+"</tbody>";
-})();
+}
+function compRender(mode){compChart(c3,COMP,mode);compTable(COMP,mode);
+ document.querySelectorAll('#invtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
+document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
+compRender("nom");
 
 /* ---- 4. tabla listas ---- */
 (function(){
