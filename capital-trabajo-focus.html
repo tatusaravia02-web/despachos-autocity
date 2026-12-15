@@ -65,14 +65,16 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 </div>
 
 <div class=card>
-  <h2>2 · Resultado operativo y rentabilidad sobre el capital</h2>
-  <div class=cap>Barras: <b>resultado operativo de posventa</b> ($ M — bienes + servicios, sin resultados de stock). Línea: <b>rentabilidad sobre el capital</b> (resultado neto ÷ capital de trabajo, eje derecho).</div>
+  <h2>2 · Resultado y rentabilidad sobre el capital</h2>
+  <div class=cap>Barras apiladas: <b>resultado operativo de posventa</b> (bienes + servicios) + <b>resultado de stock</b> (tenencia) = <b>resultado neto</b> ($ M, total etiquetado arriba). El stock negativo resta (segmento rojo). Línea: <b>rentabilidad sobre el capital</b> (resultado neto ÷ capital de trabajo, eje derecho).</div>
   <div class=legend>
-    <span><i class="sw sq" style="background:var(--accent)"></i>Resultado operativo ($ M)</span>
+    <span><i class="sw sq" style="background:var(--accent)"></i>Operativo (bienes+serv.)</span>
+    <span><i class="sw sq" style="background:var(--good)"></i>Resultado de stock (+)</span>
+    <span><i class="sw sq" style="background:var(--bad)"></i>Resultado de stock (−)</span>
     <span><i class="sw" style="background:var(--ink)"></i>Rentabilidad s/ capital (%)</span>
   </div>
   <div id=c2></div>
-  <div class=take>La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,1% (nov est.)</b>. El resultado operativo de nov ($515 M) baja vs. sep–oct por la compresión de margen de repuestos, mientras el capital sigue subiendo.</div>
+  <div class=take>La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,1% (nov est.)</b>. El resultado neto de nov ($675 M) baja vs. sep–oct ($1.044 M / $947 M): el operativo se comprime por el margen de repuestos y el aporte de stock se achica (+$160 M), mientras el capital sigue subiendo.</div>
 </div>
 
 <div class=card>
@@ -180,17 +182,28 @@ function barChart(host,L,data,fmt,color){
    svg.appendChild(TX(x+w/2,H-P.b+18,L[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
  host.appendChild(svg);
 }
-function comboBL(host,L,bars,line){
- const W=1000,H=320,P={l:50,r:52,t:26,b:46};
+function comboStack(host,L,oper,stock,line){
+ const W=1000,H=340,P={l:50,r:52,t:30,b:46};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const sb=nice(0,Math.max(...bars.data),5), sl=nice(0,Math.max(...line.data),5);
+ const neto=oper.map((v,i)=>v+stock[i]);
+ const topMax=Math.max(...oper.map((v,i)=>Math.max(v,neto[i])));
+ const sb=nice(0,topMax,5), sl=nice(0,Math.max(...line.data),5);
  const bw0=(W-P.l-P.r)/L.length, Yb=v=>P.t+(H-P.t-P.b)*(1-(v-sb.lo)/(sb.hi-sb.lo)), Yl=v=>P.t+(H-P.t-P.b)*(1-(v-sl.lo)/(sl.hi-sl.lo));
  sb.t.forEach(tv=>{const y=Yb(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
    svg.appendChild(TX(P.l-8,y+3,"$"+tv,{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
  sl.t.forEach(tv=>svg.appendChild(TX(W-P.r+8,Yl(tv)+3,tv+"%",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
- bars.data.forEach((v,i)=>{const x=P.l+bw0*i+bw0*0.24,w=bw0*0.52,y=Yb(v),y0=Yb(0);
-   svg.appendChild(E("rect",{x,y,width:w,height:y0-y,fill:css("--accent"),rx:3}));
-   svg.appendChild(TX(x+w/2,y-5,"$"+v,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+ oper.forEach((ov,i)=>{const x=P.l+bw0*i+bw0*0.24,w=bw0*0.52,y0=Yb(0);
+   // operativo (bienes+servicios)
+   const yo=Yb(ov);svg.appendChild(E("rect",{x,y:yo,width:w,height:y0-yo,fill:css("--accent"),rx:2}));
+   if(ov>120)svg.appendChild(TX(x+w/2,(yo+y0)/2+3,"$"+ov,{"text-anchor":"middle",fill:"#fff","font-size":8.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+   const sv=stock[i];
+   if(sv>=0){const ys=Yb(ov+sv);svg.appendChild(E("rect",{x,y:ys,width:w,height:yo-ys,fill:css("--good"),rx:2}));
+     if(sv>60)svg.appendChild(TX(x+w/2,(ys+yo)/2+3,"+"+sv,{"text-anchor":"middle",fill:"#fff","font-size":8,"font-weight":600,"font-family":"IBM Plex Mono"}));}
+   else{const yn=Yb(ov+sv);svg.appendChild(E("rect",{x,y:yo,width:w,height:yn-yo,fill:css("--bad"),rx:2}));
+     svg.appendChild(TX(x+w/2,yn+11,sv,{"text-anchor":"middle",fill:css("--bad"),"font-size":8,"font-weight":600,"font-family":"IBM Plex Mono"}));}
+   // total neto
+   const ytop=Yb(Math.max(ov,neto[i]));
+   svg.appendChild(TX(x+w/2,ytop-5,"$"+neto[i],{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
    svg.appendChild(TX(x+w/2,H-P.b+18,L[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
  const dl=line.data.map((v,i)=>(i?"L":"M")+(P.l+bw0*(i+0.5))+" "+Yl(v)).join(" ");
  svg.appendChild(E("path",{d:dl,fill:"none",stroke:css("--ink"),"stroke-width":2.6,"stroke-linejoin":"round"}));
@@ -198,7 +211,8 @@ function comboBL(host,L,bars,line){
    svg.appendChild(TX(cx,y-7,v.toFixed(1)+"%",{"text-anchor":"middle","font-size":9,"font-weight":700,"font-family":"IBM Plex Mono",fill:css("--ink"),stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"}));});
  host.appendChild(svg);
 }
-comboBL(c2,ML,{data:RO},{data:RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1))});
+const STK=RN.map((v,i)=>v-RO[i]);  // resultado de stock = neto - operativo
+comboStack(c2,ML,RO,STK,{data:RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1))});
 
 /* ---- 3. composición ene–nov (toggle nominal / inventario deflactado) ---- */
 const COMP=[
