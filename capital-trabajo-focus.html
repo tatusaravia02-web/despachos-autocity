@@ -52,6 +52,17 @@ td.pos{color:var(--good)}td.neg{color:var(--bad)}
 .notas li:last-child{margin-bottom:0}
 .notas .ast{color:var(--accent);font-size:18px;font-weight:800;line-height:1}
 .notas li .ast{font-size:15px;margin-right:4px}
+.cmpwrap{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.cmp-h{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:10px}
+.cmp-sub{font-weight:400;font-size:11.5px;color:var(--slate)}
+.cmp-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+@media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-bt{font-size:12.5px;color:var(--ink);line-height:1.5;margin-bottom:12px}
+table.bridge{width:100%;border-collapse:collapse;font-size:12px}
+table.bridge th{text-align:left;color:var(--slate);font-weight:600;border-bottom:1px solid var(--line);padding:4px 6px}
+table.bridge th:last-child,table.bridge td:last-child{text-align:right;font-family:"IBM Plex Mono"}
+table.bridge td{padding:4px 6px;border-bottom:1px solid var(--line)}
+table.bridge tr.tot td{font-weight:700;border-top:2px solid var(--line);border-bottom:none;color:var(--accent)}
 footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px solid var(--line);padding-top:12px}
 </style></head><body><div class=wrap>
 <div class=eyebrow>Autocity · Posventa · $ millones</div>
@@ -68,7 +79,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
     <span><i class="sw ds" style="color:var(--k2)"></i>Capital de trabajo real (pesos nov-26)</span>
   </div>
   <div id=c1></div>
-  <div class=take>En pesos de nov-26, el capital real pasó de <b>$11.244 M (ene) a $16.573 M (nov)</b>: <b>+47,4% real</b> contra <b>+69,6% nominal</b>. Aun en pesos constantes, el capital inmovilizado creció fuerte — no es sólo recomposición de precios del stock.</div>
+  <div class=take>En pesos de nov-26, el capital real pasó de <b>$11.244 M (ene) a $16.843 M (nov)</b>: <b>+49,8% real</b> contra <b>+72,4% nominal</b>. Aun en pesos constantes, el capital inmovilizado creció fuerte — no es sólo recomposición de precios del stock.</div>
 </div>
 
 <div class=card>
@@ -81,7 +92,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
     <span><i class="sw" style="background:var(--ink)"></i>Rentabilidad s/ capital (%)</span>
   </div>
   <div id=c2></div>
-  <div class=take>La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,1% (nov est.)</b>. El resultado neto de nov ($675 M) baja vs. sep–oct ($1.044 M / $947 M): el operativo se comprime por el margen de repuestos y el aporte de stock se achica (+$160 M), mientras el capital sigue subiendo.</div>
+  <div class=take>La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,0% (nov est.)</b>. El resultado neto de nov ($675 M) baja vs. sep–oct ($1.044 M / $947 M): el operativo se comprime por el margen de repuestos y el aporte de stock se achica (+$160 M), mientras el capital sigue subiendo.</div>
 </div>
 
 <div class=card>
@@ -101,21 +112,39 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
     <span><i class="sw" style="background:var(--slate)"></i>Capital de trabajo neto (total arriba + línea)</span>
   </div>
   <div id=c3></div>
+  <div class=cmpwrap>
+   <div class=cmp-h>Enero vs Noviembre · comparación comparable <span class=cmp-sub>(valores nominales, $ M)</span></div>
+   <div class=cmp-grid>
+    <div id=c3cmp></div>
+    <div class=cmp-bridge>
+     <div class=cmp-bt>Del aumento nominal <b>+$7.074 M (+72%)</b>, los cambios de criterio y reclasificaciones explican <b>+$4.703 M</b>. El aumento <b>comparable</b> (mismo criterio que enero) es <b>+$2.370 M (+24%)</b>.</div>
+     <table class=bridge>
+      <tr><th>Ajuste · nov reportado → comparable</th><th>$ M</th></tr>
+      <tr><td>Facturas a recibir (reclasif. a stock)</td><td>−801</td></tr>
+      <tr><td>Vehículos AutocityFlex (cambio de criterio)</td><td>−275</td></tr>
+      <tr><td>Leap Motor + Shandao (marcas nuevas)</td><td>−439</td></tr>
+      <tr><td>Pronto pago (restituir financiación)</td><td>−3.188</td></tr>
+      <tr class=tot><td>Total ajustes</td><td>−4.703</td></tr>
+     </table>
+    </div>
+   </div>
+  </div>
   <div class=notas>
    <div class=notas-h><span class=ast>✱</span> Aclaraciones</div>
    <ul>
-     <li><span class=ast>✱</span> <b>Bienes de cambio — junio:</b> el salto del inventario se debe al cambio de criterio de los vehículos de AutocityFlex (pasan a integrar bienes de cambio).</li>
+     <li><span class=ast>✱</span> <b>Bienes de cambio — junio:</b> el aumento se debe al cambio de criterio de los vehículos de AutocityFlex (pasan a integrar bienes de cambio), por $275 M.</li>
      <li><span class=ast>✱</span> <b>Bienes de cambio — agosto:</b> incluye $1.213 M de facturas pendientes de recibir, contabilizadas dentro de bienes de cambio.</li>
+     <li><span class=ast>✱</span> <b>Bienes de cambio — noviembre:</b> incluye un aumento por Leap Motor y Shandao de $439 M.</li>
      <li><span class=ast>✱</span> <b>Deudas comerciales — noviembre:</b> la caída de la financiación de proveedores responde al cambio de criterio de pronto pago, por $3.188 M.</li>
    </ul>
   </div>
   <table id=t3></table>
-  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; nov-26 del estimativo (balance 11). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales).</div>
+  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; <b>nov-26</b> del archivo «Capital de trabajo PV 2026» (se toma su columna de octubre, último cierre disponible). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). La comparación comparable ajusta noviembre por los cambios de criterio para medir el crecimiento a igual base que enero.</div>
 </div>
 
 <div class=card>
   <h2>4 · Bienes de cambio (inventario) por marca — serie mensual</h2>
-  <div class=cap>Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel 3 (ene $9.992 M → oct $14.101 M → nov $12.829 M). Los valores por marca están en la tabla. <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas (equivale a la vista "Inventario deflactado" del panel 3). <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con el panel 3.</div>
+  <div class=cap>Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel 3 (ene $9.992 M → oct $14.101 M → nov $12.976 M; en nov las 8 marcas suman $12.830 M y el resto, $146 M, son otras marcas). Los valores por marca están en la tabla. <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas (equivale a la vista "Inventario deflactado" del panel 3). <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con el panel 3.</div>
   <div class=toggle id=brtoggle>
     <span class=tlabel>Vista:</span>
     <button data-mode=nom>Nominal</button>
@@ -124,7 +153,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
   <div class=legend id=brleg></div>
   <div id=c5></div>
   <table id=t5></table>
-  <div class=est>Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual de operaciones; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo, igual que el panel 3): Avant, Tagle, Motcor, Nix y Rubic salen por nombre; Rolen, Shandao y Leapmotor se identifican por su empresa (continuidad de magnitud con octubre). La suma de marcas reconcilia con el total de bienes de cambio AUTOCITY de cada mes ($14.101 M en oct, $12.829 M en nov). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
+  <div class=est>Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual de operaciones; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo, igual que el panel 3): Avant, Tagle, Motcor, Nix y Rubic salen por nombre; Rolen, Shandao y Leapmotor se identifican por su empresa (continuidad de magnitud con octubre). La suma de marcas reconcilia con el total de bienes de cambio AUTOCITY de cada mes ($14.101 M en oct; en nov las 8 marcas suman $12.830 M y el total con otras marcas es $12.976 M). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
 </div>
 
 <div class=card>
@@ -136,10 +165,11 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 <div class="card concl">
   <h2>Diagnóstico — expansión ineficiente del capital de trabajo</h2>
   <ul>
-    <li>El capital de trabajo creció de <b>$9.769 M (ene) a $16.573 M (nov est.)</b>: +69,6% nominal, <b>+47,4% real</b> (inventario deflactado a pesos de nov-26). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
+    <li>El capital de trabajo creció de <b>$9.769 M (ene) a $16.843 M (nov est.)</b>: +72,4% nominal, <b>+49,8% real</b> (inventario deflactado a pesos de nov-26). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
+    <li><b>Comparable (sin cambios de criterio):</b> descontando facturas a recibir, AutocityFlex, Leap Motor/Shandao y el cambio de pronto pago, el aumento ene→nov baja a <b>+$2.370 M (+24%)</b>; el resto (+$4.703 M) son reclasificaciones y menor financiación. Ver la comparación al lado de noviembre.</li>
     <li>El capital es <b>casi todo inventario</b> (bienes de cambio ≈ 90% del total): es el principal capital inmovilizado y el foco de liberación de caja.</li>
-    <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,1%): crece el capital y baja el retorno por peso invertido.</li>
-    <li>En nov (estim.) <b>se achica la financiación de proveedores</b> (deudas comerciales −$4.261 M → −$2.070 M): más stock financiado con capital propio.</li>
+    <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,0%): crece el capital y baja el retorno por peso invertido.</li>
+    <li>En nov (estim.) <b>se achica la financiación de proveedores</b> (deudas comerciales −$4.261 M → −$2.145 M): más stock financiado con capital propio.</li>
     <li>Salvo decisión estratégica explícita (cobertura de stock, anticipo de importaciones), el patrón es de <b>inmovilización creciente con retorno decreciente</b>.</li>
   </ul>
 </div>
@@ -153,19 +183,19 @@ function E(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAtt
 function TX(x,y,s,a){const e=E("text",Object.assign({x,y},a));e.textContent=s;return e;}
 const fM=v=>(v<0?"-":"")+"$"+Math.abs(Math.round(v)).toLocaleString("es-AR");
 const ML=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
-const CTn=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16573];
-const CTr=[11244,11450,11786,12571,13319,13932,13243,14740,15971,15939,16573];  // real: inventario deflactado por listas (base nov-26)
+const CTn=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16843];
+const CTr=[11244,11450,11786,12571,13319,13932,13243,14740,15971,15939,16843];  // real: inventario deflactado por listas (base nov-26)
 const RN=[593,339,974,756,586,586,934,486,1044,947,675];       // resultado neto
 const RO=[417,111,657,625,326,550,667,704,923,753,515];        // resultado operativo posventa (bienes+servicios, sin stock)
 
 /* KPIs */
 (function(){
- const k=[["Capital de trabajo · nov-26","$16.573 M","+5,6% vs oct","wn"],
-  ["Crecimiento 2026 · nominal","+69,6%","ene → nov","dn"],
-  ["Crecimiento 2026 · real","+47,4%","inventario defl. (pesos nov)","dn"],
+ const k=[["Capital de trabajo · nov-26","$16.843 M","+7,3% vs oct","wn"],
+  ["Crecimiento 2026 · nominal","+72,4%","ene → nov","dn"],
+  ["Crecimiento 2026 · real","+49,8%","inventario defl. (pesos nov)","dn"],
   ["Inflación de listas 2026","17,3%","acum. ponderado","nt"],
   ["Inventario / capital","≈ 90%","el capital es casi todo stock","wn"],
-  ["Rentabilidad s/ capital · nov","4,1%","desde 6,0% en oct","dn"]];
+  ["Rentabilidad s/ capital · nov","4,0%","desde 6,0% en oct","dn"]];
  kpis.innerHTML=k.map(([l,v,d,c])=>`<div class=kpi><div class=l>${l}</div><div class=v>${v}</div><div class="d ${c}">${d}</div></div>`).join("");
 })();
 
@@ -256,7 +286,7 @@ const COMP=[
  {m:"ago '26",bienes:13638,bienesR:14416,cred:3681,otros:1326,deudas:-4683,credR:3891,otrosR:1402,deudasR:-4950},
  {m:"sep '26",bienes:14238,bienesR:14697,cred:3461,otros:1879,deudas:-4066,credR:3573,otrosR:1940,deudasR:-4197},
  {m:"oct '26",bienes:14101,bienesR:14341,cred:3592,otros:2267,deudas:-4261,credR:3653,otrosR:2306,deudasR:-4334},
- {m:"nov '26*",bienes:12829,bienesR:12829,cred:4165,otros:1649,deudas:-2070,credR:4165,otrosR:1649,deudasR:-2070}];
+ {m:"nov '26*",bienes:12976,bienesR:12976,cred:4353,otros:1659,deudas:-2145,credR:4353,otrosR:1659,deudasR:-2145}];
 // accesores por modo: nom=todo nominal · real=sólo inventario deflactado · realall=todo deflactado
 const bOf=(d,m)=>m==="nom"?d.bienes:d.bienesR;
 const cOf=(d,m)=>m==="realall"?d.credR:d.cred;
@@ -286,7 +316,7 @@ function compChart(host,D,mode){
    if(mk){const ts=E("tspan",{"font-size":17,"font-weight":800,dy:"1"});ts.textContent=" ✱";t.appendChild(ts);}
    svg.appendChild(t);}};
  D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
-   const bMk=(i===5||i===7)?" *":"";              // bienes de cambio: jun y ago
+   const bMk=(i===5||i===7||i===10)?" *":"";      // bienes de cambio: jun, ago y nov
    [[bOf(d,mode),css("--k1"),bMk],[cOf(d,mode),css("--k3"),""],[oOf(d,mode),css("--k4"),""]].forEach(([v,c,mk])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c,mk);});
    lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"),(i===10)?" *":"");  // deudas comerciales: nov
    // 4) TOTAL de capital de trabajo, bien arriba de cada barra
@@ -306,6 +336,33 @@ function compRender(mode){compChart(c3,COMP,mode);compTable(COMP,mode);
  document.querySelectorAll('#invtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
 document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
 compRender("nom");
+
+/* ---- 3b. comparación Enero vs Noviembre (comparable) ---- */
+const CMP=[
+ {m:"Ene '26",      bienes:9992, cred:3181, otros:1456, deudas:-4860},
+ {m:"Nov '26",      bienes:12976,cred:4353, otros:1659, deudas:-2145},
+ {m:"Nov '26 comp.",bienes:11251,cred:4353, otros:1659, deudas:-5124}];
+function cmpChart(host){
+ host.innerHTML="";
+ const D=CMP,W=560,H=440,P={l:50,r:14,t:46,b:56};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const tot=d=>d.bienes+d.cred+d.otros+d.deudas, posTop=d=>d.bienes+d.cred+d.otros;
+ const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(posTop)),6);
+ const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10,"font-family":"IBM Plex Mono"}));});
+ const col=[["bienes",css("--k1")],["cred",css("--k3")],["otros",css("--k4")]];
+ const seg=(cx,y0,y1,v,c)=>{if(y0-y1>14)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.6,"font-weight":600,"font-family":"IBM Plex Mono",stroke:c,"stroke-width":2.2,"paint-order":"stroke"}));};
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.5,x=cx-bw/2;let acc=0;
+   col.forEach(([k,c])=>{const v=d[k],y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));seg(cx,y1,y0,v,c);});
+   const yv=Y(d.deudas),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));seg(cx,y0,yv,d.deudas,css("--k2"));
+   svg.appendChild(TX(cx,Y(posTop(d))-9,fM(tot(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":12.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,H-P.b+16,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":10,"font-family":"IBM Plex Mono"}));});
+ const gl=(i,txt,c)=>svg.appendChild(TX(P.l+gw*(i+0.5),H-P.b+32,txt,{"text-anchor":"middle",fill:c,"font-size":10.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+ gl(0,"base",css("--slate"));gl(1,"ene→nov +72%",css("--bad"));gl(2,"comparable +24%",css("--good"));
+ host.appendChild(svg);
+}
+cmpChart(document.getElementById('c3cmp'));
 
 /* ---- 4. capital de trabajo por marca, serie mensual (ene–oct) ---- */
 const BMES=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
