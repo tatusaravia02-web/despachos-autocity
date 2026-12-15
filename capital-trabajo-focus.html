@@ -68,17 +68,17 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 
 <div class=card>
   <h2>3 · Composición del capital de trabajo</h2>
-  <div class=cap>Desglose por componente. Barras sobre cero = activos de trabajo (inventario + créditos + otros); barra bajo cero = deudas comerciales (financiación de proveedores). El rombo marca el capital de trabajo neto.</div>
+  <div class=cap>Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). La línea negra marca el capital de trabajo neto (total).</div>
   <div class=legend>
     <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
     <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
     <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
     <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
-    <span><i class="sw sq" style="background:var(--ink);transform:rotate(45deg)"></i>Capital de trabajo neto</span>
+    <span><i class="sw sq" style="background:var(--ink)"></i>Capital de trabajo neto (línea)</span>
   </div>
   <div id=c3></div>
   <table id=t3></table>
-  <div class=est>Nota: el desglose por componente sólo está disponible para sep, oct y nov (cuadros cargados). El total mensual de los demás meses está en el panel 1.</div>
+  <div class=est>Fuente: cuadros mensuales de operaciones ene–ago y sep/oct VF; nov-26 del estimativo (balance 11). El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales).</div>
 </div>
 
 <div class=card>
@@ -167,43 +167,46 @@ function barChart(host,L,data,fmt,color){
 }
 barChart(c2,ML,RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1)),v=>v.toFixed(1)+"%",css("--accent"));
 
-/* ---- 3. composición sep/oct/nov ---- */
-const COMP=[{m:"sep '26",bienes:14238,cred:3461,otros:1879,deudas:-4066,total:15512},
-            {m:"oct '26",bienes:14101,cred:3592,otros:2267,deudas:-4261,total:15700},
-            {m:"nov '26*",bienes:12829,cred:4165,otros:1649,deudas:-2070,total:16573}];
+/* ---- 3. composición ene–nov ---- */
+const COMP=[
+ {m:"ene '26",bienes:9992,cred:3181,otros:1456,deudas:-4860,total:9769},
+ {m:"feb '26",bienes:10070,cred:3665,otros:1512,deudas:-5124,total:10124},
+ {m:"mar '26",bienes:10364,cred:3241,otros:1579,deudas:-4706,total:10479},
+ {m:"abr '26",bienes:11246,cred:3644,otros:1106,deudas:-4806,total:11189},
+ {m:"may '26",bienes:11510,cred:3460,otros:1260,deudas:-4235,total:11995},
+ {m:"jun '26",bienes:11837,cred:3750,otros:1456,deudas:-4355,total:12687},
+ {m:"jul '26",bienes:12017,cred:4052,otros:1258,deudas:-4960,total:12367},
+ {m:"ago '26",bienes:13638,cred:3681,otros:1326,deudas:-4683,total:13962},
+ {m:"sep '26",bienes:14238,cred:3461,otros:1879,deudas:-4066,total:15512},
+ {m:"oct '26",bienes:14101,cred:3592,otros:2267,deudas:-4261,total:15700},
+ {m:"nov '26*",bienes:12829,cred:4165,otros:1649,deudas:-2070,total:16573}];
 function compChart(host,D){
- const W=1000,H=420,P={l:56,r:16,t:24,b:40};
+ const W=1000,H=430,P={l:52,r:16,t:30,b:38};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const mx=Math.max(...D.map(d=>d.bienes+d.cred+d.otros)), mn=Math.min(...D.map(d=>d.deudas));
- const sc=nice(mn,mx,6);
+ const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(d=>d.bienes+d.cred+d.otros)),6);
  const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
-   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":11,"font-family":"IBM Plex Mono"}));});
+   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
  const segs=[["bienes",css("--k1")],["cred",css("--k3")],["otros",css("--k4")]];
- D.forEach((d,i)=>{const cx=P.l+gw*i+gw*0.5,bw=gw*0.4,x=cx-bw/2;let acc=0;
-   segs.forEach(([k,c])=>{const v=d[k],y1=Y(acc+v),y0=Y(acc);acc+=v;
-     svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));
-     if(y0-y1>15)svg.appendChild(TX(cx,(y0+y1)/2+4,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono"}));});
-   // deudas (negativo)
-   const yv=Y(d.deudas),y0=Y(0);
-   svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));
-   svg.appendChild(TX(cx,(y0+yv)/2+4,fM(d.deudas).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
-   // rombo total neto — al costado derecho de la barra, con conector
-   const yt=Y(d.total),dx=x+bw+13;
-   svg.appendChild(E("line",{x1:x+bw,y1:yt,x2:dx-6,y2:yt,stroke:css("--ink"),"stroke-width":1,"stroke-dasharray":"2 2"}));
-   svg.appendChild(E("path",{d:`M${dx} ${yt-6} L${dx+6} ${yt} L${dx} ${yt+6} L${dx-6} ${yt} Z`,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));
-   svg.appendChild(TX(dx+11,yt-5,"Neto",{"text-anchor":"start",fill:css("--slate"),"font-size":9.5,"font-family":"IBM Plex Sans"}));
-   svg.appendChild(TX(dx+11,yt+6,fM(d.total),{"text-anchor":"start",fill:css("--ink"),"font-size":11,"font-weight":700,"font-family":"IBM Plex Mono"}));
-   svg.appendChild(TX(cx,H-P.b+22,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":12,"font-weight":600}));});
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.66,x=cx-bw/2;let acc=0;
+   segs.forEach(([k,c])=>{const v=d[k],y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));});
+   const yv=Y(d.deudas),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));
+   const yb=Y(d.bienes),yb0=Y(0);if(yb0-yb>16)svg.appendChild(TX(cx,(yb0+yb)/2+4,fM(d.bienes).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":9.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+   svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ // línea de capital de trabajo neto
+ const dln=D.map((d,i)=>(i?"L":"M")+(P.l+gw*(i+0.5))+" "+Y(d.total)).join(" ");
+ svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--ink"),"stroke-width":2.6,"stroke-linejoin":"round"}));
+ D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(d.total);
+   svg.appendChild(E("circle",{cx,cy:y,r:3,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));
+   svg.appendChild(TX(cx,y-8,fM(d.total).replace("$",""),{"text-anchor":"middle","font-size":9,"font-weight":700,"font-family":"IBM Plex Mono",fill:css("--ink"),stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));});
  host.appendChild(svg);
 }
 compChart(c3,COMP);
-// tabla composición
+// tabla composición — meses en filas
 (function(){
- const rows=[["Bienes de cambio (inventario)","bienes"],["Créditos por ventas","cred"],["Deudas comerciales","deudas"],["Otros","otros"],["Capital de trabajo (total)","total"]];
- let h="<thead><tr><th>Componente</th>"+COMP.map(d=>`<th>${d.m}</th>`).join("")+"<th>% s/total oct</th></tr></thead><tbody>";
- rows.forEach(([lbl,k])=>{const tot=k==="total";
-   h+=`<tr class="${tot?'tot':''}"><td>${lbl}</td>`+COMP.map(d=>`<td class="mono ${d[k]<0?'neg':''}">${fM(d[k])}</td>`).join("")+`<td class="mono">${tot?'100%':(COMP[1][k]/COMP[1].total*100).toFixed(1)+'%'}</td></tr>`;});
+ let h="<thead><tr><th>Mes</th><th>Inventario</th><th>Créditos</th><th>Deudas com.</th><th>Otros</th><th>Capital de trabajo</th><th>Invent. %</th></tr></thead><tbody>";
+ COMP.forEach(d=>{const inv=d.bienes/d.total*100;const tot=d.m.startsWith("nov");
+  h+=`<tr class="${tot?'tot':''}"><td>${d.m}</td><td class=mono>${fM(d.bienes)}</td><td class=mono>${fM(d.cred)}</td><td class="mono neg">${fM(d.deudas)}</td><td class=mono>${fM(d.otros)}</td><td class=mono style="font-weight:700">${fM(d.total)}</td><td class=mono>${inv.toFixed(0)}%</td></tr>`;});
  t3.innerHTML=h+"</tbody>";
 })();
 
