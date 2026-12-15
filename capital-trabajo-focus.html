@@ -99,8 +99,8 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 </div>
 
 <div class=card>
-  <h2>4 · Capital de trabajo por marca — serie mensual</h2>
-  <div class=cap>Capital de trabajo neto de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con el panel 3. Los valores por marca están en la tabla. <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el total de cada marca a pesos de nov-26 por el índice de listas (equivale a la vista "Todo deflactado" del panel 3). <b>nov '26*</b> = estimación.</div>
+  <h2>4 · Bienes de cambio (inventario) por marca — serie mensual</h2>
+  <div class=cap>Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel 3 (ene $9.992 M → oct $14.101 M → nov $12.829 M). Los valores por marca están en la tabla. <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas (equivale a la vista "Inventario deflactado" del panel 3). <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con el panel 3.</div>
   <div class=toggle id=brtoggle>
     <span class=tlabel>Vista:</span>
     <button data-mode=nom>Nominal</button>
@@ -109,7 +109,7 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
   <div class=legend id=brleg></div>
   <div id=c5></div>
   <table id=t5></table>
-  <div class=est>Fuente: capital de trabajo (fila TOTAL) por marca de cada cuadro mensual de operaciones; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa): Avant, Tagle, Motcor, Nix y Rubic salen por nombre; Rolen, Shandao y Leapmotor se identifican por su empresa (continuidad de magnitud con octubre). La suma de marcas reconcilia con el total AUTOCITY de cada mes ($16.573 M en nov). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
+  <div class=est>Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual de operaciones; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo, igual que el panel 3): Avant, Tagle, Motcor, Nix y Rubic salen por nombre; Rolen, Shandao y Leapmotor se identifican por su empresa (continuidad de magnitud con octubre). La suma de marcas reconcilia con el total de bienes de cambio AUTOCITY de cada mes ($14.101 M en oct, $12.829 M en nov). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
 </div>
 
 <div class=card>
@@ -294,14 +294,14 @@ const BRANDS=["Tagle","Avant","Motcor","Nix","Rubic","Rolen","Shandao","Leapmoto
 const BCOL=["#6a8caf","#2f6690","#3f8f6a","#c98a3a","#a5453a","#7a6ca8","#4fa0a0","#9aa23a"];
 // filas = marca, columnas = mes (M$) · nov del detalle por empresa
 const BDATA={
- Tagle:[2192,2472,2467,2361,2275,2360,2273,2531,2298,2024,1978],
- Avant:[2601,2531,2436,2666,3387,3556,3251,4160,4660,4940,5346],
- Motcor:[1683,1511,1974,2194,2204,2334,2407,2871,3570,3443,3848],
- Nix:[1536,1598,1635,1638,1816,1807,1832,1762,1912,1944,1936],
- Rubic:[461,352,497,646,599,856,694,658,1096,1226,1280],
- Rolen:[1297,1499,1277,1413,1464,1453,1570,1729,1711,1876,1949],
- Shandao:[0,160,194,272,250,320,340,250,195,180,220],
- Leapmotor:[0,0,0,0,0,0,0,0,69,68,18]};
+ Tagle:[2243,2112,2051,1972,1956,2025,2017,2060,1843,1709,1513],
+ Avant:[2899,2760,3012,3235,3429,3401,3592,4133,4283,4597,4067],
+ Motcor:[2058,2137,2279,2485,2521,2630,2594,3142,3341,3158,3015],
+ Nix:[1026,1141,1102,1255,1249,1283,1358,1374,1555,1455,1290],
+ Rubic:[634,652,637,825,851,896,882,1058,1291,1326,1081],
+ Rolen:[1131,1103,1083,1196,1199,1287,1227,1428,1542,1458,1425],
+ Shandao:[0,165,200,276,305,315,346,405,308,321,355],
+ Leapmotor:[0,0,0,0,0,0,0,37,75,77,84]};
 // deflactado: total de cada marca a pesos nov-26 (factor = índice de listas base nov, igual que panel 3); nov=1 (base)
 const BFAC=[1.1481,1.1312,1.1261,1.1223,1.1148,1.1050,1.0730,1.0571,1.0320,1.0173,1.0000];
 const BDATA_R={};BRANDS.forEach(b=>BDATA_R[b]=BDATA[b].map((v,i)=>Math.round(v*BFAC[i])));
