@@ -99,17 +99,12 @@ footer{color:var(--slate-soft);font-size:11px;margin-top:8px;border-top:1px soli
 </div>
 
 <div class=card>
-  <h2>4 · Composición del capital de trabajo por marca — noviembre 2026</h2>
-  <div class=cap>Mismo desglose que el panel 3, abierto por marca (noviembre, único mes con capital de trabajo por marca). Sobre cero: inventario + créditos + otros; bajo cero: deudas comerciales. El <b>total del capital de trabajo está arriba de cada barra</b>. <b>Otros*</b> agrupa unidades no asignadas a las 5 marcas.</div>
-  <div class=legend>
-    <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
-    <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
-    <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
-    <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
-  </div>
+  <h2>4 · Capital de trabajo por marca — serie mensual</h2>
+  <div class=cap>Capital de trabajo neto de cada marca, mes a mes (ene–oct 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con el panel 3. Los valores por marca están en la tabla. <b>Noviembre no se puede abrir por estas marcas</b> (ver nota).</div>
+  <div class=legend id=brleg></div>
   <div id=c5></div>
   <table id=t5></table>
-  <div class=est>Fuente: PV · Capital de Trabajo 11.26 (base octubre), pivot por empresa. Mapeo: Avant=1, Tagle=4, Motcor=5, Nix=6, Rubic=8; Otros* = empresas 7/18/21/25. La suma de marcas reconcilia con el total AUTOCITY ($16.573 M). <b>No hay serie mensual por marca</b>: los cuadros de ene–oct sólo abren por área de proceso (repuestos, taller…), no por marca.</div>
+  <div class=est>Fuente: capital de trabajo (fila TOTAL) por marca de cada cuadro mensual de operaciones; sep/oct de los cuadros VF. La suma de marcas reconcilia con el total AUTOCITY de cada mes. <b>Noviembre</b>: el estimativo trae el total ($16.573 M) pero el detalle por marca de esa planilla es de octubre; el único corte de nov por marca es por empresa (Avant $5.346 · Motcor $3.848 · Tagle $1.978 · Nix $1.936 · Rubic $1.280 · otras unidades $2.186 M). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
 </div>
 
 <div class=card>
@@ -288,40 +283,42 @@ function compRender(mode){compChart(c3,COMP,mode);compTable(COMP,mode);
 document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
 compRender("nom");
 
-/* ---- 4. composición por marca (noviembre) ---- */
-const BR=[
- {m:"Avant",bienes:3829,cred:983,otros:911,deudas:-377},
- {m:"Motcor",bienes:2831,cred:657,otros:668,deudas:-308},
- {m:"Otros*",bienes:1831,cred:459,otros:602,deudas:-705},
- {m:"Tagle",bienes:1381,cred:589,otros:291,deudas:-283},
- {m:"Nix",bienes:1245,cred:632,otros:321,deudas:-262},
- {m:"Rubic",bienes:1066,cred:131,otros:219,deudas:-136}];
-function brandChart(host,D){
- host.innerHTML="";
- const posTop=d=>d.bienes+d.cred+d.otros, tOf=d=>posTop(d)+d.deudas;
- const W=1000,H=400,P={l:52,r:16,t:48,b:34};
+/* ---- 4. capital de trabajo por marca, serie mensual (ene–oct) ---- */
+const BMES=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26"];
+const BRANDS=["Tagle","Avant","Motcor","Nix","Rubic","Rolen","Shandao","Leapmotor"];
+const BCOL=["#6a8caf","#2f6690","#3f8f6a","#c98a3a","#a5453a","#7a6ca8","#4fa0a0","#9aa23a"];
+// filas = marca, columnas = mes (M$)
+const BDATA={
+ Tagle:[2192,2472,2467,2361,2275,2360,2273,2531,2298,2024],
+ Avant:[2601,2531,2436,2666,3387,3556,3251,4160,4660,4940],
+ Motcor:[1683,1511,1974,2194,2204,2334,2407,2871,3570,3443],
+ Nix:[1536,1598,1635,1638,1816,1807,1832,1762,1912,1944],
+ Rubic:[461,352,497,646,599,856,694,658,1096,1226],
+ Rolen:[1297,1499,1277,1413,1464,1453,1570,1729,1711,1876],
+ Shandao:[0,160,194,272,250,320,340,250,195,180],
+ Leapmotor:[0,0,0,0,0,0,0,0,69,68]};
+const BTOT=BMES.map((_,i)=>BRANDS.reduce((s,b)=>s+BDATA[b][i],0));
+// leyenda
+brleg.innerHTML=BRANDS.map((b,j)=>`<span><i class="sw sq" style="background:${BCOL[j]}"></i>${b}</span>`).join("");
+(function(){const host=c5;host.innerHTML="";
+ const W=1000,H=430,P={l:54,r:16,t:40,b:34};
  const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const sc=nice(Math.min(...D.map(d=>d.deudas)),Math.max(...D.map(d=>posTop(d))),6);
- const gw=(W-P.l-P.r)/D.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
- sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
+ const sc=nice(0,Math.max(...BTOT),6);
+ const gw=(W-P.l-P.r)/BMES.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
    svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
- D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.6,x=cx-bw/2;let acc=0;
-   [[d.bienes,css("--k1")],[d.cred,css("--k3")],[d.otros,css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));});
-   svg.appendChild(E("rect",{x,y:Y(0),width:bw,height:Y(d.deudas)-Y(0),fill:css("--k2")}));});
- const lbl=(cx,y0,y1,v,halo)=>{if(Math.abs(y0-y1)>13)svg.appendChild(TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":9,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"}));};
- D.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
-   [[d.bienes,css("--k1")],[d.cred,css("--k3")],[d.otros,css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c);});
-   lbl(cx,Y(0),Y(d.deudas),d.deudas,css("--k2"));
-   svg.appendChild(TX(cx,Y(posTop(d))-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
-   svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono"}));});
+ BMES.forEach((m,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.64,x=cx-bw/2;let acc=0;
+   BRANDS.forEach((b,j)=>{const v=BDATA[b][i];if(v<=0)return;const y1=Y(acc+v),y0=Y(acc);acc+=v;
+     svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:BCOL[j]}));
+     if(y0-y1>15)svg.appendChild(TX(cx,(y0+y1)/2+3,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.2,"font-weight":600,"font-family":"IBM Plex Mono",stroke:BCOL[j],"stroke-width":2,"paint-order":"stroke"}));});
+   svg.appendChild(TX(cx,Y(acc)-8,fM(BTOT[i]),{"text-anchor":"middle",fill:css("--ink"),"font-size":11,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,H-P.b+18,m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
  host.appendChild(svg);
-}
-brandChart(c5,BR);
-(function(){const tot=16573;
- let h=`<thead><tr><th>Marca</th><th>Inventario</th><th>Créditos</th><th>Deudas com.</th><th>Otros</th><th>Capital de trabajo</th><th>% del total</th></tr></thead><tbody>`;
- BR.forEach(d=>{const t=d.bienes+d.cred+d.otros+d.deudas;
-  h+=`<tr><td>${d.m}</td><td class=mono>${fM(d.bienes)}</td><td class=mono>${fM(d.cred)}</td><td class="mono neg">${fM(d.deudas)}</td><td class=mono>${fM(d.otros)}</td><td class=mono style="font-weight:700">${fM(t)}</td><td class=mono>${(t/tot*100).toFixed(0)}%</td></tr>`;});
- h+=`<tr class=tot><td>AUTOCITY</td><td class=mono>12.829</td><td class=mono>4.165</td><td class="mono neg">-2.070</td><td class=mono>1.649</td><td class=mono style="font-weight:700">${fM(tot)}</td><td class=mono>100%</td></tr>`;
+})();
+(function(){
+ let h=`<thead><tr><th>Marca</th>${BMES.map(m=>`<th>${m.replace(" '26","")}</th>`).join("")}</tr></thead><tbody>`;
+ BRANDS.forEach((b,j)=>{h+=`<tr><td><i class="sw sq" style="background:${BCOL[j]};margin-right:5px"></i>${b}</td>`+BDATA[b].map(v=>`<td class=mono>${v?fM(v).replace("$",""):"–"}</td>`).join("")+"</tr>";});
+ h+=`<tr class=tot><td>AUTOCITY</td>`+BTOT.map(v=>`<td class=mono style="font-weight:700">${fM(v).replace("$","")}</td>`).join("")+"</tr>";
  t5.innerHTML=h+"</tbody>";})();
 
 /* ---- 5. tabla listas ---- */
