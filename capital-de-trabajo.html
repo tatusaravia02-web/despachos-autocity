@@ -103,7 +103,7 @@ footer{color:var(--slate-soft);font-size:11.5px;margin-top:26px;line-height:1.7;
   <div class=snum>02 — Rentabilidad por área de posventa</div>
   <h2>Áreas de posventa vs. capital de trabajo (mes a mes)</h2>
   <p class=lead>Resultado y rentabilidad de cada área de posventa (global Autocity), mes a mes (ene–nov 2026, nov estimación), comparados contra el capital de trabajo total. Bienes = repuestos + accesorios; Servicios = taller + siniestros. El capital es casi todo inventario y no se abre por área en la fuente.</p>
-  <div style="font-size:12px;color:var(--slate);margin:2px 0 6px">Resultado por área ($ millones) · <b>línea negra = capital de trabajo total</b> (eje derecho)</div>
+  <div style="font-size:12px;color:var(--slate);margin:2px 0 6px">Resultado por área ($ millones) · <b>línea negra = capital de trabajo nominal</b>, <b>punteada = real (deflactado)</b> — eje derecho</div>
   <div class=legend id=lg5></div>
   <div class=chartbox id=c5a></div>
   <div style="font-size:12px;color:var(--slate);margin:16px 0 6px">Aporte sobre el capital de trabajo (resultado del grupo ÷ capital de trabajo total) · la suma = rentabilidad total sobre el capital</div>
@@ -222,7 +222,10 @@ function stackComboChart(host,cfg){ // barras apiladas (+ línea opcional en eje
     if(cfg.topLabels&&cfg.topLabels[i]!=null){svg.appendChild(TX(cx(i),Y(accP)-5,cfg.topLabels[i],{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono"}));}});
   if(hasLine){let d="";cfg.line.data.forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+cx(i)+" "+Y2(v)+" ";});
     svg.appendChild(E("path",{d,fill:"none",stroke:cfg.line.color,"stroke-width":3,"stroke-linejoin":"round"}));
-    cfg.line.data.forEach((v,i)=>{if(v==null)return;const p=E("circle",{cx:cx(i),cy:Y2(v),r:3.2,fill:cfg.line.color});p.appendChild(E("title",{},[]));p.lastChild.textContent=`${labels[i]}: ${v.toFixed(1)}%`;svg.appendChild(p);});}
+    cfg.line.data.forEach((v,i)=>{if(v==null)return;const p=E("circle",{cx:cx(i),cy:Y2(v),r:3.2,fill:cfg.line.color});p.appendChild(E("title",{},[]));p.lastChild.textContent=`${labels[i]}: $${Math.round(v)} M`;svg.appendChild(p);});}
+  if(hasLine&&cfg.line2){let d="";cfg.line2.data.forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+cx(i)+" "+Y2(v)+" ";});
+    svg.appendChild(E("path",{d,fill:"none",stroke:cfg.line2.color,"stroke-width":2.4,"stroke-dasharray":"5 4","stroke-linejoin":"round"}));
+    cfg.line2.data.forEach((v,i)=>{if(v==null)return;const p=E("circle",{cx:cx(i),cy:Y2(v),r:2.6,fill:cfg.line2.color});p.appendChild(E("title",{},[]));p.lastChild.textContent=`${labels[i]}: $${Math.round(v)} M real`;svg.appendChild(p);});}
   host.appendChild(svg);
 }
 function groupedBars(host,cfg){ // barras agrupadas por categoría (valores en %)
@@ -311,15 +314,16 @@ function hbarChart(host,items,fmt){
   const L=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
   // Bienes = Rep CBA + Rep interior + Accesorios ; Servicios = Taller CBA + Taller interior + Siniestros. nov '26 = estimación (balance 11)
   const bienesRes=[242,79,334,306,123,287,308,296,423,343,202], servRes=[175,32,323,319,203,263,359,408,500,410,313], stockRes=[176,228,317,131,260,36,267,-218,121,194,160];
-  const CT=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16573];       // capital de trabajo total
+  const CT=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16573];       // capital de trabajo total (nominal)
+  const CTreal=[9769,9984,10283,10947,11654,12216,11561,12859,13952,13912,14441];   // deflactado por índice de lista (Autocity ponderado), pesos de ene-26
   const totalRes=bienesRes.map((b,i)=>b+servRes[i]+stockRes[i]);    // resultado posventa (= suma de los 3 grupos)
-  const cB=css("--k-1"),cS=css("--k-3"),cK=css("--k-4"),cT=css("--ink");
-  legend(lg5,[{t:"Bienes (repuestos + accesorios)",c:cB},{t:"Servicios (taller + siniestros)",c:cS},{t:"Resultados de stock",c:cK},{t:"Capital de trabajo (total)",c:cT,line:1}]);
+  const cB=css("--k-1"),cS=css("--k-3"),cK=css("--k-4"),cT=css("--ink"),cR=css("--k-2");
+  legend(lg5,[{t:"Bienes (repuestos + accesorios)",c:cB},{t:"Servicios (taller + siniestros)",c:cS},{t:"Resultados de stock",c:cK},{t:"Capital de trabajo nominal",c:cT,line:1},{t:"Capital de trabajo real (pesos ene-26)",c:cR,line:1}]);
   stackComboChart(c5a,{labels:L,
     stacks:[{name:"Bienes (rep + accesorios)",color:cB,data:bienesRes},
             {name:"Servicios (taller + siniestros)",color:cS,data:servRes},
             {name:"Resultados de stock",color:cK,data:stockRes}],
-    line:{data:CT,color:cT},
+    line:{data:CT,color:cT}, line2:{data:CTreal,color:cR},
     topLabels:totalRes.map(v=>money(v)), segPct:true,
     yfmt:v=>"$"+v, y2fmt:v=>"$"+(v/1000).toFixed(0)+"k"});
   const pctCT=arr=>arr.map((v,i)=>+(v/CT[i]*100).toFixed(2));
@@ -331,6 +335,7 @@ function hbarChart(host,items,fmt){
   const row=(i)=>(totalRes[i]/CT[i]*100);
   t5.innerHTML=[
     ["neg",`El <b>capital de trabajo no para de subir: de $9.769 M (ene) a $15.700 M (oct) y $16.573 M en la estimación de nov (+5,6% en el mes)</b>. En cambio la <b>rentabilidad sobre el capital</b> es volátil: repuntó a ${row(8).toFixed(1)}% (sep) y ${row(9).toFixed(1)}% (oct) por el cierre, pero la <b>estimación de noviembre la vuelve a hundir a ${row(10).toFixed(1)}%</b> — el capital crece y el retorno baja.`],
+    ["neg",`Descontando la inflación de listas (línea punteada; acumulado 2026 ~17,3% ponderado Autocity), el capital de trabajo creció <b>+69,6% nominal pero +47,8% real</b> en el año. Es decir: <b>aun deflactado, la inmovilización de capital se expandió casi la mitad</b> — no es sólo recomposición por precios.`],
     ["neu",`Medido <b>sobre el capital de trabajo</b>, Bienes y Servicios aportan ~2–3% cada uno por mes; <b>Servicios pasó a aportar más que Bienes desde julio</b>, y la brecha se agranda en el estimativo de nov (Bienes cae a $202 M por compresión de margen de repuestos).`],
     ["neg",`Los <b>Resultados de stock</b> son muy volátiles: restaron <b>−$218 M en ago</b> pero sumaron <b>+$121 M (sep), +$194 M (oct) y +$160 M (nov est.)</b>, sosteniendo buena parte del retorno.`],
     ["neu",`El capital (inventario) está concentrado en <b>Bienes</b> y sigue creciendo mientras su aporte se achica: el <b>retorno sobre el stock inmovilizado es el foco a vigilar</b>. <b>Noviembre es estimación</b> (balance 11), no cierre definitivo.`],
@@ -354,7 +359,7 @@ function hbarChart(host,items,fmt){
 })();
 
 foot.innerHTML=`Fuente: consolidado Resultados de Operaciones Autocity (Posventa) mar‑2025/ago‑2026, cuadros mensuales ene‑2025/ago‑2026, y archivo de capital de trabajo deflactado + lista de precios. `+
- `Capital de trabajo, componentes, obsolescencia y resultado: consolidado y cuadros. Facturación y margen: total AUTOCITY de cada cuadro. Deflacción: índice de precios de lista (promedio marcas), base ago‑2026. `+
+ `Capital de trabajo, componentes, obsolescencia y resultado: consolidado y cuadros. Facturación y margen: total AUTOCITY de cada cuadro. Deflacción: índice de precios de lista por aumento mensual de listas (ponderado Autocity). Serie mensual 2026 en pesos de ene‑2026 (acumulado 17,3%); KPIs y diagnóstico oct'25→ago'26 en base ago‑2026. `+
  `Cifras en $ millones. feb/mar/may‑2026 con facturación/margen no comparables (archivos preliminares). Elaboración propia — ${new Date().toLocaleDateString("es-AR")}.`;
 </script>
 </body></html>
