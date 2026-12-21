@@ -40,7 +40,7 @@
   svg{display:block;width:100%;height:auto;overflow:visible}
   a{color:var(--brand)}
 
-  /* ---- layout: barra lateral + contenido ---- */
+  /* ---- layout ---- */
   .layout{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
   .side{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,var(--brand-deep),#13325f);color:#fff;padding:20px 12px 16px;display:flex;flex-direction:column;gap:4px;z-index:40}
   .logo{display:flex;align-items:center;gap:11px;font-family:var(--f-disp);font-weight:700;font-size:1.12rem;padding:0 8px;line-height:1.1}
@@ -119,6 +119,32 @@
   .concl ul{margin:6px 0 0;padding-left:18px}.concl li{margin:8px 0;font-size:.88rem}
   footer{color:var(--slate-soft);font-size:.72rem;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;text-wrap:balance}
 
+  /* ---- interactividad ---- */
+  .ctrlbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 2px}
+  .ctrlbar .cl{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+  .seg button{font-family:var(--f-body);font-size:.76rem;font-weight:600;color:var(--muted);background:transparent;border:0;border-right:1px solid var(--line);padding:7px 14px;cursor:pointer;transition:.12s}
+  .seg button:last-child{border-right:0}
+  .seg button:hover{color:var(--brand)}
+  .seg button.on{background:var(--brand);color:#fff}
+  .legend.clk span{cursor:pointer;user-select:none;padding:2px 8px;border-radius:999px;border:1px solid transparent;transition:.12s}
+  .legend.clk span:hover{border-color:var(--line);background:var(--surface-2)}
+  .legend.clk span.off{opacity:.4;text-decoration:line-through}
+  .hint{font-size:.7rem;color:var(--slate-soft);margin-top:6px;font-style:italic}
+  #baltip{position:fixed;z-index:200;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(16,32,64,.22);padding:9px 11px;font-size:.76rem;color:var(--ink);min-width:158px;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
+  #baltip.on{opacity:1;transform:none}
+  #baltip .tt-h{font-family:var(--f-disp);font-weight:700;font-size:.82rem;margin-bottom:6px}
+  #baltip .tt-r{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:2px 0}
+  #baltip .tt-r .nm{display:flex;align-items:center;gap:6px;color:var(--muted)}
+  #baltip .tt-r .nm i{width:9px;height:9px;border-radius:2px;flex:0 0 auto;display:inline-block}
+  #baltip .tt-r .vl{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+  #baltip .tt-tot{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+  .hit{fill:transparent;cursor:crosshair}
+  .hit.hl{fill:color-mix(in srgb,var(--brand) 8%,transparent)}
+  @keyframes balfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .balanim{animation:balfade .5s cubic-bezier(.4,0,.2,1) both}
+  @media (prefers-reduced-motion:reduce){.balanim{animation:none}}
+
   @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.kpis.k3{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:860px){
     .layout{grid-template-columns:minmax(0,1fr)}
@@ -155,9 +181,19 @@
      <span class="tag" id="pgTag">Balance 2026</span>
    </div>
 
+   <div class="ctrlbar" id="ctrlbar">
+     <span class="cl">Período</span>
+     <div class="seg" id="rangeSeg">
+       <button data-r="all" class="on">Todo el año</button>
+       <button data-r="h1">1º sem (ene–jun)</button>
+       <button data-r="h2">2º sem (jul–nov)</button>
+       <button data-r="l6">Últimos 6 m</button>
+     </div>
+   </div>
+
    <!-- ============ RESUMEN ============ -->
    <section class="page" data-page="resumen">
-    <p class="lead">Los once cuadros del año en un solo lugar y en dos miradas: <b>Resultados</b> (ventas, margen, resultado por área y por marca, mes a mes) y <b>Capital de trabajo</b> (cuánto capital quedó inmovilizado, cuánto de su crecimiento es real vs. inflación de listas, de qué se compone y qué retorno genera). Valores en millones de $. <b>Nov-26 es estimación</b> (balance 11).</p>
+    <p class="lead">Los once cuadros del año en un solo lugar y en dos miradas: <b>Resultados</b> (ventas, margen, resultado por área y por marca, mes a mes) y <b>Capital de trabajo</b> (cuánto capital quedó inmovilizado, cuánto de su crecimiento es real vs. inflación de listas, de qué se compone y qué retorno genera). Valores en millones de $. Pasá el mouse por cualquier gráfico para ver el detalle del mes. <b>Nov-26 es estimación</b> (balance 11).</p>
 
     <div class="eyebrow">Resultados del año</div>
     <div class="kpis" id="kpis"></div>
@@ -182,7 +218,7 @@
     <p class="lead">Ventas brutas y márgenes del cuadro operativo, mes a mes. El resultado mostrado es el <b>operativo del cuadro</b> (sin resultado de stock ni ajustes del cierre VF); la serie con resultado de stock vive en Capital de trabajo.</p>
 
     <div class="card">
-     <div class="row"><div><h2>Ventas y margen bruto</h2><p class="cap">Ventas brutas mensuales (barras) y margen bruto % sobre ventas (línea).</p></div></div>
+     <div class="row"><div><h2>Ventas y margen bruto</h2><p class="cap">Ventas brutas mensuales (barras) y margen bruto % sobre ventas (línea). Pasá el mouse por cada mes.</p></div></div>
      <div id="cA"></div>
      <div class="leg"><span><i style="background:var(--accent)"></i>Ventas brutas ($M)</span><span><i style="background:var(--k2)"></i>Margen bruto % s/ventas</span></div>
     </div>
@@ -197,7 +233,8 @@
      <div class="row"><div><h2>Por área de proceso</h2><p class="cap" id="capC">Composición mensual por área. Barras apiladas.</p></div></div>
      <div class="toggle" id="tgC"><button data-m="v" class="on">Ventas</button><button data-m="m">Margen $</button></div>
      <div id="cC"></div>
-     <div class="leg" id="legC"></div>
+     <div class="legend clk" id="legC"></div>
+     <div class="hint">Tocá un área para ocultarla o volver a mostrarla.</div>
      <p class="cap" style="margin:14px 0 2px;font-weight:600;color:var(--ink)">Margen % por área — mes a mes</p>
      <div style="overflow-x:auto"><table id="tabC"></table></div>
     </div>
@@ -205,7 +242,8 @@
     <div class="card">
      <div class="row"><div><h2>Por marca</h2><p class="cap">Ventas brutas por marca, apiladas. «Otras» = Shandao, Leapmotor y marcas menores.</p></div></div>
      <div id="cD"></div>
-     <div class="leg" id="legD"></div>
+     <div class="legend clk" id="legD"></div>
+     <div class="hint">Tocá una marca para ocultarla o volver a mostrarla.</div>
      <div class="notas">
       <b>Método (resultados).</b> Cada mes sale del bloque «Mes actual» de su cuadro de operaciones. Los archivos preliminares de <b>feb, mar y may</b> traían ese bloque incompleto: su valor se tomó del bloque «mes anterior» del cuadro siguiente, que reconcilia con la cadena de meses. <b>nov*</b> es la estimación (balance 11). La apertura por marca de <b>mar*</b> se estimó interpolando feb–abr (el total del mes es real). El resultado mostrado es el <b>operativo del cuadro</b>; la serie con resultado de stock vive en Capital de trabajo.
      </div>
@@ -231,7 +269,7 @@
 
     <div class="card">
      <h2>Composición del capital de trabajo</h2>
-     <div class="cap">Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). El <b>total del capital de trabajo neto está arriba de cada barra</b>; la línea punteada marca su evolución. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
+     <div class="cap">Barras apiladas por componente, mes a mes. Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). El <b>total del capital de trabajo neto está arriba de cada barra</b>; la línea punteada marca su evolución. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
      <div class="toggle" id="invtoggle">
        <span class="tlabel">Vista:</span>
        <button data-mode="nom">Nominal</button>
@@ -261,18 +299,19 @@
       </ul>
      </div>
      <table id="t3"></table>
-     <div class="est">El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero de cada componente</b> (flecha y signo: rojo + sube el capital, verde − lo baja; cambia según nominal/deflactado).</div>
+     <div class="est">El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha, la <b>variación del último mes vs el primero del período</b> por componente (flecha y signo: rojo + sube el capital, verde − lo baja; cambia según nominal/deflactado).</div>
     </div>
 
     <div class="card">
      <h2>Bienes de cambio (inventario) por marca — serie mensual</h2>
-     <div class="cap">Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel de composición (ene $9.992 M → oct $14.101 M → nov $12.976 M; en nov las 8 marcas suman $12.830 M y el resto, $146 M, son otras marcas). <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas. <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con la composición.</div>
+     <div class="cap">Bienes de cambio de cada marca, mes a mes. Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel de composición (ene $9.992 M → oct $14.101 M → nov $12.976 M; en nov las 8 marcas suman $12.830 M y el resto, $146 M, son otras marcas). <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas. <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con la composición.</div>
      <div class="toggle" id="brtoggle">
        <span class="tlabel">Vista:</span>
        <button data-mode="nom">Nominal</button>
        <button data-mode="real">Deflactado (pesos nov-26)</button>
      </div>
-     <div class="legend" id="brleg"></div>
+     <div class="legend clk" id="brleg"></div>
+     <div class="hint">Tocá una marca para ocultarla o volver a mostrarla.</div>
      <div id="c5"></div>
      <table id="t5"></table>
      <div class="est">Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
@@ -305,7 +344,37 @@
 </div>
 
 <script>
-/* ============ NAVEGACIÓN (hash router estilo Orion) ============ */
+/* ============ HELPERS COMPARTIDOS (tooltip + rango) ============ */
+window.BAL=(function(){
+ const NS="http://www.w3.org/2000/svg";
+ let tip=null;
+ function ensure(){if(!tip){tip=document.createElement("div");tip.id="baltip";document.body.appendChild(tip);}return tip;}
+ function pos(ev){const t=ensure();const pad=15,r=t.getBoundingClientRect();let x=ev.clientX+pad,y=ev.clientY+pad;
+   if(x+r.width>innerWidth-8)x=ev.clientX-r.width-pad; if(y+r.height>innerHeight-8)y=ev.clientY-r.height-pad;
+   t.style.left=Math.max(6,x)+"px";t.style.top=Math.max(6,y)+"px";}
+ function show(html,ev){const t=ensure();t.innerHTML=html;t.classList.add("on");pos(ev);}
+ function hide(){if(tip)tip.classList.remove("on");}
+ function hits(svg,n,xc,colW,top,bot,rows){
+   const g=document.createElementNS(NS,"g");
+   for(let i=0;i<n;i++){const r=document.createElementNS(NS,"rect");r.setAttribute("class","hit");
+     r.setAttribute("x",xc(i)-colW/2);r.setAttribute("y",top);r.setAttribute("width",colW);r.setAttribute("height",bot-top);
+     (function(idx,rect){rect.addEventListener("mouseenter",ev=>{rect.classList.add("hl");show(rows(idx),ev);});
+       rect.addEventListener("mousemove",pos);
+       rect.addEventListener("mouseleave",()=>{rect.classList.remove("hl");hide();});})(i,r);
+     g.appendChild(r);}
+   svg.appendChild(g);
+ }
+ const row=(nm,color,vl)=>`<div class="tt-r"><span class="nm">${color?`<i style="background:${color}"></i>`:""}${nm}</span><span class="vl">${vl}</span></div>`;
+ const box=(title,body,totnm,totvl)=>`<div class="tt-h">${title}</div>${body}${totnm?`<div class="tt-r tt-tot"><span class="nm">${totnm}</span><span class="vl">${totvl}</span></div>`:""}`;
+ let range={a:0,b:10};
+ function setRange(a,b){range={a,b};window.dispatchEvent(new CustomEvent("balrange",{detail:range}));}
+ function getRange(){return range;}
+ return {hits,show,hide,row,box,setRange,getRange};
+})();
+</script>
+
+<script>
+/* ============ NAVEGACIÓN + RANGO (router estilo Orion) ============ */
 (function(){
  const PAGES={
   resumen:{t:"Resumen ejecutivo",s:"Los indicadores del año y la foto del capital de trabajo",tag:"Balance 2026"},
@@ -313,7 +382,7 @@
   capital:{t:"Capital de trabajo",s:"Retorno sobre el capital, composición y base del deflactado",tag:"Ene – Nov 2026"},
   diagnostico:{t:"Diagnóstico",s:"Lectura del año y prioridades para 2027",tag:"Balance 2026"}
  };
- const side=document.getElementById("side"), scrim=document.getElementById("scrim");
+ const side=document.getElementById("side"), scrim=document.getElementById("scrim"), ctrlbar=document.getElementById("ctrlbar");
  function closeSide(){side.classList.remove("open");scrim.classList.remove("open");}
  function showPage(){
   const h=location.hash.replace("#","");
@@ -324,8 +393,15 @@
   document.getElementById("pgSub").textContent=P.s;
   document.getElementById("pgTag").textContent=P.tag;
   document.title=P.t+" · Balance Posventa 2026 · Autocity";
+  ctrlbar.style.display=(PAGE==="diagnostico")?"none":"flex";
   closeSide(); window.scrollTo(0,0);
+  window.dispatchEvent(new CustomEvent("balshow",{detail:PAGE}));
  }
+ const RANGES={all:[0,10],h1:[0,5],h2:[6,10],l6:[5,10]};
+ document.querySelectorAll("#rangeSeg button").forEach(bn=>bn.addEventListener("click",()=>{
+   document.querySelectorAll("#rangeSeg button").forEach(x=>x.classList.remove("on"));bn.classList.add("on");
+   const r=RANGES[bn.dataset.r];BAL.setRange(r[0],r[1]);
+ }));
  window.addEventListener("hashchange",showPage);
  document.getElementById("menubtn").addEventListener("click",()=>{side.classList.toggle("open");scrim.classList.toggle("open");});
  scrim.addEventListener("click",closeSide);
@@ -342,9 +418,13 @@ function EL(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAt
 function TX(x,y,s,a){const e=EL("text",Object.assign({x,y},a));e.textContent=s;return e;}
 const fM=v=>v>=1000?(v/1000).toFixed(v>=10000?1:2).replace(/\.0$/,'')+"k":(''+Math.round(v));
 const MONO="IBM Plex Mono";
-function mk(id){const s=EL("svg",{viewBox:"0 0 1000 440",preserveAspectRatio:"xMidYMid meet"});document.getElementById(id).innerHTML="";document.getElementById(id).appendChild(s);return s;}
+const cr=()=>BAL.getRange();
+const sl=(arr,a,b)=>arr.slice(a,b+1);
+const tnum=v=>"$"+Math.round(v).toLocaleString("es-AR")+" M";
+const tpc=v=>v.toFixed(1)+"%";
+function mk(id){const s=EL("svg",{viewBox:"0 0 1000 440",preserveAspectRatio:"xMidYMid meet","class":"balanim"});document.getElementById(id).innerHTML="";document.getElementById(id).appendChild(s);return s;}
 
-function combo(id,labels,bars,barcol,line,linecol,fmtBar){
+function combo(id,labels,bars,barcol,line,linecol,fmtBar,tipRows){
  const W=1000,H=440,P={l:54,r:52,t:30,b:34};
  const s=mk(id);
  const bmax=Math.max(...bars)*1.14, lmax=Math.max(...line)*1.25, lmin=0;
@@ -365,12 +445,13 @@ function combo(id,labels,bars,barcol,line,linecol,fmtBar){
   const ly=near?Yb(bars[i])-23:Yl(v)-9;
   s.appendChild(TX(X(i),ly,v.toFixed(1)+"%",{"text-anchor":"middle",fill:linecol,"font-size":10,"font-weight":700,"font-family":MONO,stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"}));});
  bars.forEach((v,i)=>s.appendChild(TX(X(i),Yb(v)-7,"$"+fM(v),{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":700,"font-family":MONO,stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"})));
+ if(tipRows)BAL.hits(s,labels.length,X,(W-P.l-P.r)/labels.length,P.t,H-P.b,tipRows);
 }
-function stack(id,labels,series,colors,legId){
+function stack(id,labels,series,colors,legId,tipRows){
  const W=1000,H=440,P={l:54,r:14,t:30,b:34};
  const s=mk(id);
  const tot=labels.map((_,i)=>series.reduce((a,se)=>a+(se.data[i]||0),0));
- const mx=Math.max(...tot)*1.12;
+ const mx=Math.max(...tot,1)*1.12;
  const X=i=>P.l+(i+.5)*(W-P.l-P.r)/labels.length;
  const bw=(W-P.l-P.r)/labels.length*0.62;
  const Y=v=>H-P.b-v/mx*(H-P.t-P.b);
@@ -386,7 +467,9 @@ function stack(id,labels,series,colors,legId){
   s.appendChild(TX(X(i),yt-6,"$"+fM(acc),{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":700,"font-family":MONO,stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));
   s.appendChild(TX(X(i),H-P.b+17,labels[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":MONO}));});
  if(legId){const L=document.getElementById(legId);L.innerHTML="";series.forEach((se,si)=>{const sp=document.createElement("span");sp.innerHTML='<i style="background:'+colors[si]+'"></i>'+se.name;L.appendChild(sp);});}
+ if(tipRows)BAL.hits(s,labels.length,X,(W-P.l-P.r)/labels.length,P.t,H-P.b,tipRows);
 }
+/* KPIs anuales (fijos) */
 (function(){
  const vAcc=D.ventas.reduce((a,b)=>a+b,0);
  const roAcc=D.ro.reduce((a,b)=>a+b,0);
@@ -403,29 +486,60 @@ function stack(id,labels,series,colors,legId){
 })();
 const Acol=[css("--k1"),css("--k2"),css("--k3"),css("--k4"),css("--k5"),css("--k6")];
 let curC="v";
-function renderC(mode){
- const key=mode==="v"?"av":"am";
- const ser=D.areas.map(([k,lab])=>({name:lab,data:D[key][k]}));
- document.getElementById("capC").textContent=(mode==="v"?"Ventas brutas":"Margen bruto $")+" por área. Barras apiladas ($M).";
- stack("cC",D.M,ser,Acol,"legC");
+const hideA=new Set(), hideB=new Set();
+function legendClk(legId,items,hideSet,onToggle){
+ const L=document.getElementById(legId);L.innerHTML="";L.classList.add("clk");
+ items.forEach(it=>{const sp=document.createElement("span");sp.innerHTML='<i style="background:'+it.color+'"></i>'+it.name;
+  if(hideSet.has(it.key))sp.classList.add("off");
+  sp.onclick=()=>{hideSet.has(it.key)?hideSet.delete(it.key):hideSet.add(it.key);onToggle();};
+  L.appendChild(sp);});
+}
+function renderC(){
+ const r=cr(),a=r.a,b=r.b,M=sl(D.M,a,b);
+ const key=curC==="v"?"av":"am";
+ const idx=D.areas.map((_,ri)=>ri).filter(ri=>!hideA.has(D.areas[ri][0]));
+ const ser=idx.map(ri=>({name:D.areas[ri][1],data:sl(D[key][D.areas[ri][0]],a,b)}));
+ const cols=idx.map(ri=>Acol[ri]);
+ document.getElementById("capC").textContent=(curC==="v"?"Ventas brutas":"Margen bruto $")+" por área. Barras apiladas ($M).";
+ const tip=i=>{let body="",tot=0;idx.forEach(ri=>{const v=sl(D[key][D.areas[ri][0]],a,b)[i];tot+=v;body+=BAL.row(D.areas[ri][1],Acol[ri],tnum(v));});
+   return BAL.box(M[i],body,"Total",tnum(tot));};
+ stack("cC",M,ser,cols,null,tip);
+ legendClk("legC",D.areas.map(([k,lab],ri)=>({key:k,name:lab,color:Acol[ri]})),hideA,renderC);
  const t=document.getElementById("tabC");
- let h="<thead><tr><th>Área</th>"+D.M.map(m=>"<th>"+m+"</th>").join("")+"</tr></thead><tbody>";
+ let h="<thead><tr><th>Área</th>"+M.map(m=>"<th>"+m+"</th>").join("")+"</tr></thead><tbody>";
  D.areas.forEach(([k,lab],ri)=>{h+="<tr><td><span style='color:"+Acol[ri]+"'>■</span> "+lab+"</td>"+
-   D.ampct[k].map(v=>"<td class=mono>"+v.toFixed(0)+"%</td>").join("")+"</tr>";});
+   sl(D.ampct[k],a,b).map(v=>"<td class=mono>"+v.toFixed(0)+"%</td>").join("")+"</tr>";});
  h+="</tbody>";t.innerHTML=h;
 }
+const bcol=[css("--k1"),css("--k2"),css("--k3"),css("--k4"),css("--k5"),css("--k6")];
+function renderBrandsRes(){
+ const r=cr(),a=r.a,b=r.b,M=sl(D.M,a,b);
+ const all=D.brands.map((bn,j)=>({key:bn,name:bn,color:bcol[j]})).concat([{key:"Otras",name:"Otras",color:css("--slate-soft")}]);
+ const vis=all.filter(x=>!hideB.has(x.key));
+ const ser=vis.map(x=>x.key==="Otras"?{name:"Otras",data:sl(D.otras.map(v=>v>1?v:0),a,b)}:{name:x.key,data:sl(D.bv[x.key],a,b)});
+ const cols=vis.map(x=>x.color);
+ const tip=i=>{let body="",tot=0;vis.forEach(x=>{const arr=x.key==="Otras"?sl(D.otras.map(v=>v>1?v:0),a,b):sl(D.bv[x.key],a,b);const v=arr[i];tot+=v;if(v>0)body+=BAL.row(x.name,x.color,tnum(v));});
+   return BAL.box(M[i],body,"Total",tnum(tot));};
+ stack("cD",M,ser,cols,null,tip);
+ legendClk("legD",all,hideB,renderBrandsRes);
+}
 function renderResults(){
- combo("cA",D.M,D.ventas,css("--accent"),D.mgpct,css("--k2"),true);
- combo("cB",D.M,D.ro,css("--k3"),D.ropct,css("--k2"),true);
- renderC(curC);
- const bcol=[css("--k1"),css("--k2"),css("--k3"),css("--k4"),css("--k5"),css("--k6"),css("--slate-soft")];
- const bser=D.brands.map(b=>({name:b,data:D.bv[b]})).concat([{name:"Otras",data:D.otras.map(x=>x>1?x:0)}]);
- stack("cD",D.M,bser,bcol,"legD");
+ const r=cr(),a=r.a,b=r.b,M=sl(D.M,a,b);
+ const vt=sl(D.ventas,a,b),mp=sl(D.mgpct,a,b);
+ combo("cA",M,vt,css("--accent"),mp,css("--k2"),true,
+   i=>BAL.box(M[i],BAL.row("Ventas brutas",css("--accent"),tnum(vt[i]))+BAL.row("Margen bruto %",css("--k2"),tpc(mp[i]))+BAL.row("Margen bruto $",null,tnum(sl(D.mg,a,b)[i]))));
+ const ro=sl(D.ro,a,b),rp=sl(D.ropct,a,b);
+ combo("cB",M,ro,css("--k3"),rp,css("--k2"),true,
+   i=>BAL.box(M[i],BAL.row("Resultado operativo",css("--k3"),tnum(ro[i]))+BAL.row("% sobre ventas",css("--k2"),tpc(rp[i]))));
+ renderC();
+ renderBrandsRes();
 }
 document.querySelectorAll("#tgC button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("#tgC button").forEach(x=>x.classList.remove("on"));b.classList.add("on");curC=b.dataset.m;renderC(curC);});
+ document.querySelectorAll("#tgC button").forEach(x=>x.classList.remove("on"));b.classList.add("on");curC=b.dataset.m;renderC();});
 renderResults();
 window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderResults);
+window.addEventListener("balrange",renderResults);
+window.addEventListener("balshow",e=>{if(e.detail==="resultados")renderResults();});
 </script>
 
 <script>
@@ -436,6 +550,9 @@ const NS="http://www.w3.org/2000/svg";
 function E(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
 function TX(x,y,s,a){const e=E("text",Object.assign({x,y},a));e.textContent=s;return e;}
 const fM=v=>(v<0?"-":"")+"$"+Math.abs(Math.round(v)).toLocaleString("es-AR");
+const tfm=v=>fM(v)+" M";
+const cr=()=>BAL.getRange();
+const sl=(arr,a,b)=>arr.slice(a,b+1);
 const ML=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
 const CTn=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16843];
 const CTr=[11244,11450,11786,12571,13319,13932,13243,14740,15971,15939,16843];
@@ -459,9 +576,9 @@ function nice(mn,mx,n){let r=mx-mn||1,s=Math.pow(10,Math.floor(Math.log10(r/n)))
 function lineChart(host,L,s1,s2){
  host.innerHTML="";
  const W=1000,H=360,P={l:56,r:16,t:30,b:46};
- const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,"class":"balanim"});
  const all=s1.data.concat(s2.data),sc=nice(0,Math.max(...all),5);
- const X=i=>P.l+(W-P.l-P.r)*i/(L.length-1), Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ const n=L.length, X=i=>n>1?P.l+(W-P.l-P.r)*i/(n-1):P.l+(W-P.l-P.r)/2, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":1}));
    svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":11,"font-family":"IBM Plex Mono"}));});
  L.forEach((l,i)=>svg.appendChild(TX(X(i),H-P.b+18,l,{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
@@ -473,19 +590,20 @@ function lineChart(host,L,s1,s2){
  s1.data.forEach((v,i)=>svg.appendChild(E("circle",{cx:X(i),cy:Y(v),r:3.4,fill:s1.c})));
  s1.data.forEach((v,i)=>svg.appendChild(TX(X(i),Y(v)+17,fM(v).replace("$",""),{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
  s2.data.forEach((v,i)=>svg.appendChild(TX(X(i),Y(v)-9,fM(v).replace("$",""),{"text-anchor":"middle",fill:s2.c,"font-size":10,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
+ BAL.hits(svg,n,X,(W-P.l-P.r)/Math.max(1,n-1),P.t,H-P.b,i=>BAL.box(L[i],BAL.row("Nominal",css("--ink"),tfm(s1.data[i]))+BAL.row("Real (pesos nov)",s2.c,tfm(s2.data[i]))));
  host.appendChild(svg);
 }
 function comboStack(host,L,oper,stock,line){
  host.innerHTML="";
  const W=1000,H=340,P={l:50,r:52,t:30,b:46};
- const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,"class":"balanim"});
  const neto=oper.map((v,i)=>v+stock[i]);
  const topMax=Math.max(...oper.map((v,i)=>Math.max(v,neto[i])));
- const sb=nice(0,topMax,5), sl=nice(0,Math.max(...line.data),5);
- const bw0=(W-P.l-P.r)/L.length, Yb=v=>P.t+(H-P.t-P.b)*(1-(v-sb.lo)/(sb.hi-sb.lo)), Yl=v=>P.t+(H-P.t-P.b)*(1-(v-sl.lo)/(sl.hi-sl.lo));
+ const sb=nice(0,topMax,5), sl2=nice(0,Math.max(...line.data),5);
+ const n=L.length, bw0=(W-P.l-P.r)/n, Yb=v=>P.t+(H-P.t-P.b)*(1-(v-sb.lo)/(sb.hi-sb.lo)), Yl=v=>P.t+(H-P.t-P.b)*(1-(v-sl2.lo)/(sl2.hi-sl2.lo));
  sb.t.forEach(tv=>{const y=Yb(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
    svg.appendChild(TX(P.l-8,y+3,"$"+tv,{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
- sl.t.forEach(tv=>svg.appendChild(TX(W-P.r+8,Yl(tv)+3,tv+"%",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
+ sl2.t.forEach(tv=>svg.appendChild(TX(W-P.r+8,Yl(tv)+3,tv+"%",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
  oper.forEach((ov,i)=>{const x=P.l+bw0*i+bw0*0.24,w=bw0*0.52,y0=Yb(0);
    const yo=Yb(ov);svg.appendChild(E("rect",{x,y:yo,width:w,height:y0-yo,fill:css("--accent"),rx:2}));
    if(ov>120)svg.appendChild(TX(x+w/2,(yo+y0)/2+3,"$"+ov,{"text-anchor":"middle",fill:"#fff","font-size":8.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
@@ -503,6 +621,8 @@ function comboStack(host,L,oper,stock,line){
    const ytop=Yb(Math.max(oper[i],neto[i]));
    const py=(y>=ytop-16)?ytop-20:y-8;
    svg.appendChild(TX(cx,py,v.toFixed(1)+"%",{"text-anchor":"middle","font-size":9,"font-weight":700,"font-family":"IBM Plex Mono",fill:css("--ink"),stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));});
+ BAL.hits(svg,n,i=>P.l+bw0*(i+0.5),bw0,P.t,H-P.b,i=>{const st=stock[i];
+   return BAL.box(L[i],BAL.row("Operativo (bienes+serv.)",css("--accent"),tfm(oper[i]))+BAL.row("Resultado de stock",st>=0?css("--good"):css("--bad"),(st>=0?"+":"−")+"$"+Math.abs(st)+" M")+BAL.row("Rentabilidad s/ capital",css("--ink"),line.data[i].toFixed(1)+"%"),"Resultado neto",tfm(neto[i]));});
  host.appendChild(svg);
 }
 
@@ -527,7 +647,7 @@ function compChart(host,DD,mode){
  const tOf=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode)+dOf(d,mode);
  const posTop=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode);
  const W=1000,H=452,P={l:52,r:156,t:50,b:38};
- const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,"class":"balanim"});
  const sc=nice(Math.min(...DD.map(d=>dOf(d,mode))),Math.max(...DD.map(d=>posTop(d))),6);
  const gw=(W-P.l-P.r)/DD.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
@@ -538,22 +658,22 @@ function compChart(host,DD,mode){
  const dln=DD.map((d,i)=>(i?"L":"M")+(P.l+gw*(i+0.5))+" "+Y(tOf(d))).join(" ");
  svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--slate"),"stroke-width":1.8,"stroke-dasharray":"5 3","stroke-linejoin":"round"}));
  DD.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(tOf(d));svg.appendChild(E("circle",{cx,cy:y,r:2.6,fill:css("--slate"),stroke:css("--surface"),"stroke-width":1.4}));});
- const lbl=(cx,y0,y1,v,halo,mk)=>{if(Math.abs(y0-y1)>13){
+ const lbl=(cx,y0,y1,v,halo,mkr)=>{if(Math.abs(y0-y1)>13){
    const t=TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"});
-   if(mk){const ts=E("tspan",{"font-size":17,"font-weight":800,dy:"1"});ts.textContent=" ✱";t.appendChild(ts);}
+   if(mkr){const ts=E("tspan",{"font-size":17,"font-weight":800,dy:"1"});ts.textContent=" ✱";t.appendChild(ts);}
    svg.appendChild(t);}};
  DD.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
-   const bMk=(i===5||i===7||i===10)?" *":"";
-   [[bOf(d,mode),css("--k1"),bMk],[cOf(d,mode),css("--k3"),""],[oOf(d,mode),css("--k4"),""]].forEach(([v,c,mk])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c,mk);});
-   lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"),(i===10)?" *":"");
+   const bMk=/^(jun|ago|nov)/.test(d.m)?" *":"";
+   [[bOf(d,mode),css("--k1"),bMk],[cOf(d,mode),css("--k3"),""],[oOf(d,mode),css("--k4"),""]].forEach(([v,c,mkr])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c,mkr);});
+   lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"),/^nov/.test(d.m)?" *":"");
    const yt=Y(posTop(d));
    svg.appendChild(TX(cx,yt-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
    svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
- {const last=DD[DD.length-1], e=DD[0], cxN=P.l+gw*(DD.length-0.5), barR=cxN+gw*0.33, lx=barR+34;
+ if(DD.length>1){const last=DD[DD.length-1], e=DD[0], cxN=P.l+gw*(DD.length-0.5), barR=cxN+gw*0.33, lx=barR+34;
   const arrow=(x1,y1,x2,y2,c)=>{svg.appendChild(E("line",{x1,y1,x2,y2,stroke:c,"stroke-width":1.5}));
     const a=Math.atan2(y2-y1,x2-x1),h=5.5;
     svg.appendChild(E("path",{d:`M${x2} ${y2} L${(x2-h*Math.cos(a-0.5)).toFixed(1)} ${(y2-h*Math.sin(a-0.5)).toFixed(1)} L${(x2-h*Math.cos(a+0.5)).toFixed(1)} ${(y2-h*Math.sin(a+0.5)).toFixed(1)} Z`,fill:c}));};
-  svg.appendChild(TX(lx-4,P.t-6,"Δ nov vs ene '26",{"text-anchor":"start",fill:css("--slate"),"font-size":9.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+  svg.appendChild(TX(lx-4,P.t-6,"Δ "+last.m.replace(" '26*","").replace(" '26","")+" vs "+e.m.replace(" '26*","").replace(" '26",""),{"text-anchor":"start",fill:css("--slate"),"font-size":9.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
   let acc=0; const mid={};
   [["bienes",bOf],["cred",cOf],["otros",oOf]].forEach(([k,f])=>{const v=f(last,mode);mid[k]=Y(acc+v/2);acc+=v;});
   mid.deudas=Y(dOf(last,mode)/2);
@@ -563,21 +683,22 @@ function compChart(host,DD,mode){
     svg.appendChild(TX(lx,y-3,nm,{"text-anchor":"start",fill:css("--slate"),"font-size":8.5,"font-family":"IBM Plex Mono"}));
     svg.appendChild(TX(lx,y+9.5,(dv>=0?"+":"−")+fM(Math.abs(dv)),{"text-anchor":"start",fill:c,"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
   });}
+ BAL.hits(svg,DD.length,i=>P.l+gw*(i+0.5),gw,P.t,H-P.b,i=>{const d=DD[i];
+   return BAL.box(d.m,BAL.row("Bienes de cambio",css("--k1"),tfm(bOf(d,mode)))+BAL.row("Créditos",css("--k3"),tfm(cOf(d,mode)))+BAL.row("Otros",css("--k4"),tfm(oOf(d,mode)))+BAL.row("Deudas comerciales",css("--k2"),tfm(dOf(d,mode))),"Capital de trabajo",tfm(tOf(d)));});
  host.appendChild(svg);
 }
 function compTable(DD,mode){
  const defl=mode!=="nom", all=mode==="realall";
  let h=`<thead><tr><th>Mes</th><th>${defl?"Invent. (defl.)":"Inventario"}</th><th>${all?"Créd. (defl.)":"Créditos"}</th><th>${all?"Deudas (defl.)":"Deudas com."}</th><th>${all?"Otros (defl.)":"Otros"}</th><th>Capital de trabajo</th><th>Invent. %</th></tr></thead><tbody>`;
- DD.forEach(d=>{const b=bOf(d,mode),cr=cOf(d,mode),ot=oOf(d,mode),de=dOf(d,mode),t=b+cr+ot+de,inv=b/t*100,tot=d.m.startsWith("nov");
-  h+=`<tr class="${tot?'tot':''}"><td>${d.m}</td><td class=mono>${fM(b)}</td><td class=mono>${fM(cr)}</td><td class="mono neg">${fM(de)}</td><td class=mono>${fM(ot)}</td><td class=mono style="font-weight:700">${fM(t)}</td><td class=mono>${inv.toFixed(0)}%</td></tr>`;});
+ DD.forEach(d=>{const b=bOf(d,mode),cr2=cOf(d,mode),ot=oOf(d,mode),de=dOf(d,mode),t=b+cr2+ot+de,inv=b/t*100,tot=d.m.startsWith("nov");
+  h+=`<tr class="${tot?'tot':''}"><td>${d.m}</td><td class=mono>${fM(b)}</td><td class=mono>${fM(cr2)}</td><td class="mono neg">${fM(de)}</td><td class=mono>${fM(ot)}</td><td class=mono style="font-weight:700">${fM(t)}</td><td class=mono>${inv.toFixed(0)}%</td></tr>`;});
  document.getElementById("t3").innerHTML=h+"</tbody>";
 }
 let compMode="nom";
-function compRender(mode){compMode=mode;compChart(document.getElementById("c3"),COMP,mode);compTable(COMP,mode);
+function compRender(mode){compMode=mode;const r=cr();const DD=COMP.slice(r.a,r.b+1);compChart(document.getElementById("c3"),DD,mode);compTable(DD,mode);
  document.querySelectorAll('#invtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
 document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
 
-const BMES=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
 const BRANDS=["Tagle","Avant","Motcor","Nix","Rubic","Rolen","Shandao","Leapmotor"];
 const BCOL=["#6a8caf","#2f6690","#3f8f6a","#c98a3a","#a5453a","#7a6ca8","#4fa0a0","#9aa23a"];
 const BDATA={
@@ -591,40 +712,53 @@ const BDATA={
  Leapmotor:[0,0,0,0,0,0,0,37,75,77,84]};
 const BFAC=[1.1481,1.1312,1.1261,1.1223,1.1148,1.1050,1.0730,1.0571,1.0320,1.0173,1.0000];
 const BDATA_R={};BRANDS.forEach(b=>BDATA_R[b]=BDATA[b].map((v,i)=>Math.round(v*BFAC[i])));
+const BALL=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
 const Bval=(mode)=>mode==="real"?BDATA_R:BDATA;
-document.getElementById("brleg").innerHTML=BRANDS.map((b,j)=>`<span><i class="sw sq" style="background:${BCOL[j]}"></i>${b}</span>`).join("");
+const hideBR=new Set();
 function brandMonthly(mode){const host=document.getElementById("c5");host.innerHTML="";
- const BD=Bval(mode), BTOT=BMES.map((_,i)=>BRANDS.reduce((s,b)=>s+BD[b][i],0));
+ const r=cr(),a=r.a,b=r.b; const BD=Bval(mode);
+ const MS=BALL.slice(a,b+1);
+ const vis=BRANDS.map((bn,j)=>({bn,j})).filter(o=>!hideBR.has(o.bn));
+ const BTOT=MS.map((_,ii)=>vis.reduce((s,o)=>s+BD[o.bn][a+ii],0));
  const W=1000,H=440,P={l:54,r:20,t:40,b:34};
- const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
- const sc=nice(0,Math.max(...BTOT),6);
- const gw=(W-P.l-P.r)/BMES.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`,"class":"balanim"});
+ const sc=nice(0,Math.max(...BTOT,1),6);
+ const nM=MS.length, gw=(W-P.l-P.r)/nM, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
  sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
    svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
  const THR=14;
- BMES.forEach((m,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.56,x=cx-bw/2;let acc=0;const thin=[];
-   BRANDS.forEach((b,j)=>{const v=BD[b][i];if(v<=0)return;const y1=Y(acc+v),y0=Y(acc);acc+=v;
-     svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:BCOL[j]}));
-     if(y0-y1>THR)svg.appendChild(TX(cx,(y0+y1)/2+3,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.2,"font-weight":600,"font-family":"IBM Plex Mono",stroke:BCOL[j],"stroke-width":2,"paint-order":"stroke"}));
-     else thin.push({ym:(y0+y1)/2,v,c:BCOL[j]});});
-   const left=i>=8;
-   thin.sort((a,b)=>a.ym-b.ym);
+ MS.forEach((m,ii)=>{const gi=a+ii,cx=P.l+gw*(ii+0.5),bw=gw*0.56,x=cx-bw/2;let acc=0;const thin=[];
+   vis.forEach(o=>{const v=BD[o.bn][gi];if(v<=0)return;const y1=Y(acc+v),y0=Y(acc);acc+=v;
+     svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:BCOL[o.j]}));
+     if(y0-y1>THR)svg.appendChild(TX(cx,(y0+y1)/2+3,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.2,"font-weight":600,"font-family":"IBM Plex Mono",stroke:BCOL[o.j],"stroke-width":2,"paint-order":"stroke"}));
+     else thin.push({ym:(y0+y1)/2,v,c:BCOL[o.j]});});
+   const left=ii>=nM-3;
+   thin.sort((p,q)=>p.ym-q.ym);
    let prev=-99;
    thin.forEach(t=>{let ly=Math.max(t.ym,prev+10);prev=ly;
      const lx=left?x-6:x+bw+6, tx=left?lx-2:lx+2;
      svg.appendChild(E("path",{d:`M${left?x:x+bw} ${t.ym} L${lx} ${ly}`,stroke:t.c,"stroke-width":1,fill:"none"}));
      svg.appendChild(TX(tx,ly+3,fM(t.v).replace("$",""),{"text-anchor":left?"end":"start",fill:t.c,"font-size":8,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":2.6,"paint-order":"stroke"}));});
-   svg.appendChild(TX(cx,Y(acc)-8,fM(BTOT[i]),{"text-anchor":"middle",fill:css("--ink"),"font-size":11,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,Y(acc)-8,fM(BTOT[ii]),{"text-anchor":"middle",fill:css("--ink"),"font-size":11,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));
    svg.appendChild(TX(cx,H-P.b+18,m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ BAL.hits(svg,nM,ii=>P.l+gw*(ii+0.5),gw,P.t,H-P.b,ii=>{const gi=a+ii;let body="",tot=0;
+   vis.forEach(o=>{const v=BD[o.bn][gi];if(v>0){tot+=v;body+=BAL.row(o.bn,BCOL[o.j],tfm(v));}});
+   return BAL.box(MS[ii],body,"AUTOCITY",tfm(tot));});
  host.appendChild(svg);
 }
-function brandTable(mode){const BD=Bval(mode),BTOT=BMES.map((_,i)=>BRANDS.reduce((s,b)=>s+BD[b][i],0));
- let h=`<thead><tr><th>Marca</th>${BMES.map(m=>`<th>${m.replace(" '26","")}</th>`).join("")}</tr></thead><tbody>`;
- BRANDS.forEach((b,j)=>{h+=`<tr><td><i class="sw sq" style="background:${BCOL[j]};margin-right:5px"></i>${b}</td>`+BD[b].map(v=>`<td class=mono>${v?fM(v).replace("$",""):"–"}</td>`).join("")+"</tr>";});
+function brandTable(mode){const r=cr(),a=r.a,b=r.b;const BD=Bval(mode);const MS=BALL.slice(a,b+1);
+ const BTOT=MS.map((_,ii)=>BRANDS.reduce((s,bn)=>s+BD[bn][a+ii],0));
+ let h=`<thead><tr><th>Marca</th>${MS.map(m=>`<th>${m.replace(" '26","")}</th>`).join("")}</tr></thead><tbody>`;
+ BRANDS.forEach((bn,j)=>{h+=`<tr><td><i class="sw sq" style="background:${BCOL[j]};margin-right:5px"></i>${bn}</td>`+sl(BD[bn],a,b).map(v=>`<td class=mono>${v?fM(v).replace("$",""):"–"}</td>`).join("")+"</tr>";});
  h+=`<tr class=tot><td>AUTOCITY</td>`+BTOT.map(v=>`<td class=mono style="font-weight:700">${fM(v).replace("$","")}</td>`).join("")+"</tr>";
  document.getElementById("t5").innerHTML=h+"</tbody>";}
 let brMode="nom";
-function brandRender(mode){brMode=mode;brandMonthly(mode);brandTable(mode);
+function brandLegend(){const L=document.getElementById("brleg");L.innerHTML="";L.classList.add("clk");
+ BRANDS.forEach((bn,j)=>{const sp=document.createElement("span");sp.innerHTML=`<i class="sw sq" style="background:${BCOL[j]}"></i>${bn}`;
+  if(hideBR.has(bn))sp.classList.add("off");
+  sp.onclick=()=>{hideBR.has(bn)?hideBR.delete(bn):hideBR.add(bn);brandRender(brMode);};
+  L.appendChild(sp);});}
+function brandRender(mode){brMode=mode;brandMonthly(mode);brandTable(mode);brandLegend();
  document.querySelectorAll('#brtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
 document.querySelectorAll('#brtoggle button').forEach(b=>b.addEventListener('click',()=>brandRender(b.dataset.mode)));
 
@@ -639,13 +773,16 @@ document.querySelectorAll('#brtoggle button').forEach(b=>b.addEventListener('cli
 })();
 
 function renderCT(){
- lineChart(document.getElementById("c1"),ML,{data:CTn,c:css("--ink")},{data:CTr,c:css("--k2")});
- comboStack(document.getElementById("c2"),ML,RO,STK,{data:RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1))});
+ const r=cr(),a=r.a,b=r.b;
+ lineChart(document.getElementById("c1"),sl(ML,a,b),{data:sl(CTn,a,b),c:css("--ink")},{data:sl(CTr,a,b),c:css("--k2")});
+ comboStack(document.getElementById("c2"),sl(ML,a,b),sl(RO,a,b),sl(STK,a,b),{data:sl(RN,a,b).map((v,i)=>+(v/sl(CTn,a,b)[i]*100).toFixed(1))});
  compRender(compMode);
  brandRender(brMode);
 }
 renderCT();
 window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderCT);
+window.addEventListener("balrange",renderCT);
+window.addEventListener("balshow",e=>{if(e.detail==="resumen"||e.detail==="capital")renderCT();});
 })();
 </script>
 </body>
