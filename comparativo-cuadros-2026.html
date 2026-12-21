@@ -3,213 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Balance Posventa 2026</title>
+<title>Balance Posventa 2026 · Autocity</title>
 <meta name="description" content="Balance anual de Posventa Autocity 2026: resultados mes a mes (ventas, margen, por área y marca) y análisis completo del capital de trabajo.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#1a1f27;--slate:#5b6570;--slate-soft:#88919a;--paper:#eef1f4;--surface:#fff;--surface-2:#f5f7f9;--line:#dde2e8;
---accent:#2f6690;--accent-ink:#1d4763;--good:#2f9e5c;--bad:#c04343;--warn:#b5791a;
---k1:#2f6690;--k2:#c0603a;--k3:#2f9e5c;--k4:#b5912a;--k5:#7a5aa6;--k6:#3aa0a8;
---shadow:0 1px 2px rgba(20,30,45,.05),0 4px 16px rgba(20,30,45,.07)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#eef1f4;--slate:#a7b0ba;--slate-soft:#7c8590;--paper:#14181d;--surface:#1b2027;--surface-2:#20262d;--line:#2b323b;--accent:#6ba3cc;--accent-ink:#bcdcf2;--good:#4cbb7d;--bad:#e07373;--warn:#d9a53f;--k1:#5a93bf;--k2:#d9865f;--k3:#5bb389;--k4:#cdaa4a;--k5:#a386c9;--k6:#58bcc4;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.35)}}
-:root[data-theme=dark]{--ink:#eef1f4;--slate:#a7b0ba;--slate-soft:#7c8590;--paper:#14181d;--surface:#1b2027;--surface-2:#20262d;--line:#2b323b;--accent:#6ba3cc;--accent-ink:#bcdcf2;--good:#4cbb7d;--bad:#e07373;--warn:#d9a53f;--k1:#5a93bf;--k2:#d9865f;--k3:#5bb389;--k4:#cdaa4a;--k5:#a386c9;--k6:#58bcc4;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.35)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;line-height:1.5}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.01em;margin:0 0 6px}
-.sub{color:var(--slate);font-size:14px;max-width:74ch}
-.part{font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:36px 0 2px;padding-top:12px;border-top:2px solid var(--line)}
-.part small{display:block;font-family:'IBM Plex Sans';font-weight:500;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--slate);margin-top:3px;max-width:74ch}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
-.kpis.k3{grid-template-columns:repeat(3,1fr)}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:var(--shadow)}
-.kpi .k,.kpi .l{font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-.kpi .l{min-height:28px}
-.kpi .v{font-family:'Archivo';font-weight:800;font-size:24px;color:var(--accent-ink);line-height:1.05;margin-top:5px}
-.kpi .d{font-size:11.5px;color:var(--slate);margin-top:4px;font-weight:600}
-.d.up{color:var(--good)}.d.dn{color:var(--bad)}.d.wn{color:var(--warn)}.d.nt{color:var(--slate)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);margin:16px 0}
-.card h2{font-family:'Archivo';font-weight:800;font-size:18px;margin:0 0 3px}
-.card .cap{color:var(--slate);font-size:12.5px;margin:0 0 10px}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.toggle{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 12px}
-.toggle .tlabel{color:var(--slate);font-weight:600;font-size:12px}
-.toggle button{font-family:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--slate);padding:5px 13px;border-radius:7px;cursor:pointer;transition:.12s}
-.toggle button:hover{border-color:var(--accent);color:var(--accent-ink)}
-.toggle button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.leg,.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:var(--slate)}
-.leg span,.legend span{display:inline-flex;align-items:center;gap:6px}
-.leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
-.sw{width:14px;height:3px;border-radius:2px;display:inline-block}.sw.sq{height:11px;width:11px;border-radius:3px}.sw.ds{height:0;border-top:3px dashed}
-.take{margin-top:10px;font-size:13px;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:9px 13px;color:var(--ink)}
-.take b{color:var(--accent-ink)}
-table{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}
-th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{color:var(--slate);font-weight:600;border-bottom:2px solid var(--line)}
-tr.tot td{font-weight:700;background:var(--surface-2)}
-td.pos{color:var(--good)}td.neg{color:var(--bad)}
-.notas{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--slate);margin-top:12px}
-.notas b{color:var(--ink)}
-.notas-h{font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.notas ul{margin:0;padding:0;list-style:none}
-.notas li{font-size:12.5px;color:var(--ink);line-height:1.5;margin-bottom:6px;padding-left:4px}
-.notas li:last-child{margin-bottom:0}
-.notas .ast{color:var(--accent);font-size:18px;font-weight:800;line-height:1}
-.notas li .ast{font-size:15px;margin-right:4px}
-.notas li ul{margin:5px 0 2px 22px;padding:0}
-.notas li ul li{font-size:12px;color:var(--ink);line-height:1.45;margin-bottom:3px;padding-left:12px;position:relative}
-.notas li ul li::before{content:"–";position:absolute;left:0;color:var(--slate)}
-.est{font-size:11px;color:var(--slate-soft);font-style:italic;margin-top:8px}
-.src{font-size:11px;color:var(--slate-soft);margin-top:10px}
-.concl{border-left:4px solid var(--bad)}
-.concl ul{margin:6px 0 0;padding-left:18px}.concl li{margin:7px 0;font-size:13.5px}
-footer{color:var(--slate-soft);font-size:11px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
-a{color:var(--accent)}
-@media(max-width:680px){.kpis,.kpis.k3{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+  :root{
+    --bg:#eef1f6; --surface:#ffffff; --surface-2:#f4f6fb; --ink:#131a2b; --muted:#5e6b85; --slate:#5e6b85; --slate-soft:#8792aa; --line:#e2e7f0;
+    --brand:#1760e4; --brand-deep:#0e2550; --accent:#1760e4; --accent-ink:#123a8f;
+    --ok:#1aa66b; --good:#1aa66b; --bad:#d64563; --lost:#d64563; --warn:#e0a21a; --pend:#e0a21a;
+    --k1:#1760e4; --k2:#d9743a; --k3:#1aa66b; --k4:#e0a21a; --k5:#7a5cd6; --k6:#13b2a6;
+    --shadow:0 1px 2px rgba(16,32,64,.06),0 6px 20px rgba(16,32,64,.06);
+    --f-disp:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+    --maxw:1180px;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0c1016; --surface:#141b27; --surface-2:#1b2330; --ink:#eaf0fb; --muted:#9aa7c2; --slate:#9aa7c2; --slate-soft:#6f7c94; --line:#243043;
+    --brand:#4d8bff; --brand-deep:#0a1830; --accent:#4d8bff; --accent-ink:#9cc0ff;
+    --ok:#36c483; --good:#36c483; --bad:#f26a89; --lost:#f26a89; --warn:#f2b43a; --pend:#f2b43a;
+    --k1:#5a93f0; --k2:#e58f5f; --k3:#36c483; --k4:#e8bd52; --k5:#a48bf0; --k6:#2fd0c2;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45); color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0c1016; --surface:#141b27; --surface-2:#1b2330; --ink:#eaf0fb; --muted:#9aa7c2; --slate:#9aa7c2; --slate-soft:#6f7c94; --line:#243043;
+    --brand:#4d8bff; --brand-deep:#0a1830; --accent:#4d8bff; --accent-ink:#9cc0ff;
+    --ok:#36c483; --good:#36c483; --bad:#f26a89; --lost:#f26a89; --warn:#f2b43a; --pend:#f2b43a;
+    --k1:#5a93f0; --k2:#e58f5f; --k3:#36c483; --k4:#e8bd52; --k5:#a48bf0; --k6:#2fd0c2;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.45;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  a{color:var(--brand)}
+
+  /* ---- layout: barra lateral + contenido ---- */
+  .layout{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+  .side{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,var(--brand-deep),#13325f);color:#fff;padding:20px 12px 16px;display:flex;flex-direction:column;gap:4px;z-index:40}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--f-disp);font-weight:700;font-size:1.12rem;padding:0 8px;line-height:1.1}
+  .logo .mk{width:32px;height:32px;border-radius:9px;background:#fff;color:var(--brand-deep);display:grid;place-items:center;font-weight:800;font-size:.84rem;flex:0 0 auto}
+  .side .sub{color:#9fb6de;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;padding:8px 8px 14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#c9d7f0;text-decoration:none;font-size:.9rem;font-weight:500;line-height:1.2}
+  .nav a svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav a.on{background:#fff;color:var(--brand-deep);font-weight:600}
+  .upd{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .upd .lbl{color:#9fb6de;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase}
+  .upd .dt{font-family:var(--f-disp);font-weight:600;font-size:.96rem;margin-top:2px}
+  .scrim{display:none}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 56px;padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .pagehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;margin-bottom:4px}
+  .pagehead h1{font-size:1.5rem;line-height:1.15}
+  .pagehead .pgsub{font-size:.84rem;color:var(--muted);margin-top:3px}
+  .pagehead .tag{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--brand);padding:3px 9px;border-radius:999px;font-weight:600;margin-left:auto}
+  .menubtn{display:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;width:40px;height:40px;place-items:center;cursor:pointer;color:var(--ink);flex:0 0 auto}
+  .menubtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .page{display:none}.page.on{display:block}
+
+  .lead{color:var(--muted);font-size:.9rem;max-width:80ch;margin:14px 0 4px}
+  .lead b{color:var(--ink)}
+  .eyebrow{font-family:var(--f-body);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--brand);font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 4px}
+  .kpis.k3{grid-template-columns:repeat(3,1fr)}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;box-shadow:var(--shadow);min-width:0}
+  .kpi .k,.kpi .l{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kpi .l{min-height:26px}
+  .kpi .v{font-family:var(--f-disp);font-weight:700;font-size:1.8rem;line-height:1.05;margin-top:6px;color:var(--ink)}
+  .kpi .d{font-size:.77rem;color:var(--muted);margin-top:4px;font-weight:600}
+  .d.up{color:var(--good)}.d.dn{color:var(--bad)}.d.wn{color:var(--warn)}.d.nt{color:var(--muted)}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);margin:16px 0}
+  .card h2{font-size:1.06rem;margin:0 0 3px}
+  .card .cap{color:var(--muted);font-size:.8rem;margin:0 0 12px}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .toggle{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 12px}
+  .toggle .tlabel{color:var(--muted);font-weight:600;font-size:.76rem}
+  .toggle button{font-family:var(--f-body);font-size:.76rem;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 13px;border-radius:9px;cursor:pointer;transition:.12s}
+  .toggle button:hover{border-color:var(--brand);color:var(--brand)}
+  .toggle button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .leg,.legend{display:flex;flex-wrap:wrap;gap:13px;margin-top:9px;font-size:.78rem;color:var(--muted)}
+  .leg span,.legend span{display:inline-flex;align-items:center;gap:6px}
+  .leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .sw{width:14px;height:3px;border-radius:2px;display:inline-block}.sw.sq{height:11px;width:11px;border-radius:3px}.sw.ds{height:0;border-top:3px dashed}
+  .take{margin-top:12px;font-size:.84rem;background:var(--surface-2);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 14px;color:var(--ink)}
+  .take b{color:var(--accent-ink)}
+
+  table{border-collapse:collapse;width:100%;font-size:.78rem;margin-top:8px}
+  th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:2px solid var(--line)}
+  tr.tot td{font-weight:700;background:var(--surface-2)}
+  td.pos{color:var(--good)}td.neg{color:var(--bad)}
+
+  .notas{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:.8rem;color:var(--muted);margin-top:14px}
+  .notas b{color:var(--ink)}
+  .notas-h{font-weight:700;font-size:.86rem;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .notas ul{margin:0;padding:0;list-style:none}
+  .notas li{font-size:.8rem;color:var(--ink);line-height:1.5;margin-bottom:6px;padding-left:4px}
+  .notas li:last-child{margin-bottom:0}
+  .notas .ast{color:var(--brand);font-size:1.1rem;font-weight:800;line-height:1}
+  .notas li .ast{font-size:.95rem;margin-right:4px}
+  .notas li ul{margin:5px 0 2px 22px;padding:0}
+  .notas li ul li{font-size:.78rem;color:var(--ink);line-height:1.45;margin-bottom:3px;padding-left:12px;position:relative}
+  .notas li ul li::before{content:"–";position:absolute;left:0;color:var(--muted)}
+  .est{font-size:.72rem;color:var(--slate-soft);font-style:italic;margin-top:8px}
+
+  .concl{border-left:4px solid var(--bad)}
+  .concl ul{margin:6px 0 0;padding-left:18px}.concl li{margin:8px 0;font-size:.88rem}
+  footer{color:var(--slate-soft);font-size:.72rem;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;text-wrap:balance}
+
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.kpis.k3{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:860px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .side{position:fixed;left:0;top:0;width:264px;transform:translateX(-100%);transition:transform .2s ease;box-shadow:0 0 40px rgba(0,0,0,.35)}
+    .side.open{transform:none}
+    .scrim.open{display:block;position:fixed;inset:0;background:rgba(8,14,26,.45);z-index:35}
+    .menubtn{display:grid}
+    .pagehead .tag{margin-left:0}
+    .kpis,.kpis.k3{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:460px){.kpis,.kpis.k3{grid-template-columns:1fr}.pagehead h1{font-size:1.3rem}}
 </style>
 </head>
 <body>
-<div class="wrap">
- <div class="eyebrow">Autocity · Posventa · Balance 2026 · $ millones</div>
- <h1>Balance del año — Posventa 2026</h1>
- <p class="sub">Los once cuadros del año en un solo lugar y en dos miradas: <b>Parte 1 — Resultados</b> (ventas, margen, resultado por área y por marca, mes a mes) y <b>Parte 2 — Capital de trabajo</b> (cuánto capital quedó inmovilizado, cuánto de su crecimiento es real vs. inflación de listas, de qué se compone y qué retorno genera). Valores en millones de $. <b>Nov-26 es estimación</b> (balance 11).</p>
+<div class="layout">
+ <aside class="side" id="side">
+   <div class="logo"><span class="mk">AC</span><span>Balance 2026</span></div>
+   <div class="sub">Autocity · Posventa</div>
+   <nav class="nav" id="nav">
+     <a href="#resumen" data-pg="resumen"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Resumen</a>
+     <a href="#resultados" data-pg="resultados"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>Resultados</a>
+     <a href="#capital" data-pg="capital"><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>Capital de trabajo</a>
+     <a href="#diagnostico" data-pg="diagnostico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>Diagnóstico</a>
+   </nav>
+   <div class="upd"><div class="lbl">Última actualización</div><div class="dt">Diciembre 2026</div></div>
+ </aside>
+ <div class="scrim" id="scrim"></div>
 
- <div class="part">Parte 1 · Resultados del año<small>Ventas brutas y márgenes del cuadro operativo; resultado = operativo del cuadro (sin resultado de stock ni ajustes del cierre VF).</small></div>
+ <main id="app">
+  <div class="wrap">
+   <div class="pagehead">
+     <button class="menubtn" id="menubtn" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+     <div><h1 id="pgTitle">Resumen ejecutivo</h1><div class="pgsub" id="pgSub"></div></div>
+     <span class="tag" id="pgTag">Balance 2026</span>
+   </div>
 
- <div class="kpis" id="kpis"></div>
+   <!-- ============ RESUMEN ============ -->
+   <section class="page" data-page="resumen">
+    <p class="lead">Los once cuadros del año en un solo lugar y en dos miradas: <b>Resultados</b> (ventas, margen, resultado por área y por marca, mes a mes) y <b>Capital de trabajo</b> (cuánto capital quedó inmovilizado, cuánto de su crecimiento es real vs. inflación de listas, de qué se compone y qué retorno genera). Valores en millones de $. <b>Nov-26 es estimación</b> (balance 11).</p>
 
- <div class="card">
-  <div class="row"><div><h2>Ventas y margen bruto</h2><p class="cap">Ventas brutas mensuales (barras) y margen bruto % sobre ventas (línea).</p></div></div>
-  <div id="cA"></div>
-  <div class="leg"><span><i style="background:var(--accent)"></i>Ventas brutas ($M)</span><span><i style="background:var(--k2)"></i>Margen bruto % s/ventas</span></div>
- </div>
+    <div class="eyebrow">Resultados del año</div>
+    <div class="kpis" id="kpis"></div>
 
- <div class="card">
-  <div class="row"><div><h2>Resultado operativo</h2><p class="cap">Resultado operativo del cuadro ($M, barras) y su peso sobre ventas (línea). No incluye resultado de stock ni ajustes del cierre VF.</p></div></div>
-  <div id="cB"></div>
-  <div class="leg"><span><i style="background:var(--k3)"></i>Resultado operativo ($M)</span><span><i style="background:var(--k2)"></i>% sobre ventas</span></div>
- </div>
+    <div class="eyebrow">Capital de trabajo</div>
+    <div class="kpis k3" id="kpisCT"></div>
 
- <div class="card">
-  <div class="row"><div><h2>Por área de proceso</h2><p class="cap" id="capC">Composición mensual por área. Barras apiladas.</p></div></div>
-  <div class="toggle" id="tgC"><button data-m="v" class="on">Ventas</button><button data-m="m">Margen $</button></div>
-  <div id="cC"></div>
-  <div class="leg" id="legC"></div>
-  <p class="cap" style="margin:14px 0 2px;font-weight:600;color:var(--ink)">Margen % por área — mes a mes</p>
-  <div style="overflow-x:auto"><table id="tabC"></table></div>
- </div>
+    <div class="card">
+     <h2>Capital de trabajo: nominal vs. real</h2>
+     <div class="cap">Capital de trabajo total a fin de mes. La línea punteada deflacta el <b>inventario</b> a <b>pesos de nov-26</b> por el aumento de listas (índice ponderado Autocity); créditos y deudas son monetarios y van nominales. En pesos constantes, el stock viejo (a precios más bajos) vale más, por eso el real queda por encima del nominal y convergen en nov.</div>
+     <div class="legend">
+       <span><i class="sw sq" style="background:var(--ink)"></i>Capital de trabajo nominal</span>
+       <span><i class="sw ds" style="color:var(--k2);border-color:var(--k2)"></i>Capital de trabajo real (pesos nov-26)</span>
+     </div>
+     <div id="c1"></div>
+     <div class="take">En pesos de nov-26, el capital real pasó de <b>$11.244 M (ene) a $16.843 M (nov)</b>: <b>+49,8% real</b> contra <b>+72,4% nominal</b>. Aun en pesos constantes, el capital inmovilizado creció fuerte — no es sólo recomposición de precios del stock.</div>
+    </div>
+   </section>
 
- <div class="card">
-  <div class="row"><div><h2>Por marca</h2><p class="cap">Ventas brutas por marca, apiladas. «Otras» = Shandao, Leapmotor y marcas menores.</p></div></div>
-  <div id="cD"></div>
-  <div class="leg" id="legD"></div>
-  <div class="notas">
-   <b>Método (resultados).</b> Cada mes sale del bloque «Mes actual» de su cuadro de operaciones. Los archivos preliminares de <b>feb, mar y may</b> traían ese bloque incompleto: su valor se tomó del bloque «mes anterior» del cuadro siguiente, que reconcilia con la cadena de meses. <b>nov*</b> es la estimación (balance 11). La apertura por marca de <b>mar*</b> se estimó interpolando feb–abr (el total del mes es real). El resultado mostrado es el <b>operativo del cuadro</b>; la serie con resultado de stock vive en la Parte 2.
+   <!-- ============ RESULTADOS ============ -->
+   <section class="page" data-page="resultados">
+    <p class="lead">Ventas brutas y márgenes del cuadro operativo, mes a mes. El resultado mostrado es el <b>operativo del cuadro</b> (sin resultado de stock ni ajustes del cierre VF); la serie con resultado de stock vive en Capital de trabajo.</p>
+
+    <div class="card">
+     <div class="row"><div><h2>Ventas y margen bruto</h2><p class="cap">Ventas brutas mensuales (barras) y margen bruto % sobre ventas (línea).</p></div></div>
+     <div id="cA"></div>
+     <div class="leg"><span><i style="background:var(--accent)"></i>Ventas brutas ($M)</span><span><i style="background:var(--k2)"></i>Margen bruto % s/ventas</span></div>
+    </div>
+
+    <div class="card">
+     <div class="row"><div><h2>Resultado operativo</h2><p class="cap">Resultado operativo del cuadro ($M, barras) y su peso sobre ventas (línea). No incluye resultado de stock ni ajustes del cierre VF.</p></div></div>
+     <div id="cB"></div>
+     <div class="leg"><span><i style="background:var(--k3)"></i>Resultado operativo ($M)</span><span><i style="background:var(--k2)"></i>% sobre ventas</span></div>
+    </div>
+
+    <div class="card">
+     <div class="row"><div><h2>Por área de proceso</h2><p class="cap" id="capC">Composición mensual por área. Barras apiladas.</p></div></div>
+     <div class="toggle" id="tgC"><button data-m="v" class="on">Ventas</button><button data-m="m">Margen $</button></div>
+     <div id="cC"></div>
+     <div class="leg" id="legC"></div>
+     <p class="cap" style="margin:14px 0 2px;font-weight:600;color:var(--ink)">Margen % por área — mes a mes</p>
+     <div style="overflow-x:auto"><table id="tabC"></table></div>
+    </div>
+
+    <div class="card">
+     <div class="row"><div><h2>Por marca</h2><p class="cap">Ventas brutas por marca, apiladas. «Otras» = Shandao, Leapmotor y marcas menores.</p></div></div>
+     <div id="cD"></div>
+     <div class="leg" id="legD"></div>
+     <div class="notas">
+      <b>Método (resultados).</b> Cada mes sale del bloque «Mes actual» de su cuadro de operaciones. Los archivos preliminares de <b>feb, mar y may</b> traían ese bloque incompleto: su valor se tomó del bloque «mes anterior» del cuadro siguiente, que reconcilia con la cadena de meses. <b>nov*</b> es la estimación (balance 11). La apertura por marca de <b>mar*</b> se estimó interpolando feb–abr (el total del mes es real). El resultado mostrado es el <b>operativo del cuadro</b>; la serie con resultado de stock vive en Capital de trabajo.
+     </div>
+    </div>
+   </section>
+
+   <!-- ============ CAPITAL DE TRABAJO ============ -->
+   <section class="page" data-page="capital">
+    <p class="lead">Capital inmovilizado de Posventa: retorno sobre el capital, composición por componente y por marca, y la base del deflactado. La evolución nominal vs. real está en el <a href="#resumen">Resumen</a>.</p>
+
+    <div class="card">
+     <h2>Resultado y rentabilidad sobre el capital</h2>
+     <div class="cap">Barras apiladas: <b>resultado operativo de posventa</b> (bienes + servicios) + <b>resultado de stock</b> (tenencia) = <b>resultado neto</b> ($ M, total etiquetado arriba). El stock negativo resta (segmento rojo). Línea: <b>rentabilidad sobre el capital</b> (resultado neto ÷ capital de trabajo, eje derecho).</div>
+     <div class="legend">
+       <span><i class="sw sq" style="background:var(--accent)"></i>Operativo (bienes+serv.)</span>
+       <span><i class="sw sq" style="background:var(--good)"></i>Resultado de stock (+)</span>
+       <span><i class="sw sq" style="background:var(--bad)"></i>Resultado de stock (−)</span>
+       <span><i class="sw" style="background:var(--ink)"></i>Rentabilidad s/ capital (%)</span>
+     </div>
+     <div id="c2"></div>
+     <div class="take">La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,0% (nov est.)</b>. El resultado neto de nov ($675 M) baja vs. sep–oct ($1.044 M / $947 M): el operativo se comprime por el margen de repuestos y el aporte de stock se achica (+$160 M), mientras el capital sigue subiendo.</div>
+    </div>
+
+    <div class="card">
+     <h2>Composición del capital de trabajo</h2>
+     <div class="cap">Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). El <b>total del capital de trabajo neto está arriba de cada barra</b>; la línea punteada marca su evolución. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
+     <div class="toggle" id="invtoggle">
+       <span class="tlabel">Vista:</span>
+       <button data-mode="nom">Nominal</button>
+       <button data-mode="real">Inventario deflactado</button>
+       <button data-mode="realall">Todo deflactado</button>
+     </div>
+     <div class="legend">
+       <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
+       <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
+       <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
+       <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
+       <span><i class="sw" style="background:var(--slate)"></i>Capital de trabajo neto (total arriba + línea)</span>
+     </div>
+     <div id="c3"></div>
+     <div class="notas">
+      <div class="notas-h"><span class="ast">✱</span> Aclaraciones</div>
+      <ul>
+        <li><span class="ast">✱</span> <b>Bienes de cambio — total $1.927 M</b> por cambios de criterio y reclasificaciones:
+          <ul>
+            <li><b>Junio:</b> vehículos de AutocityFlex (pasan a integrar bienes de cambio) — <b>$275 M</b>.</li>
+            <li><b>Agosto:</b> facturas pendientes de recibir, contabilizadas dentro de bienes de cambio — <b>$1.213 M</b>.</li>
+            <li><b>Noviembre:</b> aumento por Leap Motor y Shandao — <b>$439 M</b>.</li>
+          </ul>
+        </li>
+        <li><span class="ast">✱</span> <b>Deudas comerciales — noviembre:</b> la caída de la financiación de proveedores responde al cambio de criterio de pronto pago, por <b>$3.188 M</b>.</li>
+        <li><span class="ast">✱</span> <b>Créditos por ventas — incobrables ínfimos:</b> dentro de créditos por ventas, los incobrables suman sólo <b>$7,96 M</b> sobre una venta anual de <b>$28.216 M</b>, es decir apenas <b>0,03%</b> de las ventas.</li>
+      </ul>
+     </div>
+     <table id="t3"></table>
+     <div class="est">El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero de cada componente</b> (flecha y signo: rojo + sube el capital, verde − lo baja; cambia según nominal/deflactado).</div>
+    </div>
+
+    <div class="card">
+     <h2>Bienes de cambio (inventario) por marca — serie mensual</h2>
+     <div class="cap">Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel de composición (ene $9.992 M → oct $14.101 M → nov $12.976 M; en nov las 8 marcas suman $12.830 M y el resto, $146 M, son otras marcas). <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas. <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con la composición.</div>
+     <div class="toggle" id="brtoggle">
+       <span class="tlabel">Vista:</span>
+       <button data-mode="nom">Nominal</button>
+       <button data-mode="real">Deflactado (pesos nov-26)</button>
+     </div>
+     <div class="legend" id="brleg"></div>
+     <div id="c5"></div>
+     <table id="t5"></table>
+     <div class="est">Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
+    </div>
+
+    <div class="card">
+     <h2>Base del deflactado — aumento de listas de precios</h2>
+     <div class="cap">Aumento mensual de lista por marca (%). La columna Autocity (ponderada) es el índice usado para pasar el capital de trabajo a términos reales.</div>
+     <div style="overflow-x:auto"><table id="t4"></table></div>
+    </div>
+   </section>
+
+   <!-- ============ DIAGNÓSTICO ============ -->
+   <section class="page" data-page="diagnostico">
+    <div class="card concl">
+     <h2>Diagnóstico — balance del año</h2>
+     <ul>
+       <li><b>El negocio operativo mejoró a lo largo del año pero se enfrió al cierre.</b> El margen bruto subió de 32% (ene) a un pico de 43% (sep) y el resultado operativo trepó de $405 M a $900 M (sep); desde ahí el margen cede (39% oct, 36% nov est.) y el resultado baja a $725 M (oct) y $516 M (nov), empujado por la compresión de margen en <b>repuestos</b> (Repuestos CBA de 34% en ago a 25% en nov).</li>
+       <li><b>El capital de trabajo creció mucho más rápido que el resultado.</b> De $9.769 M (ene) a $16.843 M (nov est.): +72,4% nominal, <b>+49,8% real</b> (inventario deflactado a pesos de nov-26). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
+       <li>El capital es <b>casi todo inventario</b> (bienes de cambio ≈ 90% del total): es el principal capital inmovilizado y el foco de liberación de caja.</li>
+       <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,0%): crece el capital y baja el retorno por peso invertido — la combinación de margen que se comprime y capital que se expande.</li>
+       <li>Parte del salto es <b>reclasificación / cambio de criterio</b> (facturas a recibir, AutocityFlex, Leap Motor/Shandao y pronto pago, ~$4.700 M), pero aun descontándolo el capital crece por encima del resultado.</li>
+       <li>Salvo decisión estratégica explícita (cobertura de stock, anticipo de importaciones), el patrón del año es de <b>inmovilización creciente con retorno decreciente</b>: la prioridad para 2027 es recuperar margen en repuestos y liberar inventario.</li>
+     </ul>
+    </div>
+    <footer>Fuente: Cuadros de Operaciones 01–10.2026, Estimación Posventa Noviembre 2026 (balance 11) y cuadros VF sep/oct, total AUTOCITY. Capital de trabajo = bienes de cambio + créditos por ventas − deudas comerciales + otros. Deflacción: inventario por el índice de aumento de listas (ponderado Autocity), base nov-26. Cifras en $ millones. Nov-26 = estimación. Elaboración propia · Posventa Autocity.</footer>
+   </section>
   </div>
- </div>
-
- <div class="part">Parte 2 · Capital de trabajo<small>Capital inmovilizado de Posventa: evolución nominal vs. real, retorno sobre el capital, composición por componente y por marca, y la base del deflactado.</small></div>
-
- <div class="kpis k3" id="kpisCT"></div>
-
- <div class="card">
-  <h2>1 · Capital de trabajo: nominal vs. real</h2>
-  <div class="cap">Capital de trabajo total a fin de mes. La línea punteada deflacta el <b>inventario</b> a <b>pesos de nov-26</b> por el aumento de listas (índice ponderado Autocity); créditos y deudas son monetarios y van nominales. En pesos constantes, el stock viejo (a precios más bajos) vale más, por eso el real queda por encima del nominal y convergen en nov.</div>
-  <div class="legend">
-    <span><i class="sw sq" style="background:var(--ink)"></i>Capital de trabajo nominal</span>
-    <span><i class="sw ds" style="color:var(--k2);border-color:var(--k2)"></i>Capital de trabajo real (pesos nov-26)</span>
-  </div>
-  <div id="c1"></div>
-  <div class="take">En pesos de nov-26, el capital real pasó de <b>$11.244 M (ene) a $16.843 M (nov)</b>: <b>+49,8% real</b> contra <b>+72,4% nominal</b>. Aun en pesos constantes, el capital inmovilizado creció fuerte — no es sólo recomposición de precios del stock.</div>
- </div>
-
- <div class="card">
-  <h2>2 · Resultado y rentabilidad sobre el capital</h2>
-  <div class="cap">Barras apiladas: <b>resultado operativo de posventa</b> (bienes + servicios) + <b>resultado de stock</b> (tenencia) = <b>resultado neto</b> ($ M, total etiquetado arriba). El stock negativo resta (segmento rojo). Línea: <b>rentabilidad sobre el capital</b> (resultado neto ÷ capital de trabajo, eje derecho).</div>
-  <div class="legend">
-    <span><i class="sw sq" style="background:var(--accent)"></i>Operativo (bienes+serv.)</span>
-    <span><i class="sw sq" style="background:var(--good)"></i>Resultado de stock (+)</span>
-    <span><i class="sw sq" style="background:var(--bad)"></i>Resultado de stock (−)</span>
-    <span><i class="sw" style="background:var(--ink)"></i>Rentabilidad s/ capital (%)</span>
-  </div>
-  <div id="c2"></div>
-  <div class="take">La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,0% (nov est.)</b>. El resultado neto de nov ($675 M) baja vs. sep–oct ($1.044 M / $947 M): el operativo se comprime por el margen de repuestos y el aporte de stock se achica (+$160 M), mientras el capital sigue subiendo.</div>
- </div>
-
- <div class="card">
-  <h2>3 · Composición del capital de trabajo</h2>
-  <div class="cap">Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). El <b>total del capital de trabajo neto está arriba de cada barra</b>; la línea punteada marca su evolución. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
-  <div class="toggle" id="invtoggle">
-    <span class="tlabel">Vista:</span>
-    <button data-mode="nom">Nominal</button>
-    <button data-mode="real">Inventario deflactado</button>
-    <button data-mode="realall">Todo deflactado</button>
-  </div>
-  <div class="legend">
-    <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
-    <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
-    <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
-    <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
-    <span><i class="sw" style="background:var(--slate)"></i>Capital de trabajo neto (total arriba + línea)</span>
-  </div>
-  <div id="c3"></div>
-  <div class="notas">
-   <div class="notas-h"><span class="ast">✱</span> Aclaraciones</div>
-   <ul>
-     <li><span class="ast">✱</span> <b>Bienes de cambio — total $1.927 M</b> por cambios de criterio y reclasificaciones:
-       <ul>
-         <li><b>Junio:</b> vehículos de AutocityFlex (pasan a integrar bienes de cambio) — <b>$275 M</b>.</li>
-         <li><b>Agosto:</b> facturas pendientes de recibir, contabilizadas dentro de bienes de cambio — <b>$1.213 M</b>.</li>
-         <li><b>Noviembre:</b> aumento por Leap Motor y Shandao — <b>$439 M</b>.</li>
-       </ul>
-     </li>
-     <li><span class="ast">✱</span> <b>Deudas comerciales — noviembre:</b> la caída de la financiación de proveedores responde al cambio de criterio de pronto pago, por <b>$3.188 M</b>.</li>
-     <li><span class="ast">✱</span> <b>Créditos por ventas — incobrables ínfimos:</b> dentro de créditos por ventas, los incobrables suman sólo <b>$7,96 M</b> sobre una venta anual de <b>$28.216 M</b>, es decir apenas <b>0,03%</b> de las ventas.</li>
-   </ul>
-  </div>
-  <table id="t3"></table>
-  <div class="est">El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero de cada componente</b> (flecha y signo: rojo + sube el capital, verde − lo baja; cambia según nominal/deflactado).</div>
- </div>
-
- <div class="card">
-  <h2>4 · Bienes de cambio (inventario) por marca — serie mensual</h2>
-  <div class="cap">Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel 3 (ene $9.992 M → oct $14.101 M → nov $12.976 M; en nov las 8 marcas suman $12.830 M y el resto, $146 M, son otras marcas). <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas. <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con el panel 3.</div>
-  <div class="toggle" id="brtoggle">
-    <span class="tlabel">Vista:</span>
-    <button data-mode="nom">Nominal</button>
-    <button data-mode="real">Deflactado (pesos nov-26)</button>
-  </div>
-  <div class="legend" id="brleg"></div>
-  <div id="c5"></div>
-  <table id="t5"></table>
-  <div class="est">Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
- </div>
-
- <div class="card">
-  <h2>5 · Base del deflactado — aumento de listas de precios</h2>
-  <div class="cap">Aumento mensual de lista por marca (%). La columna Autocity (ponderada) es el índice usado para pasar el capital de trabajo a términos reales.</div>
-  <div style="overflow-x:auto"><table id="t4"></table></div>
- </div>
-
- <div class="card concl">
-  <h2>Diagnóstico — balance del año</h2>
-  <ul>
-    <li><b>El negocio operativo mejoró a lo largo del año pero se enfrió al cierre.</b> El margen bruto subió de 32% (ene) a un pico de 43% (sep) y el resultado operativo trepó de $405 M a $900 M (sep); desde ahí el margen cede (39% oct, 36% nov est.) y el resultado baja a $725 M (oct) y $516 M (nov), empujado por la compresión de margen en <b>repuestos</b> (Repuestos CBA de 34% en ago a 25% en nov).</li>
-    <li><b>El capital de trabajo creció mucho más rápido que el resultado.</b> De $9.769 M (ene) a $16.843 M (nov est.): +72,4% nominal, <b>+49,8% real</b> (inventario deflactado a pesos de nov-26). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
-    <li>El capital es <b>casi todo inventario</b> (bienes de cambio ≈ 90% del total): es el principal capital inmovilizado y el foco de liberación de caja.</li>
-    <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,0%): crece el capital y baja el retorno por peso invertido — la combinación de margen que se comprime y capital que se expande.</li>
-    <li>Parte del salto es <b>reclasificación / cambio de criterio</b> (facturas a recibir, AutocityFlex, Leap Motor/Shandao y pronto pago, ~$4.700 M), pero aun descontándolo el capital crece por encima del resultado.</li>
-    <li>Salvo decisión estratégica explícita (cobertura de stock, anticipo de importaciones), el patrón del año es de <b>inmovilización creciente con retorno decreciente</b>: la prioridad para 2027 es recuperar margen en repuestos y liberar inventario.</li>
-  </ul>
- </div>
-
- <footer>Fuente: Cuadros de Operaciones 01–10.2026, Estimación Posventa Noviembre 2026 (balance 11) y cuadros VF sep/oct, total AUTOCITY. Capital de trabajo = bienes de cambio + créditos por ventas − deudas comerciales + otros. Deflacción: inventario por el índice de aumento de listas (ponderado Autocity), base nov-26. Cifras en $ millones. Nov-26 = estimación. Elaboración propia · Posventa Autocity.</footer>
+ </main>
 </div>
+
+<script>
+/* ============ NAVEGACIÓN (hash router estilo Orion) ============ */
+(function(){
+ const PAGES={
+  resumen:{t:"Resumen ejecutivo",s:"Los indicadores del año y la foto del capital de trabajo",tag:"Balance 2026"},
+  resultados:{t:"Resultados del año",s:"Ventas, margen y resultado — mes a mes, por área y por marca",tag:"Ene – Nov 2026"},
+  capital:{t:"Capital de trabajo",s:"Retorno sobre el capital, composición y base del deflactado",tag:"Ene – Nov 2026"},
+  diagnostico:{t:"Diagnóstico",s:"Lectura del año y prioridades para 2027",tag:"Balance 2026"}
+ };
+ const side=document.getElementById("side"), scrim=document.getElementById("scrim");
+ function closeSide(){side.classList.remove("open");scrim.classList.remove("open");}
+ function showPage(){
+  const h=location.hash.replace("#","");
+  const PAGE=PAGES[h]?h:"resumen", P=PAGES[PAGE];
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.dataset.page===PAGE));
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.pg===PAGE));
+  document.getElementById("pgTitle").textContent=P.t;
+  document.getElementById("pgSub").textContent=P.s;
+  document.getElementById("pgTag").textContent=P.tag;
+  document.title=P.t+" · Balance Posventa 2026 · Autocity";
+  closeSide(); window.scrollTo(0,0);
+ }
+ window.addEventListener("hashchange",showPage);
+ document.getElementById("menubtn").addEventListener("click",()=>{side.classList.toggle("open");scrim.classList.toggle("open");});
+ scrim.addEventListener("click",closeSide);
+ showPage();
+})();
+</script>
 
 <script>
 /* ============ PARTE 1 · RESULTADOS ============ */
