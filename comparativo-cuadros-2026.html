@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comparativo cuadros 2026</title>
-<meta name="description" content="Comparativo mensual de los cuadros de resultados de Posventa Autocity 2026: ventas, margen, resultado por área y marca, y capital de trabajo.">
+<title>Balance Posventa 2026</title>
+<meta name="description" content="Balance anual de Posventa Autocity 2026: resultados mes a mes (ventas, margen, por área y marca) y análisis completo del capital de trabajo.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -20,40 +20,66 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex San
 .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.01em;margin:0 0 6px}
-.sub{color:var(--slate);font-size:14px;max-width:70ch}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.sub{color:var(--slate);font-size:14px;max-width:74ch}
+.part{font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:36px 0 2px;padding-top:12px;border-top:2px solid var(--line)}
+.part small{display:block;font-family:'IBM Plex Sans';font-weight:500;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--slate);margin-top:3px;max-width:74ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 4px}
+.kpis.k3{grid-template-columns:repeat(3,1fr)}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:var(--shadow)}
-.kpi .k{font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kpi .k,.kpi .l{font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kpi .l{min-height:28px}
 .kpi .v{font-family:'Archivo';font-weight:800;font-size:24px;color:var(--accent-ink);line-height:1.05;margin-top:5px}
-.kpi .d{font-size:11.5px;color:var(--slate);margin-top:3px}
+.kpi .d{font-size:11.5px;color:var(--slate);margin-top:4px;font-weight:600}
+.d.up{color:var(--good)}.d.dn{color:var(--bad)}.d.wn{color:var(--warn)}.d.nt{color:var(--slate)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;box-shadow:var(--shadow);margin:16px 0}
 .card h2{font-family:'Archivo';font-weight:800;font-size:18px;margin:0 0 3px}
 .card .cap{color:var(--slate);font-size:12.5px;margin:0 0 10px}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.toggle{display:inline-flex;gap:6px;margin:2px 0 12px}
+.toggle{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 12px}
+.toggle .tlabel{color:var(--slate);font-weight:600;font-size:12px}
 .toggle button{font-family:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--slate);padding:5px 13px;border-radius:7px;cursor:pointer;transition:.12s}
-.toggle button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-svg{display:block;width:100%;height:auto}
-.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--slate)}
-.leg span{display:inline-flex;align-items:center;gap:5px}
+.toggle button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.toggle button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.leg,.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:var(--slate)}
+.leg span,.legend span{display:inline-flex;align-items:center;gap:6px}
 .leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.sw{width:14px;height:3px;border-radius:2px;display:inline-block}.sw.sq{height:11px;width:11px;border-radius:3px}.sw.ds{height:0;border-top:3px dashed}
+.take{margin-top:10px;font-size:13px;background:var(--surface-2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:9px 13px;color:var(--ink)}
+.take b{color:var(--accent-ink)}
 table{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}
-th,td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 thead th{color:var(--slate);font-weight:600;border-bottom:2px solid var(--line)}
+tr.tot td{font-weight:700;background:var(--surface-2)}
+td.pos{color:var(--good)}td.neg{color:var(--bad)}
 .notas{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:12.5px;color:var(--slate);margin-top:12px}
 .notas b{color:var(--ink)}
+.notas-h{font-weight:700;font-size:13.5px;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.notas ul{margin:0;padding:0;list-style:none}
+.notas li{font-size:12.5px;color:var(--ink);line-height:1.5;margin-bottom:6px;padding-left:4px}
+.notas li:last-child{margin-bottom:0}
+.notas .ast{color:var(--accent);font-size:18px;font-weight:800;line-height:1}
+.notas li .ast{font-size:15px;margin-right:4px}
+.notas li ul{margin:5px 0 2px 22px;padding:0}
+.notas li ul li{font-size:12px;color:var(--ink);line-height:1.45;margin-bottom:3px;padding-left:12px;position:relative}
+.notas li ul li::before{content:"–";position:absolute;left:0;color:var(--slate)}
+.est{font-size:11px;color:var(--slate-soft);font-style:italic;margin-top:8px}
 .src{font-size:11px;color:var(--slate-soft);margin-top:10px}
-.pill{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--slate);font-family:'IBM Plex Mono'}
+.concl{border-left:4px solid var(--bad)}
+.concl ul{margin:6px 0 0;padding-left:18px}.concl li{margin:7px 0;font-size:13.5px}
+footer{color:var(--slate-soft);font-size:11px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 a{color:var(--accent)}
-@media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
+@media(max-width:680px){.kpis,.kpis.k3{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}}
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="eyebrow">Posventa Autocity · Enero–Noviembre 2026</div>
- <h1>Comparativo de cuadros del año</h1>
- <p class="sub">Los once cuadros de resultados mensuales en una sola vista: ventas, margen, resultado por área y por marca, y el capital de trabajo que sostiene el negocio. Valores en millones de $ (ventas brutas y márgenes; resultado = operativo del cuadro, sin resultado de stock).</p>
+ <div class="eyebrow">Autocity · Posventa · Balance 2026 · $ millones</div>
+ <h1>Balance del año — Posventa 2026</h1>
+ <p class="sub">Los once cuadros del año en un solo lugar y en dos miradas: <b>Parte 1 — Resultados</b> (ventas, margen, resultado por área y por marca, mes a mes) y <b>Parte 2 — Capital de trabajo</b> (cuánto capital quedó inmovilizado, cuánto de su crecimiento es real vs. inflación de listas, de qué se compone y qué retorno genera). Valores en millones de $. <b>Nov-26 es estimación</b> (balance 11).</p>
+
+ <div class="part">Parte 1 · Resultados del año<small>Ventas brutas y márgenes del cuadro operativo; resultado = operativo del cuadro (sin resultado de stock ni ajustes del cierre VF).</small></div>
 
  <div class="kpis" id="kpis"></div>
 
@@ -82,21 +108,111 @@ a{color:var(--accent)}
   <div class="row"><div><h2>Por marca</h2><p class="cap">Ventas brutas por marca, apiladas. «Otras» = Shandao, Leapmotor y marcas menores.</p></div></div>
   <div id="cD"></div>
   <div class="leg" id="legD"></div>
+  <div class="notas">
+   <b>Método (resultados).</b> Cada mes sale del bloque «Mes actual» de su cuadro de operaciones. Los archivos preliminares de <b>feb, mar y may</b> traían ese bloque incompleto: su valor se tomó del bloque «mes anterior» del cuadro siguiente, que reconcilia con la cadena de meses. <b>nov*</b> es la estimación (balance 11). La apertura por marca de <b>mar*</b> se estimó interpolando feb–abr (el total del mes es real). El resultado mostrado es el <b>operativo del cuadro</b>; la serie con resultado de stock vive en la Parte 2.
+  </div>
+ </div>
+
+ <div class="part">Parte 2 · Capital de trabajo<small>Capital inmovilizado de Posventa: evolución nominal vs. real, retorno sobre el capital, composición por componente y por marca, y la base del deflactado.</small></div>
+
+ <div class="kpis k3" id="kpisCT"></div>
+
+ <div class="card">
+  <h2>1 · Capital de trabajo: nominal vs. real</h2>
+  <div class="cap">Capital de trabajo total a fin de mes. La línea punteada deflacta el <b>inventario</b> a <b>pesos de nov-26</b> por el aumento de listas (índice ponderado Autocity); créditos y deudas son monetarios y van nominales. En pesos constantes, el stock viejo (a precios más bajos) vale más, por eso el real queda por encima del nominal y convergen en nov.</div>
+  <div class="legend">
+    <span><i class="sw sq" style="background:var(--ink)"></i>Capital de trabajo nominal</span>
+    <span><i class="sw ds" style="color:var(--k2);border-color:var(--k2)"></i>Capital de trabajo real (pesos nov-26)</span>
+  </div>
+  <div id="c1"></div>
+  <div class="take">En pesos de nov-26, el capital real pasó de <b>$11.244 M (ene) a $16.843 M (nov)</b>: <b>+49,8% real</b> contra <b>+72,4% nominal</b>. Aun en pesos constantes, el capital inmovilizado creció fuerte — no es sólo recomposición de precios del stock.</div>
  </div>
 
  <div class="card">
-  <div class="row"><div><h2>Capital de trabajo</h2><p class="cap">Capital de trabajo neto al cierre de cada mes: nominal y real deflactado por listas (pesos nov-26). Detalle completo por componente y marca en el <a href="#" id="lnkFocus">informe de capital de trabajo</a>.</p></div></div>
-  <div id="cE"></div>
-  <div class="leg"><span><i style="background:var(--accent)"></i>Nominal ($M)</span><span><i style="background:var(--bad)"></i>Real deflactado ($M)</span></div>
+  <h2>2 · Resultado y rentabilidad sobre el capital</h2>
+  <div class="cap">Barras apiladas: <b>resultado operativo de posventa</b> (bienes + servicios) + <b>resultado de stock</b> (tenencia) = <b>resultado neto</b> ($ M, total etiquetado arriba). El stock negativo resta (segmento rojo). Línea: <b>rentabilidad sobre el capital</b> (resultado neto ÷ capital de trabajo, eje derecho).</div>
+  <div class="legend">
+    <span><i class="sw sq" style="background:var(--accent)"></i>Operativo (bienes+serv.)</span>
+    <span><i class="sw sq" style="background:var(--good)"></i>Resultado de stock (+)</span>
+    <span><i class="sw sq" style="background:var(--bad)"></i>Resultado de stock (−)</span>
+    <span><i class="sw" style="background:var(--ink)"></i>Rentabilidad s/ capital (%)</span>
+  </div>
+  <div id="c2"></div>
+  <div class="take">La <b>rentabilidad sobre el capital cae al cierre: 6,7% (sep) → 6,0% (oct) → 4,0% (nov est.)</b>. El resultado neto de nov ($675 M) baja vs. sep–oct ($1.044 M / $947 M): el operativo se comprime por el margen de repuestos y el aporte de stock se achica (+$160 M), mientras el capital sigue subiendo.</div>
  </div>
 
- <div class="notas">
-  <b>Método y fuentes.</b> Cada mes sale del bloque «Mes actual» de su cuadro de operaciones. Los archivos preliminares de <b>feb, mar y may</b> traían ese bloque incompleto: su valor se tomó del bloque «mes anterior» del cuadro siguiente, que reconcilia con la cadena de meses. <b>nov*</b> es la estimación (balance 11). La apertura por marca de <b>mar*</b> se estimó interpolando feb–abr (el total del mes es real). El resultado mostrado es el <b>operativo del cuadro</b>; la serie con resultado de stock y los cierres VF de sep/oct viven en el informe de capital de trabajo. Capital de trabajo: serie de cierre validada (misma base que el informe de capital).
-  <div class="src">Fuente: Cuadros de Operaciones 01–10.2026, Estimación Posventa Noviembre 2026, Octubre VF. Elaboración propia · Posventa Autocity.</div>
+ <div class="card">
+  <h2>3 · Composición del capital de trabajo</h2>
+  <div class="cap">Barras apiladas por componente, mes a mes (ene–nov 2026). Sobre cero = activos de trabajo (inventario + créditos + otros); bajo cero = deudas comerciales (financiación de proveedores). El <b>total del capital de trabajo neto está arriba de cada barra</b>; la línea punteada marca su evolución. <b>Nominal</b>: a valor de libro. <b>Inventario deflactado</b>: sólo el stock a pesos de nov-26 (créditos y deudas monetarios quedan nominales). <b>Todo deflactado</b>: todos los componentes a pesos de nov-26.</div>
+  <div class="toggle" id="invtoggle">
+    <span class="tlabel">Vista:</span>
+    <button data-mode="nom">Nominal</button>
+    <button data-mode="real">Inventario deflactado</button>
+    <button data-mode="realall">Todo deflactado</button>
+  </div>
+  <div class="legend">
+    <span><i class="sw sq" style="background:var(--k1)"></i>Bienes de cambio (inventario)</span>
+    <span><i class="sw sq" style="background:var(--k3)"></i>Créditos por ventas</span>
+    <span><i class="sw sq" style="background:var(--k4)"></i>Otros</span>
+    <span><i class="sw sq" style="background:var(--k2)"></i>Deudas comerciales</span>
+    <span><i class="sw" style="background:var(--slate)"></i>Capital de trabajo neto (total arriba + línea)</span>
+  </div>
+  <div id="c3"></div>
+  <div class="notas">
+   <div class="notas-h"><span class="ast">✱</span> Aclaraciones</div>
+   <ul>
+     <li><span class="ast">✱</span> <b>Bienes de cambio — total $1.927 M</b> por cambios de criterio y reclasificaciones:
+       <ul>
+         <li><b>Junio:</b> vehículos de AutocityFlex (pasan a integrar bienes de cambio) — <b>$275 M</b>.</li>
+         <li><b>Agosto:</b> facturas pendientes de recibir, contabilizadas dentro de bienes de cambio — <b>$1.213 M</b>.</li>
+         <li><b>Noviembre:</b> aumento por Leap Motor y Shandao — <b>$439 M</b>.</li>
+       </ul>
+     </li>
+     <li><span class="ast">✱</span> <b>Deudas comerciales — noviembre:</b> la caída de la financiación de proveedores responde al cambio de criterio de pronto pago, por <b>$3.188 M</b>.</li>
+     <li><span class="ast">✱</span> <b>Créditos por ventas — incobrables ínfimos:</b> dentro de créditos por ventas, los incobrables suman sólo <b>$7,96 M</b> sobre una venta anual de <b>$28.216 M</b>, es decir apenas <b>0,03%</b> de las ventas.</li>
+   </ul>
+  </div>
+  <table id="t3"></table>
+  <div class="est">El inventario (bienes de cambio) equivale a ~90–100% del capital de trabajo neto: el neto es prácticamente todo stock (los créditos y otros compensan a las deudas comerciales). A la derecha de noviembre, la <b>variación vs enero de cada componente</b> (flecha y signo: rojo + sube el capital, verde − lo baja; cambia según nominal/deflactado).</div>
  </div>
+
+ <div class="card">
+  <h2>4 · Bienes de cambio (inventario) por marca — serie mensual</h2>
+  <div class="cap">Bienes de cambio de cada marca, mes a mes (ene–nov 2026). Cada barra apila las marcas; el <b>total AUTOCITY está arriba de cada barra</b> y reconcilia con la fila <b>bienes de cambio</b> del panel 3 (ene $9.992 M → oct $14.101 M → nov $12.976 M; en nov las 8 marcas suman $12.830 M y el resto, $146 M, son otras marcas). <b>Nominal</b>: a valor de libro. <b>Deflactado</b>: el inventario de cada marca a pesos de nov-26 por el índice de listas. <b>nov '26*</b> = estimación; el inventario de nov incluye vehículos demo, consistente con el panel 3.</div>
+  <div class="toggle" id="brtoggle">
+    <span class="tlabel">Vista:</span>
+    <button data-mode="nom">Nominal</button>
+    <button data-mode="real">Deflactado (pesos nov-26)</button>
+  </div>
+  <div class="legend" id="brleg"></div>
+  <div id="c5"></div>
+  <table id="t5"></table>
+  <div class="est">Fuente: bienes de cambio (fila inventario) por marca de cada cuadro mensual; sep/oct de los cuadros VF. <b>Noviembre</b> del archivo de detalle PV · Capital de Trabajo 11.26 (por empresa, inventario + vehículos demo). Shandao y Leapmotor son marcas nuevas, por eso aparecen recién en los últimos meses.</div>
+ </div>
+
+ <div class="card">
+  <h2>5 · Base del deflactado — aumento de listas de precios</h2>
+  <div class="cap">Aumento mensual de lista por marca (%). La columna Autocity (ponderada) es el índice usado para pasar el capital de trabajo a términos reales.</div>
+  <div style="overflow-x:auto"><table id="t4"></table></div>
+ </div>
+
+ <div class="card concl">
+  <h2>Diagnóstico — balance del año</h2>
+  <ul>
+    <li><b>El negocio operativo mejoró a lo largo del año pero se enfrió al cierre.</b> El margen bruto subió de 32% (ene) a un pico de 43% (sep) y el resultado operativo trepó de $405 M a $900 M (sep); desde ahí el margen cede (39% oct, 36% nov est.) y el resultado baja a $725 M (oct) y $516 M (nov), empujado por la compresión de margen en <b>repuestos</b> (Repuestos CBA de 34% en ago a 25% en nov).</li>
+    <li><b>El capital de trabajo creció mucho más rápido que el resultado.</b> De $9.769 M (ene) a $16.843 M (nov est.): +72,4% nominal, <b>+49,8% real</b> (inventario deflactado a pesos de nov-26). La mayor parte es inmovilización real de capital, no recomposición por precios.</li>
+    <li>El capital es <b>casi todo inventario</b> (bienes de cambio ≈ 90% del total): es el principal capital inmovilizado y el foco de liberación de caja.</li>
+    <li>La <b>rentabilidad sobre el capital cae al cierre</b> (6,7% → 6,0% → 4,0%): crece el capital y baja el retorno por peso invertido — la combinación de margen que se comprime y capital que se expande.</li>
+    <li>Parte del salto es <b>reclasificación / cambio de criterio</b> (facturas a recibir, AutocityFlex, Leap Motor/Shandao y pronto pago, ~$4.700 M), pero aun descontándolo el capital crece por encima del resultado.</li>
+    <li>Salvo decisión estratégica explícita (cobertura de stock, anticipo de importaciones), el patrón del año es de <b>inmovilización creciente con retorno decreciente</b>: la prioridad para 2027 es recuperar margen en repuestos y liberar inventario.</li>
+  </ul>
+ </div>
+
+ <footer>Fuente: Cuadros de Operaciones 01–10.2026, Estimación Posventa Noviembre 2026 (balance 11) y cuadros VF sep/oct, total AUTOCITY. Capital de trabajo = bienes de cambio + créditos por ventas − deudas comerciales + otros. Deflacción: inventario por el índice de aumento de listas (ponderado Autocity), base nov-26. Cifras en $ millones. Nov-26 = estimación. Elaboración propia · Posventa Autocity.</footer>
 </div>
 
 <script>
+/* ============ PARTE 1 · RESULTADOS ============ */
 const D={"M": ["ene’26", "feb", "mar*", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov*"], "ventas": [5104.2, 3784.9, 4770.9, 4420.5, 4500.4, 4859.7, 4733.0, 4522.8, 4938.2, 5276.7, 4935.3], "mg": [1650.7, 1285.4, 1761.9, 1768.6, 1524.1, 1768.3, 1867.9, 1896.4, 2120.2, 2041.3, 1766.1], "ro": [405.4, 110.0, 651.9, 618.2, 301.9, 525.5, 654.7, 685.8, 899.8, 725.0, 515.9], "mgpct": [32.3, 34.0, 36.9, 40.0, 33.9, 36.4, 39.5, 41.9, 42.9, 38.7, 35.8], "ropct": [7.9, 2.9, 13.7, 14.0, 6.7, 10.8, 13.8, 15.2, 18.2, 13.7, 10.5], "areas": [["repcba", "Repuestos CBA"], ["repint", "Repuestos Int."], ["talcba", "Taller CBA"], ["talint", "Taller Int."], ["sin", "Siniestros"], ["acc", "Accesorios"]], "av": {"repcba": [2948.8, 2011.4, 2598.4, 2299.6, 2511.8, 2644.4, 2533.9, 2484.7, 2545.3, 2841.5, 2823.5], "repint": [578.3, 513.5, 530.3, 524.4, 488.7, 575.2, 596.1, 492.3, 620.9, 643.5, 476.1], "talcba": [631.0, 491.4, 661.9, 695.4, 648.7, 716.4, 700.4, 709.7, 754.2, 795.3, 713.7], "talint": [275.5, 197.0, 254.0, 244.3, 244.2, 247.5, 269.5, 245.3, 278.4, 262.3, 225.3], "sin": [254.7, 281.7, 332.2, 317.3, 325.8, 408.2, 374.7, 360.4, 437.0, 444.3, 413.3], "acc": [416.0, 290.0, 394.0, 339.6, 281.2, 268.0, 258.4, 230.4, 302.3, 289.8, 283.4]}, "am": {"repcba": [647.4, 549.8, 759.6, 752.5, 624.6, 783.9, 777.3, 842.1, 849.2, 815.1, 714.5], "repint": [150.3, 81.9, 85.4, 116.9, 85.6, 132.8, 156.1, 143.4, 193.2, 157.9, 120.7], "talcba": [432.2, 302.7, 474.5, 459.4, 408.1, 473.6, 478.5, 512.2, 554.5, 579.7, 510.9], "talint": [181.7, 123.6, 189.6, 173.1, 150.2, 119.0, 205.0, 167.6, 210.1, 188.3, 151.9], "sin": [76.2, 92.6, 51.2, 118.0, 102.3, 147.3, 146.0, 142.3, 186.9, 184.7, 171.2], "acc": [163.0, 106.2, 155.1, 148.7, 117.8, 111.6, 104.9, 88.8, 126.3, 115.7, 96.9]}, "ampct": {"repcba": [22.0, 27.3, 29.2, 32.7, 24.9, 29.6, 30.7, 33.9, 33.4, 28.7, 25.3], "repint": [26.0, 15.9, 16.1, 22.3, 17.5, 23.1, 26.2, 29.1, 31.1, 24.5, 25.4], "talcba": [68.5, 61.6, 71.7, 66.1, 62.9, 66.1, 68.3, 72.2, 73.5, 72.9, 71.6], "talint": [66.0, 62.7, 74.6, 70.9, 61.5, 48.1, 76.1, 68.3, 75.5, 71.8, 67.4], "sin": [29.9, 32.9, 15.4, 37.2, 31.4, 36.1, 39.0, 39.5, 42.8, 41.6, 41.4], "acc": [39.2, 36.6, 39.4, 43.8, 41.9, 41.6, 40.6, 38.5, 41.8, 39.9, 34.2]}, "brands": ["TAGLE", "AVANT", "MOTCOR", "NIX", "RUBIC", "ROLEN"], "bv": {"TAGLE": [1008.3, 776.3, 928.9, 821.3, 809.2, 865.9, 918.1, 847.3, 983.9, 927.7, 892.7], "AVANT": [1271.7, 878.3, 1140.5, 1083.2, 1068.0, 1195.3, 1327.3, 1188.1, 1270.8, 1286.3, 1322.3], "MOTCOR": [929.8, 641.1, 877.7, 868.5, 766.6, 918.6, 826.1, 791.8, 863.8, 973.1, 867.9], "NIX": [703.9, 642.1, 765.4, 674.4, 728.6, 686.2, 697.1, 697.1, 724.4, 802.8, 639.1], "RUBIC": [470.4, 401.1, 468.6, 404.9, 531.9, 524.0, 463.9, 430.9, 519.3, 539.4, 443.4], "ROLEN": [720.1, 446.1, 589.8, 568.3, 596.1, 669.8, 500.6, 567.8, 576.1, 747.2, 648.9]}, "otras": [0.0, -0.1, 0.0, -0.1, 0.0, -0.1, -0.1, -0.2, -0.1, 0.2, 121.0], "ctn": [9769, 10124, 10479, 11189, 11995, 12687, 12367, 13962, 15512, 15700, 16843], "ctr": [11244, 11450, 11786, 12571, 13319, 13932, 13243, 14740, 15971, 15939, 16843]};
 const NS="http://www.w3.org/2000/svg";
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -106,7 +222,6 @@ const fM=v=>v>=1000?(v/1000).toFixed(v>=10000?1:2).replace(/\.0$/,'')+"k":(''+Ma
 const MONO="IBM Plex Mono";
 function mk(id){const s=EL("svg",{viewBox:"0 0 1000 440",preserveAspectRatio:"xMidYMid meet"});document.getElementById(id).innerHTML="";document.getElementById(id).appendChild(s);return s;}
 
-/* combo: bars (left axis $) + line (right axis %) */
 function combo(id,labels,bars,barcol,line,linecol,fmtBar){
  const W=1000,H=440,P={l:54,r:52,t:30,b:34};
  const s=mk(id);
@@ -115,27 +230,20 @@ function combo(id,labels,bars,barcol,line,linecol,fmtBar){
  const bw=(W-P.l-P.r)/labels.length*0.56;
  const Yb=v=>H-P.b-v/bmax*(H-P.t-P.b);
  const Yl=v=>H-P.b-(v-lmin)/(lmax-lmin)*(H-P.t-P.b);
- // gridlines left
  for(let g=0;g<=4;g++){const v=bmax*g/4,y=Yb(v);
   s.appendChild(EL("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":1}));
   s.appendChild(TX(P.l-8,y+3,fmtBar?"$"+fM(v):fM(v),{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":MONO}));}
- // bars (rects + x labels)
  bars.forEach((v,i)=>{const x=X(i)-bw/2,y=Yb(v);
   s.appendChild(EL("rect",{x,y,width:bw,height:H-P.b-y,rx:3,fill:barcol,opacity:.92}));
   s.appendChild(TX(X(i),H-P.b+17,labels[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":MONO}));});
- // line + points + % labels
  let dd="";line.forEach((v,i)=>{dd+=(i?"L":"M")+X(i)+" "+Yl(v);});
  s.appendChild(EL("path",{d:dd,fill:"none",stroke:linecol,"stroke-width":2.4}));
  line.forEach((v,i)=>{s.appendChild(EL("circle",{cx:X(i),cy:Yl(v),r:3.3,fill:linecol}));
-  // when the line point sits near the bar top, stack the % above the bar total; else above the point
   const near=(Yl(v)-Yb(bars[i]))<22;
   const ly=near?Yb(bars[i])-23:Yl(v)-9;
   s.appendChild(TX(X(i),ly,v.toFixed(1)+"%",{"text-anchor":"middle",fill:linecol,"font-size":10,"font-weight":700,"font-family":MONO,stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"}));});
- // bar totals LAST, on top of the line, with a halo that masks it
  bars.forEach((v,i)=>s.appendChild(TX(X(i),Yb(v)-7,"$"+fM(v),{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":700,"font-family":MONO,stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"})));
 }
-
-/* stacked bars */
 function stack(id,labels,series,colors,legId){
  const W=1000,H=440,P={l:54,r:14,t:30,b:34};
  const s=mk(id);
@@ -157,27 +265,6 @@ function stack(id,labels,series,colors,legId){
   s.appendChild(TX(X(i),H-P.b+17,labels[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":MONO}));});
  if(legId){const L=document.getElementById(legId);L.innerHTML="";series.forEach((se,si)=>{const sp=document.createElement("span");sp.innerHTML='<i style="background:'+colors[si]+'"></i>'+se.name;L.appendChild(sp);});}
 }
-
-/* dual line (capital) */
-function dual(id,labels,a,b){
- const W=1000,H=440,P={l:58,r:16,t:34,b:34};
- const s=mk(id);
- const all=a.concat(b),mx=Math.max(...all)*1.08,mn=Math.min(...all)*0.9;
- const X=i=>P.l+i*(W-P.l-P.r)/(labels.length-1);
- const Y=v=>H-P.b-(v-mn)/(mx-mn)*(H-P.t-P.b);
- for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4,y=Y(v);
-  s.appendChild(EL("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":1}));
-  s.appendChild(TX(P.l-8,y+3,"$"+fM(v),{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":MONO}));}
- function draw(arr,c,dash,lblUp){let d="";arr.forEach((v,i)=>d+=(i?"L":"M")+X(i)+" "+Y(v));
-  s.appendChild(EL("path",{d,fill:"none",stroke:c,"stroke-width":2.5,"stroke-dasharray":dash||"none"}));
-  arr.forEach((v,i)=>{s.appendChild(EL("circle",{cx:X(i),cy:Y(v),r:3,fill:c}));
-   s.appendChild(TX(X(i),Y(v)+(lblUp?-9:16),fM(v),{"text-anchor":"middle",fill:c,"font-size":9.3,"font-weight":700,"font-family":MONO,stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"}));});}
- draw(a,css("--accent"),null,false);
- draw(b,css("--bad"),"5 4",true);
- labels.forEach((l,i)=>s.appendChild(TX(X(i),H-P.b+17,l,{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":MONO})));
-}
-
-/* KPIs */
 (function(){
  const vAcc=D.ventas.reduce((a,b)=>a+b,0);
  const roAcc=D.ro.reduce((a,b)=>a+b,0);
@@ -192,16 +279,6 @@ function dual(id,labels,a,b){
  const box=document.getElementById("kpis");
  K.forEach(k=>{const d=document.createElement("div");d.className="kpi";d.innerHTML='<div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="d">'+k[2]+'</div>';box.appendChild(d);});
 })();
-
-function renderAll(){
- combo("cA",D.M,D.ventas,css("--accent"),D.mgpct,css("--k2"),true);
- combo("cB",D.M,D.ro,css("--k3"),D.ropct,css("--k2"),true);
- renderC(curC);
- const bcol=[css("--k1"),css("--k2"),css("--k3"),css("--k4"),css("--k5"),css("--k6"),css("--slate-soft")];
- const bser=D.brands.map(b=>({name:b,data:D.bv[b]})).concat([{name:"Otras",data:D.otras.map(x=>x>1?x:0)}]);
- stack("cD",D.M,bser,bcol,"legD");
- dual("cE",D.M,D.ctn,D.ctr);
-}
 const Acol=[css("--k1"),css("--k2"),css("--k3"),css("--k4"),css("--k5"),css("--k6")];
 let curC="v";
 function renderC(mode){
@@ -209,17 +286,245 @@ function renderC(mode){
  const ser=D.areas.map(([k,lab])=>({name:lab,data:D[key][k]}));
  document.getElementById("capC").textContent=(mode==="v"?"Ventas brutas":"Margen bruto $")+" por área. Barras apiladas ($M).";
  stack("cC",D.M,ser,Acol,"legC");
- // MG% table
  const t=document.getElementById("tabC");
  let h="<thead><tr><th>Área</th>"+D.M.map(m=>"<th>"+m+"</th>").join("")+"</tr></thead><tbody>";
  D.areas.forEach(([k,lab],ri)=>{h+="<tr><td><span style='color:"+Acol[ri]+"'>■</span> "+lab+"</td>"+
    D.ampct[k].map(v=>"<td class=mono>"+v.toFixed(0)+"%</td>").join("")+"</tr>";});
  h+="</tbody>";t.innerHTML=h;
 }
+function renderResults(){
+ combo("cA",D.M,D.ventas,css("--accent"),D.mgpct,css("--k2"),true);
+ combo("cB",D.M,D.ro,css("--k3"),D.ropct,css("--k2"),true);
+ renderC(curC);
+ const bcol=[css("--k1"),css("--k2"),css("--k3"),css("--k4"),css("--k5"),css("--k6"),css("--slate-soft")];
+ const bser=D.brands.map(b=>({name:b,data:D.bv[b]})).concat([{name:"Otras",data:D.otras.map(x=>x>1?x:0)}]);
+ stack("cD",D.M,bser,bcol,"legD");
+}
 document.querySelectorAll("#tgC button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#tgC button").forEach(x=>x.classList.remove("on"));b.classList.add("on");curC=b.dataset.m;renderC(curC);});
-renderAll();
-window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderAll);
+renderResults();
+window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderResults);
+</script>
+
+<script>
+/* ============ PARTE 2 · CAPITAL DE TRABAJO (aislado en IIFE) ============ */
+(function(){
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS="http://www.w3.org/2000/svg";
+function E(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function TX(x,y,s,a){const e=E("text",Object.assign({x,y},a));e.textContent=s;return e;}
+const fM=v=>(v<0?"-":"")+"$"+Math.abs(Math.round(v)).toLocaleString("es-AR");
+const ML=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
+const CTn=[9769,10124,10479,11189,11995,12687,12367,13962,15512,15700,16843];
+const CTr=[11244,11450,11786,12571,13319,13932,13243,14740,15971,15939,16843];
+const RN=[593,339,974,756,586,586,934,486,1044,947,675];
+const RO=[417,111,657,625,326,550,667,704,923,753,515];
+const STK=RN.map((v,i)=>v-RO[i]);
+
+(function(){
+ const k=[["Capital de trabajo · nov-26","$16.843 M","+7,3% vs oct","wn"],
+  ["Crecimiento 2026 · nominal","+72,4%","ene → nov","dn"],
+  ["Crecimiento 2026 · real","+49,8%","inventario defl. (pesos nov)","dn"],
+  ["Inflación de listas 2026","17,3%","acum. ponderado","nt"],
+  ["Inventario / capital","≈ 90%","el capital es casi todo stock","wn"],
+  ["Rentabilidad s/ capital · nov","4,0%","desde 6,0% en oct","dn"]];
+ document.getElementById("kpisCT").innerHTML=k.map(([l,v,d,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d ${c}">${d}</div></div>`).join("");
+})();
+
+function nice(mn,mx,n){let r=mx-mn||1,s=Math.pow(10,Math.floor(Math.log10(r/n))),e=r/n/s;
+ let st=(e>=5?10:e>=2?5:e>=1?2:1)*s;let lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st,t=[];for(let v=lo;v<=hi+1e-6;v+=st)t.push(+v.toFixed(6));return{lo,hi,t};}
+
+function lineChart(host,L,s1,s2){
+ host.innerHTML="";
+ const W=1000,H=360,P={l:56,r:16,t:30,b:46};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const all=s1.data.concat(s2.data),sc=nice(0,Math.max(...all),5);
+ const X=i=>P.l+(W-P.l-P.r)*i/(L.length-1), Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":1}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":11,"font-family":"IBM Plex Mono"}));});
+ L.forEach((l,i)=>svg.appendChild(TX(X(i),H-P.b+18,l,{"text-anchor":"middle",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
+ const dr=s2.data.map((v,i)=>(i?"L":"M")+X(i)+" "+Y(v)).join(" ");
+ svg.appendChild(E("path",{d:dr,fill:"none",stroke:s2.c,"stroke-width":2.6,"stroke-dasharray":"6 5","stroke-linejoin":"round"}));
+ const dn=s1.data.map((v,i)=>(i?"L":"M")+X(i)+" "+Y(v)).join(" ");
+ svg.appendChild(E("path",{d:dn,fill:"none",stroke:s1.c,"stroke-width":3.2,"stroke-linejoin":"round"}));
+ s2.data.forEach((v,i)=>svg.appendChild(E("circle",{cx:X(i),cy:Y(v),r:3,fill:s2.c})));
+ s1.data.forEach((v,i)=>svg.appendChild(E("circle",{cx:X(i),cy:Y(v),r:3.4,fill:s1.c})));
+ s1.data.forEach((v,i)=>svg.appendChild(TX(X(i),Y(v)+17,fM(v).replace("$",""),{"text-anchor":"middle",fill:css("--ink"),"font-size":10.5,"font-weight":600,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
+ s2.data.forEach((v,i)=>svg.appendChild(TX(X(i),Y(v)-9,fM(v).replace("$",""),{"text-anchor":"middle",fill:s2.c,"font-size":10,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3,"paint-order":"stroke"})));
+ host.appendChild(svg);
+}
+function comboStack(host,L,oper,stock,line){
+ host.innerHTML="";
+ const W=1000,H=340,P={l:50,r:52,t:30,b:46};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const neto=oper.map((v,i)=>v+stock[i]);
+ const topMax=Math.max(...oper.map((v,i)=>Math.max(v,neto[i])));
+ const sb=nice(0,topMax,5), sl=nice(0,Math.max(...line.data),5);
+ const bw0=(W-P.l-P.r)/L.length, Yb=v=>P.t+(H-P.t-P.b)*(1-(v-sb.lo)/(sb.hi-sb.lo)), Yl=v=>P.t+(H-P.t-P.b)*(1-(v-sl.lo)/(sl.hi-sl.lo));
+ sb.t.forEach(tv=>{const y=Yb(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+tv,{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
+ sl.t.forEach(tv=>svg.appendChild(TX(W-P.r+8,Yl(tv)+3,tv+"%",{"text-anchor":"start",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"})));
+ oper.forEach((ov,i)=>{const x=P.l+bw0*i+bw0*0.24,w=bw0*0.52,y0=Yb(0);
+   const yo=Yb(ov);svg.appendChild(E("rect",{x,y:yo,width:w,height:y0-yo,fill:css("--accent"),rx:2}));
+   if(ov>120)svg.appendChild(TX(x+w/2,(yo+y0)/2+3,"$"+ov,{"text-anchor":"middle",fill:"#fff","font-size":8.5,"font-weight":600,"font-family":"IBM Plex Mono"}));
+   const sv=stock[i];
+   if(sv>=0){const ys=Yb(ov+sv);svg.appendChild(E("rect",{x,y:ys,width:w,height:yo-ys,fill:css("--good"),rx:2}));
+     if(sv>60)svg.appendChild(TX(x+w/2,(ys+yo)/2+3,"+"+sv,{"text-anchor":"middle",fill:"#fff","font-size":8,"font-weight":600,"font-family":"IBM Plex Mono"}));}
+   else{const yn=Yb(ov+sv);svg.appendChild(E("rect",{x,y:yo,width:w,height:yn-yo,fill:css("--bad"),rx:2}));
+     svg.appendChild(TX(x+w/2,yn+11,sv,{"text-anchor":"middle",fill:css("--bad"),"font-size":8,"font-weight":600,"font-family":"IBM Plex Mono"}));}
+   const ytop=Yb(Math.max(ov,neto[i]));
+   svg.appendChild(TX(x+w/2,ytop-5,"$"+neto[i],{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+   svg.appendChild(TX(x+w/2,H-P.b+18,L[i],{"text-anchor":"middle",fill:css("--slate"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ const dl=line.data.map((v,i)=>(i?"L":"M")+(P.l+bw0*(i+0.5))+" "+Yl(v)).join(" ");
+ svg.appendChild(E("path",{d:dl,fill:"none",stroke:css("--ink"),"stroke-width":2.6,"stroke-linejoin":"round"}));
+ line.data.forEach((v,i)=>{const cx=P.l+bw0*(i+0.5),y=Yl(v);svg.appendChild(E("circle",{cx,cy:y,r:3,fill:css("--ink"),stroke:css("--surface"),"stroke-width":1}));
+   const ytop=Yb(Math.max(oper[i],neto[i]));
+   const py=(y>=ytop-16)?ytop-20:y-8;
+   svg.appendChild(TX(cx,py,v.toFixed(1)+"%",{"text-anchor":"middle","font-size":9,"font-weight":700,"font-family":"IBM Plex Mono",fill:css("--ink"),stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));});
+ host.appendChild(svg);
+}
+
+const COMP=[
+ {m:"ene '26",bienes:9992,bienesR:11467,cred:3181,otros:1456,deudas:-4860,credR:3651,otrosR:1671,deudasR:-5577},
+ {m:"feb '26",bienes:10070,bienesR:11397,cred:3665,otros:1512,deudas:-5124,credR:4148,otrosR:1711,deudasR:-5799},
+ {m:"mar '26",bienes:10364,bienesR:11672,cred:3241,otros:1579,deudas:-4706,credR:3650,otrosR:1778,deudasR:-5300},
+ {m:"abr '26",bienes:11246,bienesR:12627,cred:3644,otros:1106,deudas:-4806,credR:4091,otrosR:1242,deudasR:-5396},
+ {m:"may '26",bienes:11510,bienesR:12834,cred:3460,otros:1260,deudas:-4235,credR:3858,otrosR:1405,deudasR:-4722},
+ {m:"jun '26",bienes:11837,bienesR:13081,cred:3750,otros:1456,deudas:-4355,credR:4144,otrosR:1609,deudasR:-4813},
+ {m:"jul '26",bienes:12017,bienesR:12893,cred:4052,otros:1258,deudas:-4960,credR:4347,otrosR:1350,deudasR:-5322},
+ {m:"ago '26",bienes:13638,bienesR:14416,cred:3681,otros:1326,deudas:-4683,credR:3891,otrosR:1402,deudasR:-4950},
+ {m:"sep '26",bienes:14238,bienesR:14697,cred:3461,otros:1879,deudas:-4066,credR:3573,otrosR:1940,deudasR:-4197},
+ {m:"oct '26",bienes:14101,bienesR:14341,cred:3592,otros:2267,deudas:-4261,credR:3653,otrosR:2306,deudasR:-4334},
+ {m:"nov '26*",bienes:12976,bienesR:12976,cred:4353,otros:1659,deudas:-2145,credR:4353,otrosR:1659,deudasR:-2145}];
+const bOf=(d,m)=>m==="nom"?d.bienes:d.bienesR;
+const cOf=(d,m)=>m==="realall"?d.credR:d.cred;
+const oOf=(d,m)=>m==="realall"?d.otrosR:d.otros;
+const dOf=(d,m)=>m==="realall"?d.deudasR:d.deudas;
+function compChart(host,DD,mode){
+ host.innerHTML="";
+ const tOf=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode)+dOf(d,mode);
+ const posTop=d=>bOf(d,mode)+cOf(d,mode)+oOf(d,mode);
+ const W=1000,H=452,P={l:52,r:156,t:50,b:38};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const sc=nice(Math.min(...DD.map(d=>dOf(d,mode))),Math.max(...DD.map(d=>posTop(d))),6);
+ const gw=(W-P.l-P.r)/DD.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line"),"stroke-width":tv===0?1.6:1}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
+ DD.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.66,x=cx-bw/2;let acc=0;
+   [[bOf(d,mode),css("--k1")],[cOf(d,mode),css("--k3")],[oOf(d,mode),css("--k4")]].forEach(([v,c])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:c}));});
+   const yv=Y(dOf(d,mode)),y0=Y(0);svg.appendChild(E("rect",{x,y:y0,width:bw,height:yv-y0,fill:css("--k2")}));});
+ const dln=DD.map((d,i)=>(i?"L":"M")+(P.l+gw*(i+0.5))+" "+Y(tOf(d))).join(" ");
+ svg.appendChild(E("path",{d:dln,fill:"none",stroke:css("--slate"),"stroke-width":1.8,"stroke-dasharray":"5 3","stroke-linejoin":"round"}));
+ DD.forEach((d,i)=>{const cx=P.l+gw*(i+0.5),y=Y(tOf(d));svg.appendChild(E("circle",{cx,cy:y,r:2.6,fill:css("--slate"),stroke:css("--surface"),"stroke-width":1.4}));});
+ const lbl=(cx,y0,y1,v,halo,mk)=>{if(Math.abs(y0-y1)>13){
+   const t=TX(cx,(y0+y1)/2+3.5,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.8,"font-weight":600,"font-family":"IBM Plex Mono",stroke:halo,"stroke-width":2.4,"paint-order":"stroke"});
+   if(mk){const ts=E("tspan",{"font-size":17,"font-weight":800,dy:"1"});ts.textContent=" ✱";t.appendChild(ts);}
+   svg.appendChild(t);}};
+ DD.forEach((d,i)=>{const cx=P.l+gw*(i+0.5);let acc=0;
+   const bMk=(i===5||i===7||i===10)?" *":"";
+   [[bOf(d,mode),css("--k1"),bMk],[cOf(d,mode),css("--k3"),""],[oOf(d,mode),css("--k4"),""]].forEach(([v,c,mk])=>{const y1=Y(acc+v),y0=Y(acc);acc+=v;lbl(cx,y0,y1,v,c,mk);});
+   lbl(cx,Y(0),Y(dOf(d,mode)),dOf(d,mode),css("--k2"),(i===10)?" *":"");
+   const yt=Y(posTop(d));
+   svg.appendChild(TX(cx,yt-9,fM(tOf(d)),{"text-anchor":"middle",fill:css("--ink"),"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.4,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,H-P.b+18,d.m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ {const last=DD[DD.length-1], e=DD[0], cxN=P.l+gw*(DD.length-0.5), barR=cxN+gw*0.33, lx=barR+34;
+  const arrow=(x1,y1,x2,y2,c)=>{svg.appendChild(E("line",{x1,y1,x2,y2,stroke:c,"stroke-width":1.5}));
+    const a=Math.atan2(y2-y1,x2-x1),h=5.5;
+    svg.appendChild(E("path",{d:`M${x2} ${y2} L${(x2-h*Math.cos(a-0.5)).toFixed(1)} ${(y2-h*Math.sin(a-0.5)).toFixed(1)} L${(x2-h*Math.cos(a+0.5)).toFixed(1)} ${(y2-h*Math.sin(a+0.5)).toFixed(1)} Z`,fill:c}));};
+  svg.appendChild(TX(lx-4,P.t-6,"Δ nov vs ene '26",{"text-anchor":"start",fill:css("--slate"),"font-size":9.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+  let acc=0; const mid={};
+  [["bienes",bOf],["cred",cOf],["otros",oOf]].forEach(([k,f])=>{const v=f(last,mode);mid[k]=Y(acc+v/2);acc+=v;});
+  mid.deudas=Y(dOf(last,mode)/2);
+  [["bienes",bOf,"Bienes de cambio"],["cred",cOf,"Créditos"],["otros",oOf,"Otros"],["deudas",dOf,"Deudas com."]].forEach(([k,f,nm])=>{
+    const dv=f(last,mode)-f(e,mode), c=dv>=0?css("--bad"):css("--good"), y=mid[k];
+    arrow(barR+2,y,lx-4,y,c);
+    svg.appendChild(TX(lx,y-3,nm,{"text-anchor":"start",fill:css("--slate"),"font-size":8.5,"font-family":"IBM Plex Mono"}));
+    svg.appendChild(TX(lx,y+9.5,(dv>=0?"+":"−")+fM(Math.abs(dv)),{"text-anchor":"start",fill:c,"font-size":11.5,"font-weight":700,"font-family":"IBM Plex Mono"}));
+  });}
+ host.appendChild(svg);
+}
+function compTable(DD,mode){
+ const defl=mode!=="nom", all=mode==="realall";
+ let h=`<thead><tr><th>Mes</th><th>${defl?"Invent. (defl.)":"Inventario"}</th><th>${all?"Créd. (defl.)":"Créditos"}</th><th>${all?"Deudas (defl.)":"Deudas com."}</th><th>${all?"Otros (defl.)":"Otros"}</th><th>Capital de trabajo</th><th>Invent. %</th></tr></thead><tbody>`;
+ DD.forEach(d=>{const b=bOf(d,mode),cr=cOf(d,mode),ot=oOf(d,mode),de=dOf(d,mode),t=b+cr+ot+de,inv=b/t*100,tot=d.m.startsWith("nov");
+  h+=`<tr class="${tot?'tot':''}"><td>${d.m}</td><td class=mono>${fM(b)}</td><td class=mono>${fM(cr)}</td><td class="mono neg">${fM(de)}</td><td class=mono>${fM(ot)}</td><td class=mono style="font-weight:700">${fM(t)}</td><td class=mono>${inv.toFixed(0)}%</td></tr>`;});
+ document.getElementById("t3").innerHTML=h+"</tbody>";
+}
+let compMode="nom";
+function compRender(mode){compMode=mode;compChart(document.getElementById("c3"),COMP,mode);compTable(COMP,mode);
+ document.querySelectorAll('#invtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
+document.querySelectorAll('#invtoggle button').forEach(b=>b.addEventListener('click',()=>compRender(b.dataset.mode)));
+
+const BMES=["ene '26","feb '26","mar '26","abr '26","may '26","jun '26","jul '26","ago '26","sep '26","oct '26","nov '26*"];
+const BRANDS=["Tagle","Avant","Motcor","Nix","Rubic","Rolen","Shandao","Leapmotor"];
+const BCOL=["#6a8caf","#2f6690","#3f8f6a","#c98a3a","#a5453a","#7a6ca8","#4fa0a0","#9aa23a"];
+const BDATA={
+ Tagle:[2243,2112,2051,1972,1956,2025,2017,2060,1843,1709,1513],
+ Avant:[2899,2760,3012,3235,3429,3401,3592,4133,4283,4597,4067],
+ Motcor:[2058,2137,2279,2485,2521,2630,2594,3142,3341,3158,3015],
+ Nix:[1026,1141,1102,1255,1249,1283,1358,1374,1555,1455,1290],
+ Rubic:[634,652,637,825,851,896,882,1058,1291,1326,1081],
+ Rolen:[1131,1103,1083,1196,1199,1287,1227,1428,1542,1458,1425],
+ Shandao:[0,165,200,276,305,315,346,405,308,321,355],
+ Leapmotor:[0,0,0,0,0,0,0,37,75,77,84]};
+const BFAC=[1.1481,1.1312,1.1261,1.1223,1.1148,1.1050,1.0730,1.0571,1.0320,1.0173,1.0000];
+const BDATA_R={};BRANDS.forEach(b=>BDATA_R[b]=BDATA[b].map((v,i)=>Math.round(v*BFAC[i])));
+const Bval=(mode)=>mode==="real"?BDATA_R:BDATA;
+document.getElementById("brleg").innerHTML=BRANDS.map((b,j)=>`<span><i class="sw sq" style="background:${BCOL[j]}"></i>${b}</span>`).join("");
+function brandMonthly(mode){const host=document.getElementById("c5");host.innerHTML="";
+ const BD=Bval(mode), BTOT=BMES.map((_,i)=>BRANDS.reduce((s,b)=>s+BD[b][i],0));
+ const W=1000,H=440,P={l:54,r:20,t:40,b:34};
+ const svg=E("svg",{viewBox:`0 0 ${W} ${H}`});
+ const sc=nice(0,Math.max(...BTOT),6);
+ const gw=(W-P.l-P.r)/BMES.length, Y=v=>P.t+(H-P.t-P.b)*(1-(v-sc.lo)/(sc.hi-sc.lo));
+ sc.t.forEach(tv=>{const y=Y(tv);svg.appendChild(E("line",{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:css("--line")}));
+   svg.appendChild(TX(P.l-8,y+3,"$"+(tv/1000).toFixed(0)+"k",{"text-anchor":"end",fill:css("--slate"),"font-size":10.5,"font-family":"IBM Plex Mono"}));});
+ const THR=14;
+ BMES.forEach((m,i)=>{const cx=P.l+gw*(i+0.5),bw=gw*0.56,x=cx-bw/2;let acc=0;const thin=[];
+   BRANDS.forEach((b,j)=>{const v=BD[b][i];if(v<=0)return;const y1=Y(acc+v),y0=Y(acc);acc+=v;
+     svg.appendChild(E("rect",{x,y:y1,width:bw,height:y0-y1,fill:BCOL[j]}));
+     if(y0-y1>THR)svg.appendChild(TX(cx,(y0+y1)/2+3,fM(v).replace("$",""),{"text-anchor":"middle",fill:"#fff","font-size":8.2,"font-weight":600,"font-family":"IBM Plex Mono",stroke:BCOL[j],"stroke-width":2,"paint-order":"stroke"}));
+     else thin.push({ym:(y0+y1)/2,v,c:BCOL[j]});});
+   const left=i>=8;
+   thin.sort((a,b)=>a.ym-b.ym);
+   let prev=-99;
+   thin.forEach(t=>{let ly=Math.max(t.ym,prev+10);prev=ly;
+     const lx=left?x-6:x+bw+6, tx=left?lx-2:lx+2;
+     svg.appendChild(E("path",{d:`M${left?x:x+bw} ${t.ym} L${lx} ${ly}`,stroke:t.c,"stroke-width":1,fill:"none"}));
+     svg.appendChild(TX(tx,ly+3,fM(t.v).replace("$",""),{"text-anchor":left?"end":"start",fill:t.c,"font-size":8,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":2.6,"paint-order":"stroke"}));});
+   svg.appendChild(TX(cx,Y(acc)-8,fM(BTOT[i]),{"text-anchor":"middle",fill:css("--ink"),"font-size":11,"font-weight":700,"font-family":"IBM Plex Mono",stroke:css("--surface"),"stroke-width":3.2,"paint-order":"stroke"}));
+   svg.appendChild(TX(cx,H-P.b+18,m,{"text-anchor":"middle",fill:css("--ink"),"font-size":9.5,"font-family":"IBM Plex Mono"}));});
+ host.appendChild(svg);
+}
+function brandTable(mode){const BD=Bval(mode),BTOT=BMES.map((_,i)=>BRANDS.reduce((s,b)=>s+BD[b][i],0));
+ let h=`<thead><tr><th>Marca</th>${BMES.map(m=>`<th>${m.replace(" '26","")}</th>`).join("")}</tr></thead><tbody>`;
+ BRANDS.forEach((b,j)=>{h+=`<tr><td><i class="sw sq" style="background:${BCOL[j]};margin-right:5px"></i>${b}</td>`+BD[b].map(v=>`<td class=mono>${v?fM(v).replace("$",""):"–"}</td>`).join("")+"</tr>";});
+ h+=`<tr class=tot><td>AUTOCITY</td>`+BTOT.map(v=>`<td class=mono style="font-weight:700">${fM(v).replace("$","")}</td>`).join("")+"</tr>";
+ document.getElementById("t5").innerHTML=h+"</tbody>";}
+let brMode="nom";
+function brandRender(mode){brMode=mode;brandMonthly(mode);brandTable(mode);
+ document.querySelectorAll('#brtoggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));}
+document.querySelectorAll('#brtoggle button').forEach(b=>b.addEventListener('click',()=>brandRender(b.dataset.mode)));
+
+(function(){
+ const B=["Avant","Motcor","Rubic","Nix","Rolen","Tagle","Autocity"];
+ const R=[["ene '26",[2.5,2.5,2.5,2.0,2.0,1.5,2.2]],["feb '26",[1.2,1.5,1.5,1.5,1.0,2.0,1.4]],["mar '26",[0,0,0,2.0,0,1.0,0.5]],["abr '26",[0,0,0,1.0,0,1.0,0.3]],["may '26",[0.3,0.3,0.3,2.0,0,1.5,0.7]],["jun '26",[0,0,0,2.0,0,3.5,0.9]],["jul '26",[4.0,4.0,4.0,2.0,2.0,2.0,3.0]],["ago '26",[1.3,1.3,1.3,2.0,1.0,2.0,1.5]],["sep '26",[3.0,3.0,3.0,2.0,0,2.5,2.4]],["oct '26",[1.8,1.8,1.8,1.5,0.5,1.5,1.5]],["nov '26",[2.0,2.0,2.0,1.5,0.7,2.0,1.7]]];
+ const AC=[17.2,17.6,17.6,21.3,8.5,22.5,17.4];
+ let h="<thead><tr><th>Mes</th>"+B.map(b=>`<th>${b}</th>`).join("")+"</tr></thead><tbody>";
+ R.forEach(([m,v])=>{h+=`<tr><td>${m}</td>`+v.map((x,j)=>`<td class="mono"${j===6?' style="font-weight:700;color:var(--accent-ink)"':''}>${x.toFixed(1)}%</td>`).join("")+"</tr>";});
+ h+=`<tr class=tot><td>Acum. 2026</td>`+AC.map(x=>`<td class=mono>${x.toFixed(1)}%</td>`).join("")+"</tr>";
+ document.getElementById("t4").innerHTML=h+"</tbody>";
+})();
+
+function renderCT(){
+ lineChart(document.getElementById("c1"),ML,{data:CTn,c:css("--ink")},{data:CTr,c:css("--k2")});
+ comboStack(document.getElementById("c2"),ML,RO,STK,{data:RN.map((v,i)=>+(v/CTn[i]*100).toFixed(1))});
+ compRender(compMode);
+ brandRender(brMode);
+}
+renderCT();
+window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",renderCT);
+})();
 </script>
 </body>
 </html>
